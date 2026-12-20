@@ -283,25 +283,12 @@ This project is designed for academic and research use. Please cite appropriatel
 
 
 ## Methods
-Briefly state datasets, parameters, seeds, and procedures.
+This page is an older documentation draft. For the current, checked description of the lab, use `README.md`, `EXPERIMENTS.md`, and `RESEARCH_AUDIT.md`.
 
 ## Limitations
-List key caveats (sampling bias, small N, model assumptions).
+Do not treat this draft as a verified study report. Check `RESEARCH_AUDIT.md` before using any saved number.
 
-## Evidence & Links
-- [Link 1](#)
-- [Link 2](#)
-
-Epistemic boundary: Results are contingent on dataset scope, fixed seeds, and current model versions; claims are provisional and subject to replication.
-
-## Data Sources
-- Primary: Simulation outputs from HYMetaLab framework
-- Seeds: Fixed for reproducibility
-- Version: Tracked in git repository
-
-## References
-1. HYMetaLab Framework Documentation (internal)
-2. Guardian v4 Validation System
-3. Reproducibility standards per SOP v1.1
-
-**Citation Format:** Author (Year). Title. Framework/Journal.
+## Evidence and links
+- Current lab overview: `README.md`
+- Research audit: `RESEARCH_AUDIT.md`
+- First verified experiment: `results/verified_step3/REPORT.md`
