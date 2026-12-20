@@ -31,7 +31,7 @@ python scripts/run_verified_step3.py --seeds 11,17,23,29,35 --out results/verifi
 ### EX02 Self-Modeling Shock — real
 
 - **Where:** [scripts/run_exp02_self_modeling_shock.py](scripts/run_exp02_self_modeling_shock.py), [results/exp02_self_modeling_shock/](results/exp02_self_modeling_shock/)
-- **What it is:** A multi-seed, multi-severity shock experiment comparing reactive baseline, calibrated self-modeling, and overconfident self-modeling under external shock. Uses normalized state dimensions and explicit metabolic energy debit (not work_cost=0). Scored with Guardian v4.
+- **What it is:** A multi-seed, multi-severity external-shock experiment comparing a reactive baseline, confidence calibrated from held-out pre-shock prediction error, and an intentionally overconfident 1.0-confidence manipulation. The two self-modeling conditions share one action equation and differ only in confidence; calibration is internal to this simulation, not externally validated. Uses normalized state dimensions and explicit metabolic energy debit. Scored with Guardian v4.
 - **Rerun:**
 
 ```bash
@@ -39,7 +39,10 @@ python scripts/run_exp02_self_modeling_shock.py --seeds 11,17,23,29,35,41,47,53,
 ```
 
 - **Rows**: 120 unique rows (10 seeds × 4 severities × 3 conditions)
-- **Conditions**: reactive (model_confidence=0), calibrated (model_confidence→0.5), overconfident (model_confidence=0.9)
+- **Conditions**: reactive (confidence=0), calibrated (confidence = 1 − mean normalized one-step forecast error on the pre-shock holdout t=400..499), overconfident (confidence=1.0 regardless of held-out accuracy)
+- **Action policy**: calibrated and overconfident conditions use the same equation; only confidence differs. No condition-specific response multiplier.
+- **Calibration outputs**: row-level confidence, holdout error, target accuracy, and absolute calibration gap; condition means in `summary.json`
+- **Paired effects**: `paired_effects.json` gives seed-paired mean differences and descriptive 95% t intervals across 10 seed-level means (no significance claim)
 - **Shock**: external, timing t=500, severity 0.0–0.85
 - **Primary endpoints**: mean healthspan (0–1) and mean remaining energy (kJ); survival rate and mean CCI are also reported as secondary endpoints
 - **Metabolic energy debit**: explicit kJ cost scaling with model_confidence (0.05 × conf kJ/timestep)

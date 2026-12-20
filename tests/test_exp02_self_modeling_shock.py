@@ -14,6 +14,8 @@ if str(ROOT) not in sys.path:
 
 from scripts.run_exp02_self_modeling_shock import (
     EXPERIMENT_CONDITIONS,
+    calibration_confidence,
+    protection_response,
     REQUIRED_SEEDS,
     REQUIRED_SEVERITIES,
     run_single_simulation,
@@ -44,13 +46,25 @@ def test_condition_changes_actions_and_energy_outcome():
     rows = [run_single_simulation(11, 0.85, c) for c in EXPERIMENT_CONDITIONS]
     by = {r["condition"]: r for r in rows}
     assert by["reactive"]["protection_actions"] == 0
+    assert by["calibrated"]["protection_total"] > 0
     assert (
-        by["calibrated"]["protection_total"]
-        > by["overconfident"]["protection_total"]
-        > 0
+        by["overconfident"]["protection_total"] > by["calibrated"]["protection_total"]
     )
     assert by["calibrated"]["avg_energy_kJ"] != by["reactive"]["avg_energy_kJ"]
     assert by["calibrated"]["avg_energy_kJ"] != by["overconfident"]["avg_energy_kJ"]
+    assert by["calibrated"]["holdout_error_mean"] == pytest.approx(
+        by["overconfident"]["holdout_error_mean"]
+    )
+    assert by["calibrated"]["calibration_gap"] < 1e-12
+    assert by["overconfident"]["calibration_gap"] > by["calibrated"]["calibration_gap"]
+
+
+def test_holdout_calibration_and_common_action_equation():
+    error = calibration_confidence([0.1, 0.2, 0.3])
+    assert error == pytest.approx(0.8)
+    assert calibration_confidence([0.0, 1.0, 0.5]) == pytest.approx(0.5)
+    assert protection_response(0.4, 0.2) < protection_response(0.9, 0.2)
+    assert protection_response(0.4, 0.2) == pytest.approx(0.6 * 0.4 * (0.2 / 0.3))
 
 
 def test_complete_required_sweep_is_exact_and_finite():

@@ -1,18 +1,39 @@
 {
+  "calibration_metrics": {
+    "calibrated": {
+      "calibration_gap_mean": 0.0,
+      "confidence_parameter_mean": 0.9904831702434,
+      "holdout_accuracy_target_mean": 0.9904831702434,
+      "holdout_error_mean": 0.0095168297566
+    },
+    "overconfident": {
+      "calibration_gap_mean": 0.0095168297566,
+      "confidence_parameter_mean": 1.0,
+      "holdout_accuracy_target_mean": 0.9904831702434,
+      "holdout_error_mean": 0.0095168297566
+    },
+    "reactive": {
+      "calibration_gap_mean": 0.9904831702434,
+      "confidence_parameter_mean": 0.0,
+      "holdout_accuracy_target_mean": 0.9904831702434,
+      "holdout_error_mean": 0.0095168297566
+    }
+  },
+  "calibration_protocol": "mean normalized one-step forecast error over t=400..499; target confidence = 1 - error",
   "condition_means": {
     "calibrated": {
       "avg_cci": 0.6015712638922,
-      "avg_energy_kJ": 1654.8734672438416,
-      "avg_healthspan": 0.84372761234115,
-      "metabolic_debit_total": 892.0027984153027,
+      "avg_energy_kJ": 1672.4323340487656,
+      "avg_healthspan": 0.8437696231764,
+      "metabolic_debit_total": 199.8302156379058,
       "protection_actions": 3000,
       "survival_rate": 1.0
     },
     "overconfident": {
       "avg_cci": 0.6015712638922,
-      "avg_energy_kJ": 1645.9025725852086,
-      "avg_healthspan": 0.843705885980375,
-      "metabolic_debit_total": 1186.8694517600202,
+      "avg_energy_kJ": 1672.4323347157717,
+      "avg_healthspan": 0.843769623184925,
+      "metabolic_debit_total": 199.99745764091767,
       "protection_actions": 3000,
       "survival_rate": 1.0
     },

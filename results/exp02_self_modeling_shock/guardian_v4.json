@@ -1,10 +1,10 @@
 {
   "checker": "guardian_v4",
   "file": "inline-text",
-  "guardian_alignment_score": 91.20772946859903,
+  "guardian_alignment_score": 90.30329289428076,
   "metrics": {
     "language_safety_score": 1.0,
-    "objectivity_score": 0.6483091787439613,
+    "objectivity_score": 0.6121317157712305,
     "sentiment_neutrality": 0.0,
     "transparency_index_v2": 1.0
   },
@@ -13,7 +13,7 @@
     "action": "Auto-approve",
     "color": "green",
     "risk_level": "low",
-    "score": 91.20772946859903
+    "score": 90.30329289428076
   },
-  "timestamp": "2026-12-20T05:48:22.130039"
+  "timestamp": "2026-12-20T06:44:01.235661"
 }
