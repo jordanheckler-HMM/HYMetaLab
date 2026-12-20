@@ -41,7 +41,7 @@ python 01_CORE_SIMULATION/main.py --ticks 20 --agents 10 --seed 11 --no-analysis
 ### Modular simulation package — real
 
 - **Where:** [sim/experiments.py](sim/experiments.py), [sim/world.py](sim/world.py), [sim/run_study.py](sim/run_study.py)
-- **What it is:** The simulation Stability Lab and AutoLab call. `sim/run_study.py` needs a YAML config path.
+- **What it is:** The simulation Stability Lab and AutoLab call. Launch the study wrapper as `python -m sim.run_study --config <modular-simulation.yaml>`. Direct `python sim/run_study.py` fails from the repository root.
 
 ### Extended simulation package — real
 

@@ -35,19 +35,37 @@ python 01_CORE_SIMULATION/main.py --ticks 20 --agents 10 --seed 11 --no-analysis
 
 ## Run the modular simulation from Python
 
-Stability Lab and AutoLab call `sim.experiments.run_sim`. A study config can also be launched with:
+Stability Lab and AutoLab call `sim.experiments.run_sim`.
 
-```bash
-python -m sim.run_experiments --config configs/coord_sweep.yaml --no-zip
+`python -m sim.run_experiments` reads a modular-simulation YAML through `sim/config.py`. That loader only copies recognized top-level keys such as `ticks`, `n_agents`, and `seed`. It does not process Stability Lab sweep keys such as `include`, `values`, or `fixed`.
+
+`configs/base.yaml` is a Stability Lab sweep file, so it is the wrong input for this runner. For a short modular-simulation check, write a tiny config and run it:
+
+```yaml
+ticks: 5
+n_agents: 8
+seed: 11
 ```
 
-`configs/coord_sweep.yaml` includes `configs/base.yaml`, which uses 400 agents, 300 ticks, and 64 replicates. That is a long run. For a short verified check, use the Step 3 script instead.
+```bash
+python -m sim.run_experiments --config /tmp/tiny_sim.yaml --no-zip
+```
 
-`sim/run_study.py` is a wrapper around the same runner:
+The study wrapper must be launched as a module from the repository root:
 
 ```bash
-python sim/run_study.py --study coord_sweep --config configs/coord_sweep.yaml --no-zip
+python -m sim.run_study --study tiny --config /tmp/tiny_sim.yaml --no-zip
 ```
+
+`python sim/run_study.py` fails from the repository root, because that invocation cannot import the `sim` package.
+
+To run the coordination sweep, use Stability Lab, which understands `configs/coord_sweep.yaml`:
+
+```bash
+python -m reslab.experiments --config configs/coord_sweep.yaml
+```
+
+That sweep uses 400 agents, 300 ticks, and 64 replicates, so it is a long run. For a short verified check, use the Step 3 script instead.
 
 ---
 
