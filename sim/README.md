@@ -31,25 +31,12 @@ python3 examples/quick_analysis.py outputs/smoke_YYYYMMDD_HHMMSS
 
 
 ## Methods
-Briefly state datasets, parameters, seeds, and procedures.
+`sim/` is the modular agent-world package. Stability Lab and AutoLab call `sim.experiments.run_sim`. The first verified multi-seed run is saved in `results/verified_step3/`.
 
 ## Limitations
-List key caveats (sampling bias, small N, model assumptions).
+A smoke-run or a short simulation is a software check. It is not, by itself, a completed research study. Check `RESEARCH_AUDIT.md` before treating a saved output as real.
 
-## Evidence & Links
-- [Link 1](#)
-- [Link 2](#)
-
-Epistemic boundary: Results are contingent on dataset scope, fixed seeds, and current model versions; claims are provisional and subject to replication.
-
-## Data Sources
-- Primary: Simulation outputs from HYMetaLab framework
-- Seeds: Fixed for reproducibility
-- Version: Tracked in git repository
-
-## References
-1. HYMetaLab Framework Documentation (internal)
-2. Guardian v4 Validation System
-3. Reproducibility standards per SOP v1.1
-
-**Citation Format:** Author (Year). Title. Framework/Journal.
+## Evidence and links
+- Package runner: `sim/experiments.py`
+- Stability Lab wrapper: `reslab/sim_wrapper.py`
+- Verified experiment: `results/verified_step3/REPORT.md`

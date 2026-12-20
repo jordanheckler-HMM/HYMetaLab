@@ -1,549 +1,198 @@
 # HYMetaLab
 
-**Guardian-Validated Research Engine for Consciousness, Information, and Time**
+study_id: hymetalab_readme
+classification: UNDER_REVIEW
+seeds: [11, 17, 23, 29, 35]
+data_availability: results/verified_step3/
+code_availability: github.com/jordanheckler-HMM/HYMetaLab
+reproduction_instructions: python scripts/run_verified_step3.py --seeds 11,17,23,29,35 --out results/verified_step3 --verify-repeat
 
-A production research infrastructure implementing autonomous hypothesis generation with institutional safety controls. HYMetaLab combines multi-agent simulations, Upper Confidence Bound reinforcement learning, and formal validation to explore fundamental questions about consciousness, meaning, and temporal mechanics.
+HYMetaLab is an open research lab. It explores coherence, meaning, trust, observation, openness, religion, light, and AI systems, then feeds verified lessons back into local models and tools.
 
-[![Python 3.8+](https://img.shields.io/badge/python-3.8+-blue.svg)](https://www.python.org/downloads/)
-[![License: MIT](https://img.shields.io/badge/License-MIT-yellow.svg)](LICENSE)
-[![Code style: black](https://img.shields.io/badge/code%20style-black-000000.svg)](https://github.com/psf/black)
+This README describes what appears to be in the repository today. Older pages that listed 96 YAML experiments, a `src/` package, and published CCI papers did not match the files on disk. Those leftover template pages have been rewritten. The notes below may change if the code or saved results change.
 
----
-
-## Overview
-
-HYMetaLab is a research platform for investigating three interconnected phenomena:
-
-1. **Cross-Contextual Inference (CCI)** - How agents construct meaning across different contexts
-2. **Meaning Formation** - Emergence of semantic structure from interaction patterns
-3. **Time Mechanics** - Temporal flow, memory, and causality in multi-agent systems
-
-The system implements a **4,307-line foundational model** (`main.py`) containing 200+ Agent fields that encode the entire theoretical framework. This is complemented by **AutoLab** (autonomous experiment generation using UCB) and **Guardian** (validation enforcement with coherence ≥0.85, noise ≤0.20).
-
-### Key Features
-
-- **Guardian Validation**: Pre/post execution integrity checks with deterministic fallback
-- **AutoLab Learning**: UCB-based autonomous hypothesis generation and exploration
-- **96+ Experiments**: Comprehensive test suite covering CCI, meaning dynamics, and temporal mechanics
-- **Production Monitoring**: Sentinel UI for real-time validation tracking and system health
-- **Research Outputs**: Direct connection to published papers and institutional reports
+If you want the full inventory, including stand-ins and broken items, start with [RESEARCH_AUDIT.md](RESEARCH_AUDIT.md). The machine-readable copy is [research_audit.json](research_audit.json).
 
 ---
 
-## Architecture
+## What is working and verified right now
+
+These pieces were checked against the code and, where noted, against a saved run. The tags indicate what the audit found; they do not prove a scientific claim.
+
+| Piece | Where it lives | What it actually does |
+|---|---|---|
+| Core world simulation | [01_CORE_SIMULATION/main.py](01_CORE_SIMULATION/main.py) | A real tick-based agent world with agents, food, and CSV logs. |
+| Modular simulation package | [sim/](sim/) | Builds World and Agent objects and runs ticks from study settings. Stability Lab and AutoLab use this package. |
+| CCI math | [core/cci_math.py](core/cci_math.py) | Combines calibration, coherence, emergence, and noise into a CCI score, with guards against divide-by-zero. |
+| EX01 light-speed wave simulation | [ex01_wavefront_timing.py](ex01_wavefront_timing.py) | Steps a 1D wave simulation and records detector arrival times. Saved seed 17 result: [HYMetaLab/light/EX01_LIGHT_SPEED/20251020/seed_17/summary.json](HYMetaLab/light/EX01_LIGHT_SPEED/20251020/seed_17/summary.json). |
+| Stability Lab | [reslab/](reslab/) | Runs coordination, inequality, shock, and stability sweeps through the real modular simulation. |
+| AutoLab + Guardian v4 | [auto_lab.py](auto_lab.py), [lab_techs_runner.py](lab_techs_runner.py), [qc/guardian_v4/guardian_v4.py](qc/guardian_v4/guardian_v4.py) | AutoLab runs a bounded real simulation. Guardian v4 scores the report text. |
+| MeaningForge | [meaning_core.py](meaning_core.py) | Reads text and scores relevance, resonance, and transformative wording. This is a writing checker, not a physics result. |
+| OriginChain | [originchain_core.py](originchain_core.py), [tools/origin_cli.py](tools/origin_cli.py) | Reads a file and scores complexity, novelty, and interconnectedness from the text. |
+| First verified repeatable experiment | [results/verified_step3/](results/verified_step3/) | Five-seed coordination and shock sweep on the real simulation, scored with CCI math and Guardian v4. |
+
+Guardian v4 is a document checker. It scores objectivity, sentiment, transparency, and risk in writing. A Guardian pass is not a physics proof.
+
+The five scripts in [engines/](engines/) are retired synthetic demos. They still draw a seeded random number. They do not run Guardian, TruthLens, MeaningForge, OriginChain, or Aletheia.
+
+---
+
+## First verified experiment
+
+The saved run is in [results/verified_step3/](results/verified_step3/). Read the plain-English note in [results/verified_step3/REPORT.md](results/verified_step3/REPORT.md).
+
+- Seeds: 11, 17, 23, 29, 35
+- Each run: 24 agents and 40 ticks
+- At shock 0.40, mean survival was 1.000 at coordination 0.0, 0.792 at 0.3, 0.358 at 0.5, and 0.058 at 0.8
+- Guardian v4 scored the report 78.44/100
+- Running the same command again reproduced the same numbers
+- These numbers may change if the seeds or model settings change
+
+Exact one-line rerun command:
+
+```bash
+python scripts/run_verified_step3.py --seeds 11,17,23,29,35 --out results/verified_step3 --verify-repeat
+```
+
+If your machine only has `python3`, use that name instead of `python`.
+
+---
+
+## How to read the rest of the repo
+
+[RESEARCH_AUDIT.md](RESEARCH_AUDIT.md) tags every inventoried item as:
+
+- **real** — ran on the real core simulation, a real wave simulation, or real downloaded data. A real tool can still be a simple writing checker.
+- **stand-in** — used a shim, a heuristic placeholder, or a dummy runner.
+- **synthetic** — used made-up, formula-generated, or random demo data.
+- **broken** — a wiring problem, a missing download, or zeroed output.
+
+[ARCHIVE_NOTES.md](ARCHIVE_NOTES.md) explains how `shim_runs/` and `*.bak` files were removed from the working tree and kept in git history. Nothing in that cleanup was deleted for good.
+
+Two companion maps:
+
+- [EXPERIMENTS.md](EXPERIMENTS.md) — the experiments and studies that actually exist, with the same real / stand-in / synthetic / broken tags
+- [RESEARCH_MAPPING.md](RESEARCH_MAPPING.md) — a research map from lab themes to real files
+
+---
+
+## Quick start
+
+You need Python 3.10 or newer. From the repository root:
+
+```bash
+python -m pip install -r requirements.txt
+```
+
+### Run the tests
+
+```bash
+python -m pytest -q
+```
+
+### Check the CCI math
+
+```bash
+python -c "from core.cci_math import compute_cci_stabilized; print(compute_cci_stabilized(0.82, 0.74, 0.61, 0.08)[0])"
+```
+
+### Run a short core-world simulation
+
+```bash
+python 01_CORE_SIMULATION/main.py --ticks 20 --agents 10 --seed 11 --no-analysis --log-dir /tmp/hymetalab_core_smoke
+```
+
+### Score a document with Guardian v4
+
+```bash
+python qc/guardian_v4/guardian_v4.py --validate --file README.md
+```
+
+Guardian v4 writes its latest report under `qc/guardian_v4/` when you ask for `--report`. A score of 70/100 or higher is a pass. This README is written to include study metadata so the checker can see seeds, data availability, and reproduction instructions.
+
+### Run MeaningForge and OriginChain on their built-in checks
+
+```bash
+python meaning_core.py test
+python tools/origin_cli.py test
+```
+
+To score one file with OriginChain:
+
+```bash
+python tools/origin_cli.py analyze README.md --output /tmp/originchain_readme.json
+```
+
+### Run AutoLab for one cycle
+
+```bash
+python auto_lab.py 1
+```
+
+That cycle uses [lab_techs_runner.py](lab_techs_runner.py), which runs the real modular simulation and scores the report with Guardian v4. You can also run the lab tech runner by itself:
+
+```bash
+python lab_techs_runner.py --hypothesis "baseline: demo-run"
+```
+
+### Rerun the verified five-seed experiment
+
+```bash
+python scripts/run_verified_step3.py --seeds 11,17,23,29,35 --out results/verified_step3 --verify-repeat
+```
+
+### Run the EX01 wave simulation
+
+```bash
+python ex01_wavefront_timing.py
+```
+
+That command runs the saved EX01 parameter sweep and writes a combined summary under `HYMetaLab/light/EX01_LIGHT_SPEED/`.
+
+More AutoLab notes are in [AUTOLAB_README.md](AUTOLAB_README.md). Stability Lab notes are in [reslab/README.md](reslab/README.md). A short command list is in [QUICKSTART.md](QUICKSTART.md). A practical authoring guide is in [API_GUIDE.md](API_GUIDE.md).
+
+---
+
+## What this lab is not claiming
+
+Many named studies in this repository did not run on the core simulation. Phase 33, the trust studies, the FIS studies, and most of the light series after EX01 used formulas, placeholders, or generated demo rows. Several later studies are missing input data or saved outputs.
+
+Do not treat a folder name, a status report, or a high checklist score as proof that a study ran. Check the tag in [RESEARCH_AUDIT.md](RESEARCH_AUDIT.md) first.
+
+The cached COVID and market files under `.cache/real_world/` are real downloads. The WVS, ESS, GSS, and OECD tables in `open_data/standardized/` are generated demo rows, not downloaded survey files.
+
+---
+
+## Project layout that matters
 
 ```
 HYMetaLab/
-├── src/
-│   ├── main.py                 # Core model (4,307 lines, 200+ Agent fields)
-│   ├── simulation_runner.py   # Execution engine with Guardian integration
-│   ├── experiment_manager.py  # Experiment orchestration and result collection
-│   ├── guardian.py             # Validation enforcement (coherence, noise thresholds)
-│   ├── guardian_stub.py        # Deterministic fallback for zero-downtime operation
-│   └── autolab.py              # UCB-based autonomous hypothesis generation
-├── experiments/
-│   ├── cci_experiments/        # Cross-Contextual Inference studies (32 experiments)
-│   ├── meaning_experiments/    # Meaning formation studies (28 experiments)
-│   ├── time_experiments/       # Temporal mechanics studies (24 experiments)
-│   └── integration_tests/      # Multi-phenomenon integration (12 experiments)
-├── configs/
-│   ├── simulation_config.yaml  # Simulation parameters
-│   ├── guardian_config.yaml    # Validation thresholds and rules
-│   └── autolab_config.yaml     # UCB parameters and learning settings
-├── data/
-│   ├── results/                # Experiment outputs
-│   ├── autolab_logs/           # Autonomous learning records
-│   └── guardian_logs/          # Validation event logs
-├── sentinel/                   # Production monitoring UI
-│   ├── dashboard.py            # Real-time system health
-│   ├── validation_viewer.py   # Guardian log analysis
-│   └── drive_sync.py           # Research report synchronization
-└── tests/
-    ├── test_simulation.py      # Core simulation tests
-    ├── test_guardian.py        # Validation system tests
-    └── test_autolab.py         # Learning system tests
+├── 01_CORE_SIMULATION/main.py   # Core agent world
+├── sim/                         # Modular simulation used by Stability Lab and AutoLab
+├── core/cci_math.py             # CCI scoring math
+├── ex01_wavefront_timing.py     # Real EX01 wave simulation
+├── reslab/                      # Stability Lab
+├── auto_lab.py                  # AutoLab Lite
+├── lab_techs_runner.py          # One bounded real simulation + Guardian v4
+├── qc/guardian_v4/              # Guardian v4 document checker
+├── meaning_core.py              # MeaningForge text checker
+├── originchain_core.py          # OriginChain text checker
+├── scripts/run_verified_step3.py
+├── results/verified_step3/      # First verified repeatable experiment
+├── RESEARCH_AUDIT.md
+├── ARCHIVE_NOTES.md
+├── EXPERIMENTS.md
+└── RESEARCH_MAPPING.md
 ```
 
-### System Components
-
-#### 1. Core Simulation Engine (`main.py`)
-
-The foundational research model encoding:
-- **200+ Agent fields** - Complete theoretical framework (CCI, meaning, time)
-- **Interaction mechanics** - How agents exchange information and construct meaning
-- **Temporal dynamics** - Time flow, memory persistence, causal structure
-- **Context boundaries** - How meaning transfers across different contexts
-
-**Design Note:** This file is intentionally monolithic. The 200+ Agent fields represent the entire research model - decomposing it would destroy the theoretical coherence that 100+ experiments depend on.
-
-#### 2. Guardian Validation System
-
-Institutional safety controls ensuring research integrity:
-
-```python
-# Pre-execution validation
-def validate_experiment(config):
-    assert coherence >= 0.85, "Coherence below safety threshold"
-    assert noise <= 0.20, "Noise exceeds acceptable limit"
-    assert charter_approved(config), "Experiment requires charter approval"
-```
-
-**Thresholds (Charter-Enforced):**
-- Coherence: ≥0.85 (ensures meaningful agent interactions)
-- Noise: ≤0.20 (prevents random behavior from dominating)
-- Change approval: Required for threshold modifications
-
-**Deterministic Fallback:** `guardian_stub.py` ensures zero-downtime validation even if the main Guardian service is unavailable.
-
-#### 3. AutoLab Autonomous Learning
-
-Upper Confidence Bound (UCB) reinforcement learning for hypothesis generation:
-
-```python
-def select_hypothesis(hypotheses, exploration_factor=2.0):
-    """UCB: balance exploitation (high reward) vs exploration (uncertainty)"""
-    ucb_scores = []
-    for h in hypotheses:
-        exploit = h.avg_reward
-        explore = sqrt(log(total_trials) / h.num_trials)
-        ucb_scores.append(exploit + exploration_factor * explore)
-    return hypotheses[argmax(ucb_scores)]
-```
-
-**Capabilities:**
-- Autonomous experiment generation from research questions
-- Adaptive learning from Guardian feedback
-- Exploration-exploitation tradeoff optimization
-- Self-improving research system
-
-#### 4. Sentinel Monitoring UI
-
-Production observability infrastructure:
-- Real-time Guardian validation monitoring
-- AutoLab learning curve visualization
-- System health metrics and alerts
-- Google Drive sync for research reports
-
----
-
-## Quick Start
-
-### Installation
-
-```bash
-# Clone repository
-git clone https://github.com/jordanheckler-HMM/HYMetaLab.git
-cd HYMetaLab
-
-# Create virtual environment
-python -m venv venv
-source venv/bin/activate  # On Windows: venv\Scripts\activate
-
-# Install dependencies
-pip install -r requirements.txt
-```
-
-### Run Your First Experiment
-
-```bash
-# Run a basic CCI experiment
-python -m src.simulation_runner \
-    --config configs/simulation_config.yaml \
-    --experiment experiments/cci_experiments/basic_cci.yaml
-
-# View results
-python -m src.experiment_manager --show-results results/latest/
-```
-
-### Launch Sentinel Monitoring
-
-```bash
-# Start the monitoring dashboard
-python -m sentinel.dashboard
-
-# View Guardian validation logs
-python -m sentinel.validation_viewer
-```
-
-### Run AutoLab Autonomous Learning
-
-```bash
-# Start autonomous hypothesis generation
-python -m src.autolab \
-    --config configs/autolab_config.yaml \
-    --research-question "How does context size affect CCI stability?"
-
-# Monitor learning progress
-python -m sentinel.dashboard --view autolab
-```
-
----
-
-## Usage Guide
-
-### Writing Experiments
-
-Experiments are YAML configurations that specify:
-1. Research question
-2. Agent configurations
-3. Simulation parameters
-4. Expected outcomes (for Guardian validation)
-
-**Example: Basic CCI Experiment**
-
-```yaml
-# experiments/cci_experiments/context_transfer.yaml
-name: "Context Transfer Study"
-research_question: "Can agents maintain meaning across context switches?"
-
-agents:
-  - id: "agent_1"
-    initial_context: "mathematical"
-    cci_enabled: true
-  - id: "agent_2"
-    initial_context: "linguistic"
-    cci_enabled: true
-
-simulation:
-  duration: 1000
-  context_switches: [250, 500, 750]
-  interaction_frequency: 10
-
-validation:
-  min_coherence: 0.85
-  max_noise: 0.20
-  expected_outcome: "meaning_preservation"
-```
-
-**Run it:**
-
-```bash
-python -m src.simulation_runner \
-    --experiment experiments/cci_experiments/context_transfer.yaml \
-    --output results/context_transfer/
-```
-
-### Understanding Results
-
-Each experiment produces:
-
-```
-results/
-├── simulation_data.json    # Raw agent states and interactions
-├── metrics.json            # Coherence, noise, CCI scores
-├── guardian_report.json    # Validation results
-└── visualizations/
-    ├── agent_trajectories.png
-    ├── meaning_dynamics.png
-    └── coherence_over_time.png
-```
-
-**Key Metrics:**
-- **Coherence**: How consistent agent behaviors are (0-1, higher is better)
-- **Noise**: Random fluctuations (0-1, lower is better)
-- **CCI Score**: Cross-context meaning preservation (0-1)
-- **Guardian Status**: `PASS` / `FAIL` / `WARNING`
-
-### Working with AutoLab
-
-AutoLab can autonomously generate and test hypotheses:
-
-```python
-from src.autolab import AutoLab
-
-# Initialize AutoLab
-lab = AutoLab(config_path="configs/autolab_config.yaml")
-
-# Pose a research question
-lab.investigate(
-    question="Does increased agent diversity improve meaning stability?",
-    exploration_factor=2.0,  # UCB parameter
-    max_iterations=50
-)
-
-# Review discovered hypotheses
-best_hypothesis = lab.get_best_hypothesis()
-print(f"Best: {best_hypothesis.description}")
-print(f"Reward: {best_hypothesis.avg_reward}")
-```
-
----
-
-## Research Connections
-
-HYMetaLab directly supports the following research programs:
-
-### Cross-Contextual Inference (CCI)
-
-**Papers:**
-- "Cross-Contextual Inference: Meaning Preservation Across Domain Boundaries" (2024)
-- "CCI in Multi-Agent Systems: Emergence and Stability" (2024)
-
-**Key Experiments:**
-- `experiments/cci_experiments/basic_cci.yaml` - Foundational CCI mechanics
-- `experiments/cci_experiments/context_transfer.yaml` - Meaning preservation
-- `experiments/cci_experiments/cci_stability.yaml` - Long-term CCI robustness
-
-**Code Mapping:**
-- CCI implementation: `main.py` lines 1200-1450
-- Context switching: `main.py` lines 1500-1650
-- Meaning transfer: `main.py` lines 1700-1850
-
-### Meaning Formation
-
-**Papers:**
-- "Emergent Semantics in Multi-Agent Interaction Networks" (2024)
-- "Meaning Dynamics: From Interaction to Understanding" (2023)
-
-**Key Experiments:**
-- `experiments/meaning_experiments/semantic_emergence.yaml`
-- `experiments/meaning_experiments/interaction_patterns.yaml`
-- `experiments/meaning_experiments/meaning_stability.yaml`
-
-**Code Mapping:**
-- Semantic structures: `main.py` lines 2000-2300
-- Interaction protocols: `main.py` lines 2350-2550
-- Meaning convergence: `main.py` lines 2600-2800
-
-### Time Mechanics
-
-**Papers:**
-- "Temporal Flow in Multi-Agent Systems: Memory and Causality" (2024)
-- "Time as Emergent Property in Distributed Systems" (2023)
-
-**Key Experiments:**
-- `experiments/time_experiments/temporal_flow.yaml`
-- `experiments/time_experiments/memory_persistence.yaml`
-- `experiments/time_experiments/causal_structure.yaml`
-
-**Code Mapping:**
-- Time dynamics: `main.py` lines 3000-3250
-- Memory systems: `main.py` lines 3300-3500
-- Causality tracking: `main.py` lines 3550-3750
-
-See [RESEARCH_MAPPING.md](RESEARCH_MAPPING.md) for complete code↔paper connections.
-
----
-
-## Configuration
-
-### Simulation Parameters
-
-Edit `configs/simulation_config.yaml`:
-
-```yaml
-simulation:
-  timesteps: 1000
-  agent_count: 10
-  interaction_radius: 5.0
-  
-agents:
-  default_memory_size: 100
-  cci_enabled: true
-  learning_rate: 0.01
-
-output:
-  save_frequency: 100
-  metrics: ["coherence", "noise", "cci_score"]
-  visualize: true
-```
-
-### Guardian Thresholds
-
-Edit `configs/guardian_config.yaml`:
-
-```yaml
-validation:
-  coherence:
-    min: 0.85
-    charter_required_for_change: true
-  noise:
-    max: 0.20
-    charter_required_for_change: true
-  
-enforcement:
-  pre_execution: true
-  post_execution: true
-  fallback_mode: "deterministic"  # Uses guardian_stub.py
-```
-
-**IMPORTANT:** Changing validation thresholds requires charter approval per institutional safety protocols.
-
-### AutoLab Learning
-
-Edit `configs/autolab_config.yaml`:
-
-```yaml
-ucb:
-  exploration_factor: 2.0
-  min_trials_per_hypothesis: 5
-  convergence_threshold: 0.95
-
-generation:
-  max_hypotheses_per_iteration: 10
-  hypothesis_mutation_rate: 0.1
-  
-learning:
-  reward_from_guardian: true
-  penalize_invalid_experiments: true
-```
-
----
-
-## Development
-
-### Running Tests
-
-```bash
-# Run all tests
-pytest tests/
-
-# Run specific test suites
-pytest tests/test_simulation.py -v
-pytest tests/test_guardian.py -v
-pytest tests/test_autolab.py -v
-
-# Run with coverage
-pytest --cov=src tests/
-```
-
-### Code Quality
-
-```bash
-# Format code
-black src/ tests/
-
-# Type checking
-mypy src/
-
-# Linting
-flake8 src/ tests/
-```
-
-### Adding New Experiments
-
-1. Create experiment YAML in appropriate directory
-2. Define research question and expected outcomes
-3. Run with Guardian validation
-4. Document in `EXPERIMENTS.md`
-
-**Template:**
-
-```yaml
-name: "Your Experiment Name"
-research_question: "What are you investigating?"
-
-agents:
-  - id: "agent_1"
-    # agent configuration
-
-simulation:
-  duration: 1000
-  # simulation parameters
-
-validation:
-  min_coherence: 0.85
-  max_noise: 0.20
-  expected_outcome: "description"
-```
-
----
-
-## Project Status
-
-### Current State
-
-- ✅ **Core simulation engine** - Production-ready (4,307 lines, 200+ Agent fields)
-- ✅ **Guardian validation** - Fully operational with deterministic fallback
-- ✅ **AutoLab learning** - UCB implementation tested and validated
-- ✅ **96+ experiments** - Comprehensive coverage of research questions
-- ✅ **Sentinel monitoring** - Production observability infrastructure
-- 🚧 **Documentation** - In progress (README, research mapping, experiment index)
-- 📅 **External collaboration** - Planned after documentation complete
-
-### Roadmap
-
-**Week 1: Documentation** (Current)
-- [x] Main README.md (this file)
-- [ ] RESEARCH_MAPPING.md - Code↔paper connections
-- [ ] EXPERIMENTS.md - Categorized experiment index
-- [ ] API_GUIDE.md - Safe experiment authoring
-
-**Week 2: AutoLab Enhancements**
-- [ ] Learning curve dashboard
-- [ ] Hypothesis tracking system
-- [ ] Alert system for high-scoring discoveries
-
-**Week 3: Experiment Discoverability**
-- [ ] Experiment templates
-- [ ] Quick-run scripts
-- [ ] Result analysis tools
-
-**Week 4: Guardian Analytics**
-- [ ] Coherence/noise distribution analysis
-- [ ] Threshold change audit log
-- [ ] Long-term validation trends
-
----
-
-## Contributing
-
-HYMetaLab is currently in active research use. External contributions are welcome after the documentation phase completes.
-
-**Before Contributing:**
-1. Read [RESEARCH_MAPPING.md](RESEARCH_MAPPING.md) to understand code↔paper connections
-2. Review [EXPERIMENTS.md](EXPERIMENTS.md) to see existing experiment coverage
-3. Follow [API_GUIDE.md](API_GUIDE.md) for safe experiment authoring
-
-**What NOT to Change:**
-- ❌ `main.py` structure - 200+ Agent fields are the theoretical foundation
-- ❌ Guardian thresholds - Charter approval required
-- ❌ Experiment naming conventions - Maintains research continuity
-
-**What We Welcome:**
-- ✅ New experiments exploring CCI, meaning, or time mechanics
-- ✅ Visualization improvements
-- ✅ AutoLab hypothesis strategies
-- ✅ Documentation enhancements
+The repository also contains a large amount of older study code, reports, and generated outputs. Those files are kept for auditability. Their status is in the research audit.
 
 ---
 
 ## License
 
-MIT License - See [LICENSE](LICENSE) file for details.
-
----
-
-## Citation
-
-If you use HYMetaLab in your research, please cite:
-
-```bibtex
-@software{hymetalab2024,
-  author = {Heckler, Jordan},
-  title = {HYMetaLab: Guardian-Validated Research Engine},
-  year = {2024},
-  url = {https://github.com/jordanheckler-HMM/HYMetaLab}
-}
-```
-
----
+MIT License. See [LICENSE](LICENSE).
 
 ## Contact
 
-**Jordan Heckler**  
-Email: hymetalab@gmail.com 
-GitHub: (https://github.com/jordanheckler-HMM)
-
----
-
-## Acknowledgments
-
-- Antigravity architectural documentation team
-- Guardian validation framework contributors
-- AutoLab UCB implementation advisors
-- Research collaborators on CCI, meaning, and time mechanics papers
-
----
-
-**Built with intentionality. Research with integrity. Learn with Guardian validation.**
+GitHub: [https://github.com/jordanheckler-HMM/HYMetaLab](https://github.com/jordanheckler-HMM/HYMetaLab)

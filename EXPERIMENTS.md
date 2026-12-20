@@ -1,554 +1,192 @@
-# HYMetaLab Experiments Index
+# HYMetaLab experiments list
 
-**Comprehensive catalog of all 96 experiments in the research platform**
+This is the current experiments list. It names studies, runners, and saved outputs that actually exist in this repository, and it uses the same tags as [RESEARCH_AUDIT.md](RESEARCH_AUDIT.md).
 
-This document organizes HYMetaLab's experiment suite by research category, providing quick reference for experiment discovery, selection, and execution.
+The older version of this file listed 96 YAML experiments such as `basic_cci.yaml` and `semantic_emergence.yaml`. Those files are not in the repo. They have been removed from this list.
 
----
+Tags:
 
-## Quick Navigation
+- **real** — ran on the real core simulation, a real wave simulation, or real downloaded data
+- **stand-in** — used a shim, a heuristic placeholder, or a dummy runner
+- **synthetic** — used made-up, formula-generated, or random demo data
+- **broken** — missing data, missing outputs, or a wiring problem
+- **retired** — kept in the tree, labeled as a synthetic demo, and not used as a live engine
 
-- [Cross-Contextual Inference (CCI)](#1-cross-contextual-inference-cci-32-experiments)
-- [Meaning Formation](#2-meaning-formation-28-experiments)
-- [Time Mechanics](#3-time-mechanics-24-experiments)
-- [Integration Studies](#4-integration-studies-12-experiments)
-- [Running Experiments](#running-experiments)
-- [Experiment Templates](#experiment-templates)
-
----
-
-## Experiment Statistics
-
-| Category | Count | Guardian Validated | AutoLab Generated |
-|----------|-------|-------------------|-------------------|
-| CCI | 32 | 32 (100%) | 8 (25%) |
-| Meaning Formation | 28 | 28 (100%) | 6 (21%) |
-| Time Mechanics | 24 | 24 (100%) | 5 (21%) |
-| Integration | 12 | 12 (100%) | 3 (25%) |
-| **Total** | **96** | **96 (100%)** | **22 (23%)** |
+For the full 98-item inventory, including tools that are not experiments, see [RESEARCH_AUDIT.md](RESEARCH_AUDIT.md) and [research_audit.json](research_audit.json).
 
 ---
 
-## 1. Cross-Contextual Inference (CCI) [32 Experiments]
+## Start here: verified and real runs
 
-**Research Focus:** How agents maintain meaning when switching between different contextual domains
+### First verified repeatable experiment — real
 
-### 1.1 Basic CCI Mechanics (8 experiments)
-
-| Experiment | Research Question | Duration | Agents | Key Metric |
-|------------|------------------|----------|--------|------------|
-| `basic_cci.yaml` | Does CCI emerge from interactions? | 1000 steps | 10 | CCI score |
-| `cci_emergence_timeline.yaml` | How quickly does CCI develop? | 2000 steps | 15 | Emergence time |
-| `cci_agent_count.yaml` | How does agent count affect CCI? | 1000 steps | 5-50 | CCI vs count |
-| `cci_interaction_frequency.yaml` | Does interaction rate matter? | 1000 steps | 10 | CCI vs frequency |
-| `cci_initialization.yaml` | Do initial conditions affect CCI? | 1000 steps | 10 | Initial state impact |
-| `cci_noise_resistance.yaml` | How resistant is CCI to noise? | 1000 steps | 10 | CCI under noise |
-| `cci_learning_rate.yaml` | Optimal learning rate for CCI? | 1000 steps | 10 | Learning rate sweep |
-| `cci_memory_depth.yaml` | How does memory affect CCI? | 1000 steps | 10 | Memory vs CCI |
-
-**Guardian Thresholds:** coherence ≥0.85, noise ≤0.20  
-**Paper References:** "Cross-Contextual Inference: Meaning Preservation Across Domain Boundaries" (2024)
-
-### 1.2 Context Transfer (8 experiments)
-
-| Experiment | Research Question | Duration | Contexts | Key Finding |
-|------------|------------------|----------|----------|-------------|
-| `context_transfer.yaml` | Can agents maintain meaning across switches? | 1000 steps | 2 | 30% overlap required |
-| `context_overlap_sweep.yaml` | How much overlap is sufficient? | 1000 steps | 2 | Overlap threshold |
-| `multi_context_transfer.yaml` | Does CCI work across 3+ domains? | 1500 steps | 4 | Multi-domain CCI |
-| `rapid_context_switch.yaml` | Can agents handle rapid switches? | 1000 steps | 2 | Switch frequency limit |
-| `gradual_context_transition.yaml` | Is gradual transition better? | 1000 steps | 2 | Gradual vs instant |
-| `context_distance.yaml` | Does semantic distance matter? | 1000 steps | 2-10 | Distance effect |
-| `context_specialization.yaml` | Do agents specialize per context? | 2000 steps | 3 | Specialization patterns |
-| `context_memory.yaml` | Do agents remember previous contexts? | 1500 steps | 3 | Context history effect |
-
-**Guardian Thresholds:** coherence ≥0.85, overlap ≥0.30 (context-specific)  
-**Paper References:** Section 3.2 of CCI paper - "Context Transfer Mechanisms"
-
-### 1.3 Network Topology Effects (8 experiments)
-
-| Experiment | Research Question | Duration | Topology | Key Result |
-|------------|------------------|----------|----------|------------|
-| `network_topology.yaml` | How does topology affect CCI? | 1000 steps | Multiple | Scale-free best |
-| `scale_free_cci.yaml` | Why are scale-free networks optimal? | 1500 steps | Scale-free | 40% faster convergence |
-| `small_world_cci.yaml` | How do small-world networks perform? | 1500 steps | Small-world | Moderate performance |
-| `random_network_cci.yaml` | Baseline: random network | 1500 steps | Random | Slowest convergence |
-| `lattice_network_cci.yaml` | Do lattice structures work? | 1500 steps | Lattice | Local clustering only |
-| `hub_removal.yaml` | What happens if hubs are removed? | 1000 steps | Scale-free | CCI degrades gracefully |
-| `network_rewiring.yaml` | Can network adapt during CCI? | 2000 steps | Adaptive | Self-optimization emerges |
-| `network_density.yaml` | Does connection density matter? | 1000 steps | Variable | Optimal density ~0.3 |
-
-**Guardian Thresholds:** coherence ≥0.85, convergence tracked  
-**Paper References:** "CCI in Multi-Agent Systems: Emergence and Stability" (2024) - Section 4
-
-### 1.4 CCI Stability & Robustness (8 experiments)
-
-| Experiment | Research Question | Duration | Perturbation | Key Metric |
-|------------|------------------|----------|--------------|------------|
-| `cci_stability.yaml` | Does CCI persist long-term? | 5000 steps | None | Long-term stability |
-| `cci_perturbation_test.yaml` | Can CCI recover from disruption? | 2000 steps | Random | Recovery time |
-| `agent_removal.yaml` | What happens if agents leave? | 1500 steps | Agent removal | Robustness |
-| `agent_addition.yaml` | Can new agents join and learn CCI? | 1500 steps | Agent addition | Integration time |
-| `context_drift.yaml` | How does CCI handle context evolution? | 3000 steps | Context drift | Adaptation rate |
-| `noise_injection.yaml` | How much noise can CCI tolerate? | 1000 steps | Increasing noise | Noise threshold |
-| `cci_repair.yaml` | Can broken CCI self-repair? | 2000 steps | Induced break | Repair mechanisms |
-| `cci_cascade_failure.yaml` | Does CCI failure cascade? | 1500 steps | Localized failure | Cascade dynamics |
-
-**Guardian Thresholds:** coherence ≥0.85 maintained throughout  
-**Paper References:** Section 5 - "CCI Robustness Analysis"
-
----
-
-## 2. Meaning Formation [28 Experiments]
-
-**Research Focus:** How semantic structures emerge from agent interactions without central coordination
-
-### 2.1 Semantic Emergence (7 experiments)
-
-| Experiment | Research Question | Duration | Agents | Key Finding |
-|------------|------------------|----------|--------|-------------|
-| `semantic_emergence.yaml` | Does meaning emerge from interactions? | 1500 steps | 10 | Yes, ~500 cycles |
-| `emergence_timeline.yaml` | How fast does meaning converge? | 2000 steps | 10 | 500 cycle baseline |
-| `agent_diversity.yaml` | Does diversity affect emergence? | 1500 steps | 10 | Optimal diversity exists |
-| `initial_semantic_state.yaml` | Do starting conditions matter? | 1500 steps | 10 | Minimal impact |
-| `emergence_threshold.yaml` | Is there a critical point? | 2000 steps | 10 | Yes, ~300 cycles |
-| `semantic_phase_transition.yaml` | Is emergence sudden or gradual? | 3000 steps | 10 | Sudden (phase transition) |
-| `emergence_reversal.yaml` | Can emergence be undone? | 2000 steps | 10 | Requires strong disruption |
-
-**Guardian Thresholds:** noise ≤0.20 (prevents random drift)  
-**Paper References:** "Emergent Semantics in Multi-Agent Interaction Networks" (2024) - Section 2
-
-### 2.2 Interaction Patterns (7 experiments)
-
-| Experiment | Research Question | Duration | Protocol | Key Result |
-|------------|------------------|----------|----------|------------|
-| `interaction_patterns.yaml` | How do patterns affect meaning? | 1500 steps | Multiple | Structure matters |
-| `bidirectional_flow.yaml` | Is bidirectional flow necessary? | 1500 steps | Bidirectional | 60% more stable |
-| `unidirectional_flow.yaml` | What about unidirectional? | 1500 steps | Unidirectional | 60% less stable |
-| `interaction_symmetry.yaml` | Does symmetry improve stability? | 1500 steps | Variable | Symmetry helps |
-| `broadcast_vs_pairwise.yaml` | Broadcast or pairwise better? | 1500 steps | Both | Pairwise more stable |
-| `interaction_scheduling.yaml` | Does timing pattern matter? | 2000 steps | Variable | Regular better than random |
-| `asynchronous_interaction.yaml` | Can agents be asynchronous? | 2000 steps | Async | Works but slower |
-
-**Guardian Thresholds:** coherence ≥0.85, stability tracked  
-**Paper References:** "Meaning Dynamics: From Interaction to Understanding" (2023) - Section 3
-
-### 2.3 Meaning Stability (7 experiments)
-
-| Experiment | Research Question | Duration | Perturbation | Key Metric |
-|------------|------------------|----------|--------------|------------|
-| `meaning_stability.yaml` | Does meaning remain stable? | 3000 steps | None | Long-term stability |
-| `semantic_drift.yaml` | How fast does meaning drift? | 5000 steps | None | Drift rate |
-| `stability_vs_flexibility.yaml` | Tradeoff between both? | 2000 steps | Variable | Pareto frontier |
-| `perturbation_recovery.yaml` | Can meaning recover? | 2000 steps | Random | Recovery time ~200 cycles |
-| `semantic_anchoring.yaml` | Do anchor points help? | 1500 steps | Anchored | Stability improves |
-| `meaning_fragmentation.yaml` | Can meaning fragment? | 2000 steps | Subgroups | Fragmentation possible |
-| `stability_metrics.yaml` | Which stability metric best? | 1500 steps | Multiple | Coherence most reliable |
-
-**Guardian Thresholds:** coherence ≥0.85, noise ≤0.20  
-**Paper References:** Section 4 - "Semantic Stability Mechanisms"
-
-### 2.4 Meaning Convergence (7 experiments)
-
-| Experiment | Research Question | Duration | Agents | Key Finding |
-|------------|------------------|----------|--------|-------------|
-| `convergence_speed.yaml` | What affects convergence speed? | 2000 steps | 10 | Interaction frequency key |
-| `convergence_criteria.yaml` | When is convergence reached? | 2000 steps | 10 | Coherence >0.90 |
-| `partial_convergence.yaml` | Can subgroups converge differently? | 2000 steps | 20 | Yes, clusters form |
-| `convergence_failure.yaml` | When does convergence fail? | 2000 steps | 10 | Excessive noise |
-| `multi_attractor.yaml` | Multiple convergence points? | 3000 steps | 15 | Yes, depends on initial state |
-| `convergence_hysteresis.yaml` | Is convergence path-dependent? | 2500 steps | 10 | Weak hysteresis |
-| `forced_convergence.yaml` | Can convergence be accelerated? | 1500 steps | 10 | Yes, via hub influence |
-
-**Guardian Thresholds:** noise ≤0.20, convergence tracked  
-**Paper References:** Section 5 - "Convergence Dynamics"
-
----
-
-## 3. Time Mechanics [24 Experiments]
-
-**Research Focus:** How temporal understanding emerges from causal relationships without external clocks
-
-### 3.1 Temporal Flow (6 experiments)
-
-| Experiment | Research Question | Duration | Agents | Key Finding |
-|------------|------------------|----------|--------|-------------|
-| `temporal_flow.yaml` | Does time emerge from causality? | 2000 steps | 10 | Yes, causal chains |
-| `flow_vs_clock.yaml` | Emergent vs external time? | 2000 steps | 10 | Emergent sufficient |
-| `temporal_direction.yaml` | Does time arrow emerge? | 2000 steps | 10 | Yes, from causality |
-| `temporal_granularity.yaml` | What time resolution emerges? | 2000 steps | 10 | Event-based |
-| `flow_disruption.yaml` | What breaks temporal flow? | 1500 steps | 10 | Causal violations |
-| `flow_restoration.yaml` | Can flow self-repair? | 2000 steps | 10 | Yes, if causality preserved |
-
-**Guardian Thresholds:** temporal_coherence ≥0.85  
-**Paper References:** "Temporal Flow in Multi-Agent Systems: Memory and Causality" (2024) - Section 2
-
-### 3.2 Memory Persistence (6 experiments)
-
-| Experiment | Research Question | Duration | Memory Depth | Key Result |
-|------------|------------------|----------|--------------|------------|
-| `memory_persistence.yaml` | How does memory affect time? | 2000 steps | Variable | Depth ≥50 required |
-| `memory_depth_sweep.yaml` | Optimal memory depth? | 1500 steps | 10-200 | Depth 50-100 optimal |
-| `memory_decay.yaml` | What if memory fades? | 2000 steps | Decay | Temporal coherence degrades |
-| `working_memory.yaml` | Short-term vs long-term? | 1500 steps | Dual | Both needed |
-| `memory_consolidation.yaml` | Do memories consolidate? | 3000 steps | 50 | Yes, important events |
-| `memory_interference.yaml` | Can memories interfere? | 2000 steps | 50 | Yes, recency bias |
-
-**Guardian Thresholds:** causal_accuracy tracked, coherence ≥0.85  
-**Paper References:** Section 3 - "Memory and Temporal Inference"
-
-### 3.3 Causal Structure (6 experiments)
-
-| Experiment | Research Question | Duration | Agents | Key Metric |
-|------------|------------------|----------|--------|------------|
-| `causal_structure.yaml` | How do agents infer causality? | 2000 steps | 10 | Inference accuracy |
-| `causal_chains.yaml` | Do chains form naturally? | 2000 steps | 10 | Yes, from interactions |
-| `causal_complexity.yaml` | How complex can causality get? | 2000 steps | 15 | Scales with agents |
-| `causal_ambiguity.yaml` | How is ambiguity resolved? | 1500 steps | 10 | First-event priority |
-| `causal_cycles.yaml` | Can causal cycles exist? | 2000 steps | 10 | Detected and broken |
-| `causal_inference_error.yaml` | What causes inference errors? | 1500 steps | 10 | Insufficient memory |
-
-**Guardian Thresholds:** coherence ≥0.85, causal_accuracy tracked  
-**Paper References:** Section 4 - "Causal Inference Mechanisms"
-
-### 3.4 Distributed Synchronization (6 experiments)
-
-| Experiment | Research Question | Duration | Agents | Key Finding |
-|------------|------------------|----------|--------|-------------|
-| `distributed_sync.yaml` | Can agents sync without clock? | 2000 steps | 10 | Yes, via shared causality |
-| `sync_emergence.yaml` | How does sync emerge? | 2000 steps | 10 | Gradual alignment |
-| `sync_cluster_size.yaml` | Minimum cluster for sync? | 1500 steps | 3-20 | ≥3 agents needed |
-| `sync_latency.yaml` | How fast can sync occur? | 1500 steps | 10 | ~100 interaction cycles |
-| `sync_failure.yaml` | When does sync break? | 2000 steps | 10 | Isolated subgroups |
-| `sync_recovery.yaml` | Can broken sync repair? | 2000 steps | 10 | Yes, if reconnected |
-
-**Guardian Thresholds:** temporal_coherence ≥0.85 across agents  
-**Paper References:** "Time as Emergent Property in Distributed Systems" (2023) - Section 5
-
----
-
-## 4. Integration Studies [12 Experiments]
-
-**Research Focus:** How CCI, meaning, and time interact in complete systems
-
-### 4.1 CCI + Meaning (4 experiments)
-
-| Experiment | Research Question | Duration | Key Finding |
-|------------|------------------|----------|-------------|
-| `cci_meaning_interaction.yaml` | Does CCI accelerate meaning convergence? | 2000 steps | Yes, 30% faster |
-| `cci_semantic_stability.yaml` | Does CCI improve semantic stability? | 2500 steps | Yes, more robust |
-| `meaning_enables_cci.yaml` | Is shared meaning required for CCI? | 2000 steps | No, but helpful |
-| `cci_meaning_feedback.yaml` | Do they reinforce each other? | 3000 steps | Yes, positive feedback |
-
-**Guardian Thresholds:** coherence ≥0.85, noise ≤0.20  
-**Paper References:** Multiple papers - integration sections
-
-### 4.2 Meaning + Time (4 experiments)
-
-| Experiment | Research Question | Duration | Key Finding |
-|------------|------------------|----------|-------------|
-| `meaning_time_coupling.yaml` | Does temporal memory affect semantics? | 2000 steps | Yes, improves stability |
-| `temporal_semantic_drift.yaml` | How does meaning change over time? | 5000 steps | Gradual evolution |
-| `time_enables_meaning.yaml` | Is temporal structure required? | 2000 steps | Not strictly, but helps |
-| `meaning_temporal_reference.yaml` | Do agents use time for meaning? | 2000 steps | Yes, temporal context |
-
-**Guardian Thresholds:** coherence ≥0.85, temporal_coherence ≥0.85  
-**Paper References:** Cross-domain integration studies
-
-### 4.3 CCI + Time (4 experiments)
-
-| Experiment | Research Question | Duration | Key Finding |
-|------------|------------------|----------|-------------|
-| `cci_temporal_persistence.yaml` | Can CCI maintain across time gaps? | 3000 steps | Yes, if memory sufficient |
-| `temporal_cci_transfer.yaml` | Does time affect context transfer? | 2000 steps | Temporal proximity helps |
-| `cci_causal_inference.yaml` | Does CCI use causal structure? | 2000 steps | Yes, for context mapping |
-| `temporal_context_switch.yaml` | Does timing of switch matter? | 2000 steps | Yes, sync improves transfer |
-
-**Guardian Thresholds:** coherence ≥0.85, temporal_coherence ≥0.85  
-**Paper References:** Advanced integration analysis
-
-### 4.4 Complete System (1 experiment)
-
-| Experiment | Research Question | Duration | Key Result |
-|------------|------------------|----------|------------|
-| `full_system_test.yaml` | Does the complete system work? | 5000 steps | Yes, all three interact |
-
-**Guardian Thresholds:** All thresholds enforced  
-**Paper References:** System-level validation
-
----
-
-## Running Experiments
-
-### Basic Execution
+- **Where:** [results/verified_step3/](results/verified_step3/), [scripts/run_verified_step3.py](scripts/run_verified_step3.py)
+- **What it is:** A five-seed coordination and shock sweep on the modular agent-world simulation, scored with CCI math and Guardian v4.
+- **Rerun:**
 
 ```bash
-# Run a single experiment
-python -m src.simulation_runner \
-    --experiment experiments/cci_experiments/basic_cci.yaml \
-    --output results/cci/basic/
-
-# Run with Guardian validation
-python -m src.simulation_runner \
-    --experiment experiments/cci_experiments/basic_cci.yaml \
-    --guardian-config configs/guardian_config.yaml \
-    --output results/cci/basic/
-
-# View results
-python -m src.experiment_manager --show-results results/cci/basic/
+python scripts/run_verified_step3.py --seeds 11,17,23,29,35 --out results/verified_step3 --verify-repeat
 ```
 
-### Batch Execution
+### Core agent world — real
+
+- **Where:** [01_CORE_SIMULATION/main.py](01_CORE_SIMULATION/main.py)
+- **What it is:** A tick-based agent world. No committed `agents_tick.csv` from a saved run was found in this checkout.
+- **Short run:**
 
 ```bash
-# Run all CCI experiments
-python -m tools.batch_runner \
-    --category cci_experiments \
-    --output results/cci_batch/
-
-# Run all experiments in a category with parallel execution
-python -m tools.batch_runner \
-    --category meaning_experiments \
-    --parallel 4 \
-    --output results/meaning_batch/
+python 01_CORE_SIMULATION/main.py --ticks 20 --agents 10 --seed 11 --no-analysis --log-dir /tmp/hymetalab_core_smoke
 ```
 
-### AutoLab Experiment Generation
+### Modular simulation package — real
+
+- **Where:** [sim/experiments.py](sim/experiments.py), [sim/world.py](sim/world.py), [sim/run_study.py](sim/run_study.py)
+- **What it is:** The simulation Stability Lab and AutoLab call. Launch the study wrapper as `python -m sim.run_study --config <modular-simulation.yaml>`. Direct `python sim/run_study.py` fails from the repository root.
+
+### Extended simulation package — real
+
+- **Where:** [sim_ext/extended_sweep.py](sim_ext/extended_sweep.py), [sim_ext/self_modeling.py](sim_ext/self_modeling.py)
+- **What it is:** Real simulation code with its own AgentState/WorldState model. It is not the same engine as `01_CORE_SIMULATION/main.py`.
+
+### Stability Lab sweeps — real
+
+- **Where:** [reslab/](reslab/), [reslab/adapter.py](reslab/adapter.py), [configs/coord_sweep.yaml](configs/coord_sweep.yaml)
+- **What it is:** Coordination, inequality, shock, and stability sweeps that call the real modular simulation.
+- **Notes:** [reslab/README.md](reslab/README.md)
+- **Full lab script:** `bash reslab/run.sh` (this is a longer sweep; the verified short run is the Step 3 command above)
+
+### AutoLab bounded runs — real
+
+- **Where:** [auto_lab.py](auto_lab.py), [lab_techs_runner.py](lab_techs_runner.py), [autolab/knowledge.json](autolab/knowledge.json)
+- **What it is:** AutoLab Lite now runs the real simulation and scores the report with Guardian v4.
+- **Run one cycle:**
 
 ```bash
-# Generate experiments autonomously
-python -m src.autolab \
-    --research-question "How does network topology affect CCI?" \
-    --max-experiments 10 \
-    --output experiments/autolab_generated/
-
-# Run AutoLab-generated experiments
-python -m tools.batch_runner \
-    --category autolab_generated \
-    --output results/autolab/
+python auto_lab.py 1
 ```
 
-### Monitoring Execution
+### EX01 light-speed wavefront timing — real
+
+- **Where:** [ex01_wavefront_timing.py](ex01_wavefront_timing.py), [light_experiments_framework.py](light_experiments_framework.py), [HYMetaLab/light/EX01_LIGHT_SPEED/20251020/seed_17/summary.json](HYMetaLab/light/EX01_LIGHT_SPEED/20251020/seed_17/summary.json)
+- **What it is:** A 1D wave simulation that records detector arrival times. Seed 17 reported `c_mean_ms` about 2.987e8 against `theoretical_c_ms` 2.998e8.
+- **Run:**
 
 ```bash
-# Launch Sentinel dashboard
-python -m sentinel.dashboard
-
-# View real-time Guardian validation
-python -m sentinel.validation_viewer --live
-
-# Check AutoLab learning progress
-python -m sentinel.dashboard --view autolab
+python ex01_wavefront_timing.py
 ```
 
 ---
 
-## Experiment Templates
+## Light series EX02–EX24
 
-### CCI Experiment Template
+These folders and runners exist. Only EX01 is tagged real.
 
-```yaml
-name: "Your CCI Experiment"
-category: "cci_experiments"
-research_question: "What CCI property are you testing?"
+| Experiment | Tag | Code | Saved output |
+|---|---|---|---|
+| EX02 Snell's law | stand-in | [light_experiments_ex02_ex12.py](light_experiments_ex02_ex12.py) | [HYMetaLab/light/EX02_SNELL/](HYMetaLab/light/EX02_SNELL/) |
+| EX03 dispersion | broken | [light_experiments_ex02_ex12.py](light_experiments_ex02_ex12.py) | [HYMetaLab/light/EX03_DISPERSION/20251020/seed_11/summary.json](HYMetaLab/light/EX03_DISPERSION/20251020/seed_11/summary.json) |
+| EX04 Michelson-Morley | stand-in | [light_experiments_ex02_ex12.py](light_experiments_ex02_ex12.py) | [HYMetaLab/light/EX04_MICHELSON/](HYMetaLab/light/EX04_MICHELSON/) |
+| EX05 Sagnac ring | stand-in | [light_experiments_ex02_ex12.py](light_experiments_ex02_ex12.py) | [HYMetaLab/light/EX05_SAGNAC/](HYMetaLab/light/EX05_SAGNAC/) |
+| EX06 Fizeau drag | stand-in | [light_experiments_ex02_ex12.py](light_experiments_ex02_ex12.py) | [HYMetaLab/light/EX06_FIZEAU/](HYMetaLab/light/EX06_FIZEAU/) |
+| EX07 light clock | stand-in | [light_experiments_ex02_ex12.py](light_experiments_ex02_ex12.py) | [HYMetaLab/light/EX07_LIGHT_CLOCK/](HYMetaLab/light/EX07_LIGHT_CLOCK/) |
+| EX08 relativistic Doppler | stand-in | [light_experiments_ex02_ex12.py](light_experiments_ex02_ex12.py) | [HYMetaLab/light/EX08_DOPPLER/](HYMetaLab/light/EX08_DOPPLER/) |
+| EX09 velocity addition | stand-in | [light_experiments_ex02_ex12.py](light_experiments_ex02_ex12.py) | [HYMetaLab/light/EX09_VEL_ADD/](HYMetaLab/light/EX09_VEL_ADD/) |
+| EX10 graded-index lensing | stand-in | [light_experiments_ex02_ex12.py](light_experiments_ex02_ex12.py) | [HYMetaLab/light/EX10_LENSING/](HYMetaLab/light/EX10_LENSING/) |
+| EX11 Shapiro delay | stand-in | [light_experiments_ex02_ex12.py](light_experiments_ex02_ex12.py) | [HYMetaLab/light/EX11_SHAPIRO/](HYMetaLab/light/EX11_SHAPIRO/) |
+| EX12 bandwidth versus timing | stand-in | [light_experiments_ex02_ex12.py](light_experiments_ex02_ex12.py) | [HYMetaLab/light/EX12_BANDWIDTH/](HYMetaLab/light/EX12_BANDWIDTH/) |
+| EX13 photoelectric effect | stand-in | [light_experiments_phase2.py](light_experiments_phase2.py) | [HYMetaLab/light_phase2/EX13_PHOTOELECTRIC/](HYMetaLab/light_phase2/EX13_PHOTOELECTRIC/) |
+| EX14 Compton scattering | stand-in | [light_experiments_phase2.py](light_experiments_phase2.py) | [HYMetaLab/light_phase2/EX14_COMPTON/](HYMetaLab/light_phase2/EX14_COMPTON/) |
+| EX15 2D gravitational lensing | stand-in | [light_experiments_phase2.py](light_experiments_phase2.py) | [HYMetaLab/light_phase2/EX15_LENSING2D/](HYMetaLab/light_phase2/EX15_LENSING2D/) |
+| EX16 time delay in curved space | stand-in | [light_experiments_phase2.py](light_experiments_phase2.py) | [HYMetaLab/light_phase2/EX16_TIME_DELAY/](HYMetaLab/light_phase2/EX16_TIME_DELAY/) |
+| EX17 double slit | stand-in | [light_experiments_phase2.py](light_experiments_phase2.py) | [HYMetaLab/light_phase2/EX17_DOUBLE_SLIT/](HYMetaLab/light_phase2/EX17_DOUBLE_SLIT/) |
+| EX18 metrology | broken | [light_experiments_phase2.py](light_experiments_phase2.py) | [HYMetaLab/light_phase2/EX18_METROLOGY/](HYMetaLab/light_phase2/EX18_METROLOGY/) |
+| EX19 entanglement analog | synthetic | [light_experiments_phase3.py](light_experiments_phase3.py) | [HYMetaLab/light_phase3/EX19_ENTANGLEMENT/](HYMetaLab/light_phase3/EX19_ENTANGLEMENT/) |
+| EX20 observer density | synthetic | [light_experiments_phase3.py](light_experiments_phase3.py) | [HYMetaLab/light_phase3/EX20_OBSERVER_DENSITY/](HYMetaLab/light_phase3/EX20_OBSERVER_DENSITY/) |
+| EX21 meaning resonance | synthetic | [light_experiments_phase3.py](light_experiments_phase3.py) | [HYMetaLab/light_phase3/EX21_MEANING_RESONANCE/](HYMetaLab/light_phase3/EX21_MEANING_RESONANCE/) |
+| EX22 energy and information | synthetic | [light_experiments_phase3.py](light_experiments_phase3.py) | [HYMetaLab/light_phase3/EX22_ENERGY_INFO/](HYMetaLab/light_phase3/EX22_ENERGY_INFO/) |
+| EX23 CCI telemetry calibration | synthetic | [light_experiments_phase3.py](light_experiments_phase3.py) | [HYMetaLab/light_phase3/EX23_CCI_CALIBRATION/](HYMetaLab/light_phase3/EX23_CCI_CALIBRATION/) |
+| EX24 agent feedback | synthetic | [light_experiments_phase3.py](light_experiments_phase3.py) | [HYMetaLab/light_phase3/EX24_AGENT_FEEDBACK/](HYMetaLab/light_phase3/EX24_AGENT_FEEDBACK/) |
 
-agents:
-  count: 10
-  initial_context: "default"
-  cci_enabled: true
-  learning_rate: 0.01
-  memory_depth: 50
-
-simulation:
-  duration: 1000
-  interaction_frequency: 10
-  context_switches: [250, 500, 750]
-  record_metrics: true
-
-validation:
-  min_coherence: 0.85
-  max_noise: 0.20
-  expected_outcome: "describe what should happen"
-
-output:
-  save_frequency: 100
-  visualizations: ["trajectories", "coherence", "cci_score"]
-```
-
-### Meaning Experiment Template
-
-```yaml
-name: "Your Meaning Experiment"
-category: "meaning_experiments"
-research_question: "What semantic property are you testing?"
-
-agents:
-  count: 10
-  interaction_protocol: "bidirectional"  # or "unidirectional"
-  semantic_memory: 100
-
-simulation:
-  duration: 1500
-  interaction_frequency: 10
-  perturbations: []  # optional disruptions
-
-validation:
-  min_coherence: 0.85
-  max_noise: 0.20
-  convergence_threshold: 0.90
-
-output:
-  save_frequency: 100
-  visualizations: ["meaning_dynamics", "convergence", "stability"]
-```
-
-### Time Experiment Template
-
-```yaml
-name: "Your Time Experiment"
-category: "time_experiments"
-research_question: "What temporal property are you testing?"
-
-agents:
-  count: 10
-  memory_depth: 50
-  causal_inference: true
-  temporal_tracking: true
-
-simulation:
-  duration: 2000
-  event_frequency: 10
-  causal_complexity: "normal"  # low, normal, high
-
-validation:
-  min_temporal_coherence: 0.85
-  min_causal_accuracy: 0.80
-
-output:
-  save_frequency: 100
-  visualizations: ["temporal_flow", "causal_graph", "memory_usage"]
-```
-
-### Integration Experiment Template
-
-```yaml
-name: "Your Integration Experiment"
-category: "integration_tests"
-research_question: "How do multiple phenomena interact?"
-
-agents:
-  count: 10
-  cci_enabled: true
-  semantic_tracking: true
-  temporal_tracking: true
-  memory_depth: 50
-
-simulation:
-  duration: 2000
-  test_all_interactions: true
-
-validation:
-  min_coherence: 0.85
-  max_noise: 0.20
-  min_temporal_coherence: 0.85
-
-output:
-  save_frequency: 100
-  visualizations: ["full_system", "interaction_matrix"]
-```
+Light-series Guardian stamps in [validators/guardian.py](validators/guardian.py) are a stand-in. A pass there is not a Guardian v4 review.
 
 ---
 
-## Experiment Naming Conventions
+## Phase 31–35 studies
 
-### File Naming
-
-Format: `[category]_[descriptor].yaml`
-
-Examples:
-- `cci_basic.yaml`
-- `meaning_emergence_timeline.yaml`
-- `time_causal_structure.yaml`
-- `integration_cci_meaning.yaml`
-
-### Output Naming
-
-Format: `results/[category]/[experiment_name]/[timestamp]/`
-
-Example directory structure:
-```
-results/
-├── cci_experiments/
-│   ├── basic_cci/
-│   │   ├── 2024-01-15_14-30-00/
-│   │   └── 2024-01-16_09-15-00/
-│   └── context_transfer/
-└── meaning_experiments/
-    └── semantic_emergence/
-```
+| Study | Tag | Files |
+|---|---|---|
+| Phase 31 distributed neurocoherence | synthetic | [studies/phase31_distributed_neurocoherence.yml](studies/phase31_distributed_neurocoherence.yml), [adapters/phase31_adapter.py](adapters/phase31_adapter.py) |
+| Phase 33 cooperative meaning | synthetic | [studies/phase33_coop_meaning.yml](studies/phase33_coop_meaning.yml), [adapters/phase33_coop_meaning.py](adapters/phase33_coop_meaning.py), [studies/PHASE33_STATUS.md](studies/PHASE33_STATUS.md) |
+| Phase 33b and 33c follow-up sweeps | synthetic | [studies/phase33b_coop_meaning.yml](studies/phase33b_coop_meaning.yml), [studies/phase33c_coop_meaning.yml](studies/phase33c_coop_meaning.yml) |
+| Saved Phase 33 publication table | synthetic | [results/archive/publication_pack_20251015_065829/data/phase33c/phase33_coop_meaning_results.csv](results/archive/publication_pack_20251015_065829/data/phase33c/phase33_coop_meaning_results.csv) |
+| Phase 33-A meta-validation | synthetic | [experiments/phase33_meta_validation/study.yml](experiments/phase33_meta_validation/study.yml), [sim/adapters/phase33_meta_adapter.py](sim/adapters/phase33_meta_adapter.py) |
+| Neuro CCI study | broken | [studies/neuro_cci.yml](studies/neuro_cci.yml), [adapters/neuro_cci_adapter.py](adapters/neuro_cci_adapter.py) |
+| Phase 34 empirical calibration | broken | [studies/phase34_empirical_calibration.yml](studies/phase34_empirical_calibration.yml), [adapters/phase34_empirical_calibration.py](adapters/phase34_empirical_calibration.py) |
+| Phase 35 cosmic bridge | synthetic | [studies/phase35_cosmic_bridge.yml](studies/phase35_cosmic_bridge.yml), [adapters/phase35_cosmic_bridge.py](adapters/phase35_cosmic_bridge.py) |
+| Phase 35b cross-survey cosmic replication | broken | [studies/phase35b_cross_survey_replication.yml](studies/phase35b_cross_survey_replication.yml), [adapters/phase35b_cross_survey_replication.py](adapters/phase35b_cross_survey_replication.py) |
+| Phase 35c cross-domain generalization | broken | [studies/phase35c_cross_domain_generalization.yml](studies/phase35c_cross_domain_generalization.yml), [adapters/phase35c_cross_domain_generalization.py](adapters/phase35c_cross_domain_generalization.py) |
 
 ---
 
-## Experiment Metadata
+## Trust, religion, observation, and AI studies
 
-Each experiment produces metadata for research tracking:
-
-```json
-{
-  "experiment_name": "basic_cci",
-  "category": "cci_experiments",
-  "timestamp": "2024-01-15T14:30:00Z",
-  "guardian_validation": {
-    "pre_execution": "PASS",
-    "post_execution": "PASS",
-    "coherence": 0.89,
-    "noise": 0.15
-  },
-  "key_findings": {
-    "cci_score": 0.87,
-    "emergence_time": 485,
-    "stability": "high"
-  },
-  "paper_references": [
-    "CCI Paper 2024 - Figure 3"
-  ]
-}
-```
+| Study | Tag | Files |
+|---|---|---|
+| Trust and survival study grid | stand-in | [studies/trust_survival/study.yml](studies/trust_survival/study.yml), [studies/trust_survival/adapter_trust.py](studies/trust_survival/adapter_trust.py) |
+| Saved trust and survival outputs | broken | [studies/trust_survival/study.yml](studies/trust_survival/study.yml), [results/archive/](results/archive/) |
+| Trust wave-propagation study | broken | [studies/trust_survival/adapter_trust_wave_propagation.py](studies/trust_survival/adapter_trust_wave_propagation.py) |
+| FIS trust and hope stabilizers | synthetic | [studies/fis_trust_hope_stabilizers.yml](studies/fis_trust_hope_stabilizers.yml), [adapters/fis_trust_hope_stabilizers.py](adapters/fis_trust_hope_stabilizers.py) |
+| FIS emotion CCI stabilizers | synthetic | [studies/fis_emotion_cci_stabilizers.yml](studies/fis_emotion_cci_stabilizers.yml), [adapters/fis_emotion_cci_stabilizers.py](adapters/fis_emotion_cci_stabilizers.py) |
+| FIS AI safety toolkit study | synthetic | [studies/fis_ai_safety_toolkit.yml](studies/fis_ai_safety_toolkit.yml), [adapters/fis_ai_safety_toolkit.py](adapters/fis_ai_safety_toolkit.py) |
+| Religion as a Collective Hope Mechanism | broken | [meaning_experiment.py](meaning_experiment.py), [experiments/meaning_experiment.py](experiments/meaning_experiment.py) |
+| AI self-rating study path | broken | [ai_consciousness_deep_test.py](ai_consciousness_deep_test.py), [simulation_core.py](simulation_core.py) |
+| Consciousness fingerprint outputs | synthetic | [consciousness_fingerprint.py](consciousness_fingerprint.py), [outputs_fingerprint/](outputs_fingerprint/), [outputs_crossseed/](outputs_crossseed/) |
+| Agent confidence calibration runs | synthetic | [experiments/calibration_experiment.py](experiments/calibration_experiment.py), [outputs/calibration/](outputs/calibration/) |
+| Baby-Universe Lab | synthetic | [baby_universe_lab.py](baby_universe_lab.py) |
+| Phase 26F stability plateau | broken | [phase26f_stability_plateau_runner.py](phase26f_stability_plateau_runner.py), [results/archive/](results/archive/) |
 
 ---
 
-## Contributing New Experiments
+## OpenLaws, open data, and survey tables
 
-1. **Choose template** - Select appropriate template above
-2. **Define research question** - Clear, testable hypothesis
-3. **Configure parameters** - Agent count, duration, etc.
-4. **Set validation criteria** - Guardian thresholds
-5. **Run with Guardian** - Ensure validation passes
-6. **Document results** - Update this index
-7. **Link to papers** - Add to RESEARCH_MAPPING.md if applicable
+| Item | Tag | Files |
+|---|---|---|
+| OpenLaws CCI tracking study | stand-in | [openlaws_studies/cci_tracking_v1_0/study.yml](openlaws_studies/cci_tracking_v1_0/study.yml), [openlaws_studies/adapters/cci_tracking_adapter.py](openlaws_studies/adapters/cci_tracking_adapter.py) |
+| Open Family mini-labs | stand-in | [open_family/](open_family/), [open_family/openlife_lab/studies/openlife_phase43.yml](open_family/openlife_lab/studies/openlife_phase43.yml) |
+| Open-data integration reports | synthetic | [open_data/PHASE5_COMPLETION_REPORT.md](open_data/PHASE5_COMPLETION_REPORT.md), [open_data/synthesis_narrative.md](open_data/synthesis_narrative.md) |
+| WVS / ESS / GSS / OECD standardized tables | synthetic | [open_data/standardized/](open_data/standardized/) |
+| Open-data standardization script | synthetic | [etl_open.py](etl_open.py), [open_data/etl_processing_log.json](open_data/etl_processing_log.json) |
+| Raw WVS, ESS, GSS, and OECD downloads | broken | [open_data/](open_data/), [data_sources/](data_sources/) |
+| Real-world validation module | real | [real_world_validation/](real_world_validation/), [real_world_validation/fetchers.py](real_world_validation/fetchers.py) |
+| Cached Our World in Data COVID file | real | `.cache/real_world/raw/owid/covid_data.csv` |
+| Cached Stooq market file | real | `.cache/real_world/raw/stooq/market_^spx_d.csv` |
+| Cached World Bank indicator files | broken | `.cache/real_world/raw/worldbank/gini_ITA.csv`, `.cache/real_world/raw/worldbank/gdp_growth_ITA.csv` |
+| Observations pack | synthetic | [observations/](observations/), [observations/meta_info.json](observations/meta_info.json) |
 
----
-
-## Questions?
-
-**"Which experiment should I run first?"**
-→ Start with basic experiments: `basic_cci.yaml`, `semantic_emergence.yaml`, `temporal_flow.yaml`
-
-**"How do I reproduce paper results?"**
-→ See RESEARCH_MAPPING.md for experiment↔paper connections
-
-**"Can I modify existing experiments?"**
-→ Yes, but maintain Guardian thresholds unless charter-approved
-
-**"How do I create AutoLab experiments?"**
-→ Use `python -m src.autolab` with research question
-
-**"Where are experiment results saved?"**
-→ `data/results/[category]/[experiment_name]/`
+The COVID and Stooq cache paths are real files in this checkout. They are listed here as paths, not as Markdown links, because some tools skip hidden folders.
 
 ---
 
-**Last Updated:** 2024-01-26  
-**Total Experiments:** 96 (32 CCI, 28 Meaning, 24 Time, 12 Integration)  
-**Guardian Validated:** 100%  
-**Related Docs:** [README.md](README.md), [RESEARCH_MAPPING.md](RESEARCH_MAPPING.md), [API_GUIDE.md](API_GUIDE.md)
+## Retired or leftover runners
+
+| Item | Tag | Files |
+|---|---|---|
+| Python stand-in simulation server | stand-in | [experiments/runner/python_shim.py](experiments/runner/python_shim.py) |
+| Saved gateway experiment results | stand-in, archived | `shim_runs/` was removed from the working tree. See [ARCHIVE_NOTES.md](ARCHIVE_NOTES.md). |
+| Experiment gateway | broken | [experiments/runner/plan.ts](experiments/runner/plan.ts), [experiments/runner/dispatch.ts](experiments/runner/dispatch.ts), [experiments/runner/collect.ts](experiments/runner/collect.ts) |
+| Toy ultimate-simulation harness | synthetic | [01_CORE_SIMULATION/ultimate_simulation_optimized.py](01_CORE_SIMULATION/ultimate_simulation_optimized.py), [scripts/run_phase31b_sweep.py](scripts/run_phase31b_sweep.py) |
+| Saved simulation snapshot from 11 October 2025 | synthetic | [simulation_20251011_213947/results.json](simulation_20251011_213947/results.json) |
+| Lightweight simulation stubs | synthetic | [simulation_core.py](simulation_core.py) |
+| Retired engine version generators | retired / synthetic | [engines/guardian/run_version.py](engines/guardian/run_version.py), [engines/truthlens/run_version.py](engines/truthlens/run_version.py), [engines/meaningforge/run_version.py](engines/meaningforge/run_version.py), [engines/originchain/run_version.py](engines/originchain/run_version.py), [engines/aletheia/run_version.py](engines/aletheia/run_version.py) |
+
+The `experiments/` folder also contains many older Python experiment scripts, such as [experiments/belief_experiment.py](experiments/belief_experiment.py) and [experiments/survival_experiment.py](experiments/survival_experiment.py). Those files exist. They are not automatically tagged real. Check [RESEARCH_AUDIT.md](RESEARCH_AUDIT.md) before treating a script as a verified result.
+
+---
+
+## Related docs
+
+- [README.md](README.md)
+- [RESEARCH_MAPPING.md](RESEARCH_MAPPING.md)
+- [RESEARCH_AUDIT.md](RESEARCH_AUDIT.md)
+- [ARCHIVE_NOTES.md](ARCHIVE_NOTES.md)
+- [API_GUIDE.md](API_GUIDE.md)

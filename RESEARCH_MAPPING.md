@@ -1,500 +1,155 @@
-# Research Mapping: Code ↔ Papers
+# HYMetaLab research map
 
-**How HYMetaLab simulations connect to published research**
+This map connects the lab's research themes to files that actually exist in the repository. Each item uses the same tags as [RESEARCH_AUDIT.md](RESEARCH_AUDIT.md): **real**, **stand-in**, **synthetic**, or **broken**.
 
-This document maps the relationship between code implementations in HYMetaLab and the research papers they support. Use this guide to understand which simulations validate which theoretical claims, and where to find specific implementations.
+The older version of this file mapped published CCI, meaning, and time papers onto line numbers in a root `main.py` and onto YAML experiments that are not in this repo. Those papers, line maps, and YAML files were template text. This rewrite replaces them.
 
----
+HYMetaLab explores coherence, meaning, trust, observation, openness, religion, light, and AI systems. The useful next step is to build on the real pieces and to rerun or retire the rest.
 
-## Overview
+Companion pages:
 
-HYMetaLab supports three interconnected research programs:
-
-1. **Cross-Contextual Inference (CCI)** - How meaning transfers across different contexts
-2. **Meaning Formation** - Emergence of semantic structure from agent interactions
-3. **Time Mechanics** - Temporal flow, memory, and causality in distributed systems
-
-Each research program has:
-- **Published papers** articulating theoretical frameworks
-- **Core implementation** in `main.py` (4,307-line foundational model)
-- **Experiment suite** testing specific hypotheses
-- **Guardian validation** ensuring research integrity
+- [README.md](README.md) — what works today
+- [EXPERIMENTS.md](EXPERIMENTS.md) — experiments list
+- [research_audit.json](research_audit.json) — machine-readable audit
 
 ---
 
-## 1. Cross-Contextual Inference (CCI)
+## Coherence and CCI
 
-### Published Research
+| Item | Tag | Where |
+|---|---|---|
+| CCI math library | real | [core/cci_math.py](core/cci_math.py), [tests/test_cci_math.py](tests/test_cci_math.py) |
+| CCI helper that fills missing scores with defaults | stand-in | [core/cci_math.py](core/cci_math.py) |
+| Coherence sensors | synthetic | [coherence_sensors.py](coherence_sensors.py) |
+| First verified coordination/shock sweep | real | [results/verified_step3/](results/verified_step3/), [scripts/run_verified_step3.py](scripts/run_verified_step3.py) |
+| Stability Lab | real | [reslab/](reslab/), [reslab/sim_wrapper.py](reslab/sim_wrapper.py) |
 
-**"Cross-Contextual Inference: Meaning Preservation Across Domain Boundaries" (2024)**
-- **Core claim**: Agents can maintain semantic coherence when switching between different contextual domains
-- **Key finding**: CCI stability requires contextual overlap ≥30% for meaning preservation
-- **Validation**: Guardian-enforced coherence ≥0.85 across context switches
-
-**"CCI in Multi-Agent Systems: Emergence and Stability" (2024)**
-- **Core claim**: CCI emerges naturally from interaction patterns, not pre-programmed rules
-- **Key finding**: Network topology affects CCI convergence speed (scale-free networks 40% faster)
-- **Validation**: AutoLab discovered optimal topology parameters through UCB learning
-
-### Code Implementation
-
-#### Core CCI Mechanics (`main.py` lines 1200-1450)
-
-```python
-class Agent:
-    def cross_contextual_inference(self, source_context, target_context):
-        """
-        Transfer meaning from source to target context
-        
-        Implementation of CCI algorithm from paper:
-        1. Extract semantic core from source context
-        2. Map to target context representation space
-        3. Validate coherence with Guardian thresholds
-        """
-        semantic_core = self.extract_meaning(source_context)
-        mapped_meaning = self.context_mapper.transfer(
-            semantic_core, 
-            target_context
-        )
-        
-        # Guardian validation: ensure coherence maintained
-        coherence = self.measure_coherence(mapped_meaning)
-        assert coherence >= 0.85, "CCI coherence below threshold"
-        
-        return mapped_meaning
-```
-
-**Key components:**
-- **Lines 1200-1250**: Semantic extraction from source context
-- **Lines 1260-1320**: Context mapping algorithm (implements overlap calculation)
-- **Lines 1330-1380**: Coherence measurement (used by Guardian)
-- **Lines 1390-1450**: CCI stability tracking over time
-
-#### Context Switching (`main.py` lines 1500-1650)
-
-```python
-def switch_context(self, new_context, transition_speed="normal"):
-    """
-    Context transition with meaning preservation
-    
-    Validates paper claim: 30% overlap required for stability
-    """
-    overlap = self.calculate_overlap(self.current_context, new_context)
-    
-    if overlap < 0.30:
-        # Insufficient overlap - gradual transition required
-        self.gradual_context_shift(new_context, steps=10)
-    else:
-        # Sufficient overlap - direct switch safe
-        self.current_context = new_context
-```
-
-**Key components:**
-- **Lines 1500-1540**: Overlap calculation (30% threshold validation)
-- **Lines 1550-1600**: Gradual transition algorithm for low overlap
-- **Lines 1610-1650**: Context history tracking for CCI analysis
-
-#### Meaning Transfer (`main.py` lines 1700-1850)
-
-Implements the semantic preservation mechanism that enables CCI across domains.
-
-**Key components:**
-- **Lines 1700-1750**: Semantic core extraction (domain-invariant meaning)
-- **Lines 1760-1800**: Transfer function (maps meaning to new domain)
-- **Lines 1810-1850**: Preservation validation (measures semantic loss)
-
-### Experiments
-
-| Experiment | Paper Claim Validated | Guardian Threshold |
-|------------|----------------------|-------------------|
-| `cci_experiments/basic_cci.yaml` | CCI emergence from interactions | coherence ≥0.85 |
-| `cci_experiments/context_transfer.yaml` | 30% overlap requirement | coherence ≥0.85, overlap ≥0.30 |
-| `cci_experiments/cci_stability.yaml` | Long-term CCI persistence | coherence ≥0.85 over 1000 steps |
-| `cci_experiments/network_topology.yaml` | Scale-free networks optimize CCI | convergence_speed measured |
-| `cci_experiments/multi_domain.yaml` | CCI works across 3+ domains | coherence ≥0.85 across all |
-
-### Data Files
-
-Results supporting paper figures and tables:
-- `data/results/cci/overlap_vs_stability.json` → Paper Figure 3
-- `data/results/cci/network_topology_comparison.json` → Paper Table 2
-- `data/results/cci/emergence_timeline.json` → Paper Figure 5
+`compute_cci_stabilized` is scoring math. It is not, by itself, a saved study result. In the verified Step 3 run, CCI stayed near zero because the measured inputs were small. That is a recorded result, not a claim that the agents had high CCI.
 
 ---
 
-## 2. Meaning Formation
+## Meaning
 
-### Published Research
+| Item | Tag | Where |
+|---|---|---|
+| MeaningForge core | real | [meaning_core.py](meaning_core.py), [tests/test_meaningforge_v1.py](tests/test_meaningforge_v1.py) |
+| MeaningForge Phase 3 wrapper | stand-in | [meaningforge_wrapper.py](meaningforge_wrapper.py), [open_data/validation/meaningforge_report.json](open_data/validation/meaningforge_report.json) |
+| MeaningForge command-line link | broken | `tools/meaningforge_cli.py` is a broken symbolic link |
+| Phase 33 cooperative meaning study | synthetic | [studies/phase33_coop_meaning.yml](studies/phase33_coop_meaning.yml), [adapters/phase33_coop_meaning.py](adapters/phase33_coop_meaning.py) |
+| EX21 meaning resonance | synthetic | [light_experiments_phase3.py](light_experiments_phase3.py), [HYMetaLab/light_phase3/EX21_MEANING_RESONANCE/](HYMetaLab/light_phase3/EX21_MEANING_RESONANCE/) |
 
-**"Emergent Semantics in Multi-Agent Interaction Networks" (2024)**
-- **Core claim**: Meaning emerges from interaction patterns without centralized coordination
-- **Key finding**: Semantic convergence occurs in ~500 interaction cycles for 10-agent systems
-- **Validation**: Guardian noise ≤0.20 prevents random drift during convergence
-
-**"Meaning Dynamics: From Interaction to Understanding" (2023)**
-- **Core claim**: Shared meaning requires bidirectional information flow
-- **Key finding**: Unidirectional communication produces 60% less semantic stability
-- **Validation**: Interaction symmetry metrics tracked via Guardian
-
-### Code Implementation
-
-#### Semantic Structures (`main.py` lines 2000-2300)
-
-```python
-class SemanticStructure:
-    def __init__(self):
-        self.meaning_graph = {}  # Nodes = concepts, edges = relations
-        self.stability_score = 0.0
-        
-    def evolve(self, interactions):
-        """
-        Update semantic structure based on agent interactions
-        
-        Implements emergence algorithm from paper:
-        - Local interactions → global semantic patterns
-        - No centralized coordination required
-        - Convergence validated by Guardian noise threshold
-        """
-        for interaction in interactions:
-            self.integrate_interaction(interaction)
-            
-        # Guardian validation: ensure noise doesn't dominate
-        noise = self.measure_semantic_noise()
-        assert noise <= 0.20, "Semantic noise exceeds threshold"
-```
-
-**Key components:**
-- **Lines 2000-2080**: Semantic graph construction (concepts + relations)
-- **Lines 2090-2150**: Emergence dynamics (local → global patterns)
-- **Lines 2160-2220**: Stability measurement (resistance to perturbation)
-- **Lines 2230-2300**: Noise calculation (random vs structured semantic change)
-
-#### Interaction Protocols (`main.py` lines 2350-2550)
-
-```python
-class InteractionProtocol:
-    def exchange_meaning(self, agent_a, agent_b, bidirectional=True):
-        """
-        Agent-to-agent semantic exchange
-        
-        Validates paper claim: bidirectional flow required for stability
-        """
-        # A → B information transfer
-        meaning_ab = agent_a.share_meaning()
-        agent_b.integrate_meaning(meaning_ab)
-        
-        if bidirectional:
-            # B → A information transfer
-            meaning_ba = agent_b.share_meaning()
-            agent_a.integrate_meaning(meaning_ba)
-            
-        return self.measure_stability()
-```
-
-**Key components:**
-- **Lines 2350-2410**: Bidirectional vs unidirectional protocols
-- **Lines 2420-2480**: Information exchange mechanics
-- **Lines 2490-2550**: Stability comparison (validates 60% finding)
-
-#### Meaning Convergence (`main.py` lines 2600-2800)
-
-Tracks how individual agent meanings converge toward shared semantics.
-
-**Key components:**
-- **Lines 2600-2670**: Convergence detection algorithm
-- **Lines 2680-2740**: Convergence speed measurement (validates 500-cycle finding)
-- **Lines 2750-2800**: Divergence prevention (Guardian-enforced bounds)
-
-### Experiments
-
-| Experiment | Paper Claim Validated | Guardian Threshold |
-|------------|----------------------|-------------------|
-| `meaning_experiments/semantic_emergence.yaml` | Emergence from interactions | noise ≤0.20 |
-| `meaning_experiments/interaction_patterns.yaml` | Network structure affects emergence | coherence ≥0.85 |
-| `meaning_experiments/meaning_stability.yaml` | Bidirectional flow requirement | stability measured |
-| `meaning_experiments/convergence_speed.yaml` | 500-cycle convergence finding | convergence tracked |
-| `meaning_experiments/perturbation_test.yaml` | Resistance to disruption | noise ≤0.20 |
-
-### Data Files
-
-Results supporting paper figures and tables:
-- `data/results/meaning/emergence_dynamics.json` → Paper Figure 2
-- `data/results/meaning/bidirectional_vs_unidirectional.json` → Paper Figure 4
-- `data/results/meaning/convergence_curves.json` → Paper Figure 6
+MeaningForge reads text. It does not run the agent world.
 
 ---
 
-## 3. Time Mechanics
+## Trust and survival
 
-### Published Research
+| Item | Tag | Where |
+|---|---|---|
+| Trust and survival study grid | stand-in | [studies/trust_survival/study.yml](studies/trust_survival/study.yml), [studies/trust_survival/adapter_trust.py](studies/trust_survival/adapter_trust.py) |
+| Saved trust and survival outputs | broken | [results/archive/](results/archive/) |
+| Trust wave-propagation study | broken | [studies/trust_survival/adapter_trust_wave_propagation.py](studies/trust_survival/adapter_trust_wave_propagation.py) |
+| FIS trust and hope stabilizers | synthetic | [studies/fis_trust_hope_stabilizers.yml](studies/fis_trust_hope_stabilizers.yml), [adapters/fis_trust_hope_stabilizers.py](adapters/fis_trust_hope_stabilizers.py) |
+| FIS emotion CCI stabilizers | synthetic | [studies/fis_emotion_cci_stabilizers.yml](studies/fis_emotion_cci_stabilizers.yml), [adapters/fis_emotion_cci_stabilizers.py](adapters/fis_emotion_cci_stabilizers.py) |
 
-**"Temporal Flow in Multi-Agent Systems: Memory and Causality" (2024)**
-- **Core claim**: Time emerges from causal relationships between events, not from external clock
-- **Key finding**: Memory depth affects causal inference accuracy (depth ≥50 required)
-- **Validation**: Guardian tracks causal coherence over temporal sequences
-
-**"Time as Emergent Property in Distributed Systems" (2023)**
-- **Core claim**: Distributed agents can synchronize temporal understanding without global time
-- **Key finding**: Local causality sufficient for global temporal consistency
-- **Validation**: Temporal coherence ≥0.85 maintained across all agents
-
-### Code Implementation
-
-#### Time Dynamics (`main.py` lines 3000-3250)
-
-```python
-class TemporalAgent:
-    def __init__(self, memory_depth=50):
-        self.memory = deque(maxlen=memory_depth)  # Event history
-        self.causal_graph = {}  # Event → caused events
-        
-    def perceive_time(self):
-        """
-        Construct temporal understanding from causal relationships
-        
-        Implements paper's emergent time theory:
-        - No external clock reference
-        - Time = sequence of causally-linked events
-        - Synchronization emerges from shared causality
-        """
-        temporal_sequence = self.construct_causal_chain()
-        temporal_coherence = self.measure_consistency()
-        
-        # Guardian validation: ensure temporal coherence
-        assert temporal_coherence >= 0.85, "Temporal coherence lost"
-        
-        return temporal_sequence
-```
-
-**Key components:**
-- **Lines 3000-3070**: Event-based time representation (no global clock)
-- **Lines 3080-3150**: Causal chain construction (builds temporal sequence)
-- **Lines 3160-3210**: Temporal coherence measurement (Guardian metric)
-- **Lines 3220-3250**: Synchronization emergence (distributed coordination)
-
-#### Memory Systems (`main.py` lines 3300-3500)
-
-```python
-class MemorySystem:
-    def __init__(self, depth=50):
-        self.short_term = deque(maxlen=depth)
-        self.causal_accuracy_history = []
-        
-    def store_event(self, event):
-        """
-        Store event with causal metadata
-        
-        Validates paper claim: depth ≥50 required for accurate inference
-        """
-        self.short_term.append(event)
-        
-        if len(self.short_term) >= 50:
-            accuracy = self.evaluate_causal_inference()
-            self.causal_accuracy_history.append(accuracy)
-```
-
-**Key components:**
-- **Lines 3300-3370**: Memory depth implementation (validates ≥50 finding)
-- **Lines 3380-3440**: Causal inference from memory (accuracy tracking)
-- **Lines 3450-3500**: Memory-causality relationship analysis
-
-#### Causality Tracking (`main.py` lines 3550-3750)
-
-Implements the causal inference mechanism that enables emergent time.
-
-**Key components:**
-- **Lines 3550-3620**: Event causality detection (A caused B determination)
-- **Lines 3630-3690**: Causal graph construction (network of dependencies)
-- **Lines 3700-3750**: Distributed synchronization (shared causal understanding)
-
-### Experiments
-
-| Experiment | Paper Claim Validated | Guardian Threshold |
-|------------|----------------------|-------------------|
-| `time_experiments/temporal_flow.yaml` | Time emerges from causality | coherence ≥0.85 |
-| `time_experiments/memory_persistence.yaml` | Memory depth ≥50 requirement | causal_accuracy tracked |
-| `time_experiments/causal_structure.yaml` | Causal inference accuracy | coherence ≥0.85 |
-| `time_experiments/distributed_sync.yaml` | No global clock needed | temporal_coherence ≥0.85 |
-| `time_experiments/temporal_consistency.yaml` | Shared time from shared causality | coherence ≥0.85 |
-
-### Data Files
-
-Results supporting paper figures and tables:
-- `data/results/time/emergence_vs_clock.json` → Paper Figure 1
-- `data/results/time/memory_depth_vs_accuracy.json` → Paper Table 1
-- `data/results/time/distributed_synchronization.json` → Paper Figure 7
+The verified Step 3 sweep is the current real survival result: at shock 0.40, higher coordination went with lower survival in that bounded setting. See [results/verified_step3/REPORT.md](results/verified_step3/REPORT.md).
 
 ---
 
-## 4. Integration Studies
+## Observation and light
 
-Some experiments test interactions between multiple phenomena:
+| Item | Tag | Where |
+|---|---|---|
+| EX01 light-speed wavefront timing | real | [ex01_wavefront_timing.py](ex01_wavefront_timing.py), [HYMetaLab/light/EX01_LIGHT_SPEED/20251020/seed_17/summary.json](HYMetaLab/light/EX01_LIGHT_SPEED/20251020/seed_17/summary.json) |
+| EX02–EX12 formula or stand-in light studies | stand-in, except EX03 which is broken | [light_experiments_ex02_ex12.py](light_experiments_ex02_ex12.py), [HYMetaLab/light/](HYMetaLab/light/) |
+| EX13–EX17 phase-2 light studies | stand-in | [light_experiments_phase2.py](light_experiments_phase2.py), [HYMetaLab/light_phase2/](HYMetaLab/light_phase2/) |
+| EX18 metrology | broken | [HYMetaLab/light_phase2/EX18_METROLOGY/](HYMetaLab/light_phase2/EX18_METROLOGY/) |
+| EX19–EX24 phase-3 light studies | synthetic | [light_experiments_phase3.py](light_experiments_phase3.py), [HYMetaLab/light_phase3/](HYMetaLab/light_phase3/) |
+| EX20 observer density | synthetic | [HYMetaLab/light_phase3/EX20_OBSERVER_DENSITY/](HYMetaLab/light_phase3/EX20_OBSERVER_DENSITY/) |
+| Light-series validation stamps | stand-in | [validators/guardian.py](validators/guardian.py), [light_coordinator.py](light_coordinator.py) |
+| Observations pack | synthetic | [observations/](observations/), [observations/meta_info.json](observations/meta_info.json) |
 
-| Experiment | Phenomena Combined | Research Question |
-|------------|-------------------|------------------|
-| `integration_tests/cci_meaning_interaction.yaml` | CCI + Meaning | Does CCI accelerate meaning convergence? |
-| `integration_tests/meaning_time_coupling.yaml` | Meaning + Time | How does temporal memory affect semantic stability? |
-| `integration_tests/cci_temporal_persistence.yaml` | CCI + Time | Can CCI maintain across large temporal gaps? |
-| `integration_tests/full_system_test.yaml` | All Three | Comprehensive system validation |
-
-These experiments appear in multiple papers as they bridge research domains.
+EX01 is the light result worth building on. The later light folders are kept so the audit trail stays intact.
 
 ---
 
-## Using This Mapping
+## Openness and open data
 
-### To Understand a Paper's Implementation
+| Item | Tag | Where |
+|---|---|---|
+| OpenLaws CCI tracking study | stand-in | [openlaws_studies/cci_tracking_v1_0/study.yml](openlaws_studies/cci_tracking_v1_0/study.yml) |
+| Open Family mini-labs | stand-in | [open_family/](open_family/) |
+| Open-data integration reports | synthetic | [open_data/PHASE5_COMPLETION_REPORT.md](open_data/PHASE5_COMPLETION_REPORT.md), [open_data/synthesis_narrative.md](open_data/synthesis_narrative.md) |
+| Generated WVS, ESS, GSS, and OECD tables | synthetic | [open_data/standardized/](open_data/standardized/) |
+| Open-data standardization script | synthetic | [etl_open.py](etl_open.py) |
+| Raw survey downloads | broken | [open_data/](open_data/), [data_sources/](data_sources/) |
+| Real-world validation module | real | [real_world_validation/](real_world_validation/) |
+| Cached COVID and market files | real | `.cache/real_world/raw/owid/covid_data.csv`, `.cache/real_world/raw/stooq/market_^spx_d.csv` |
+| Cached World Bank files | broken | `.cache/real_world/raw/worldbank/` |
 
-1. Find the paper in the sections above
-2. Note the code line references (e.g., `main.py` lines 1200-1450)
-3. Review the corresponding experiment files
-4. Check data files for results supporting paper figures
+The generated survey tables are not downloaded respondent data. The COVID and market caches are real downloads.
 
-**Example: "How is the 30% overlap finding from the CCI paper implemented?"**
-- Code: `main.py` lines 1500-1540 (overlap calculation)
-- Experiment: `cci_experiments/context_transfer.yaml`
-- Data: `data/results/cci/overlap_vs_stability.json`
-- Paper reference: Figure 3
+---
 
-### To Find Code for a Specific Claim
+## Religion
 
-Use this reference table:
+| Item | Tag | Where |
+|---|---|---|
+| Religion as a Collective Hope Mechanism | broken | [meaning_experiment.py](meaning_experiment.py), [experiments/meaning_experiment.py](experiments/meaning_experiment.py) |
+| Core agent world, which includes religion-related simulation features | real | [01_CORE_SIMULATION/main.py](01_CORE_SIMULATION/main.py) |
 
-| Research Claim | Code Location | Experiment | Guardian Validation |
-|----------------|---------------|------------|-------------------|
-| CCI requires 30% overlap | `main.py` 1500-1540 | `context_transfer.yaml` | coherence ≥0.85 |
-| Meaning emerges in ~500 cycles | `main.py` 2680-2740 | `convergence_speed.yaml` | noise ≤0.20 |
-| Bidirectional flow improves stability 60% | `main.py` 2490-2550 | `interaction_patterns.yaml` | stability tracked |
-| Memory depth ≥50 for causal inference | `main.py` 3300-3370 | `memory_persistence.yaml` | accuracy tracked |
-| Time emerges from causality | `main.py` 3000-3070 | `temporal_flow.yaml` | coherence ≥0.85 |
+The named religion study script exists, but its saved output folder is missing. The script is a self-contained random agent model. It does not call `01_CORE_SIMULATION/main.py`.
 
-### To Reproduce Paper Results
+---
 
-1. Locate the experiment file from the mapping tables above
-2. Run: `python -m src.simulation_runner --experiment [experiment_file]`
-3. Results saved to `data/results/[category]/`
-4. Compare with paper's reported metrics
-5. Guardian logs validate that thresholds were maintained
+## AI systems and self-rating
 
-**Example: Reproduce CCI stability findings**
+| Item | Tag | Where |
+|---|---|---|
+| AI self-rating study path | broken | [ai_consciousness_deep_test.py](ai_consciousness_deep_test.py), [simulation_core.py](simulation_core.py) |
+| Consciousness fingerprint outputs | synthetic | [consciousness_fingerprint.py](consciousness_fingerprint.py), [outputs_fingerprint/](outputs_fingerprint/) |
+| Agent confidence calibration runs | synthetic | [experiments/calibration_experiment.py](experiments/calibration_experiment.py), [outputs/calibration/](outputs/calibration/) |
+| FIS AI safety toolkit study | synthetic | [studies/fis_ai_safety_toolkit.yml](studies/fis_ai_safety_toolkit.yml), [adapters/fis_ai_safety_toolkit.py](adapters/fis_ai_safety_toolkit.py) |
+| AutoLab Lite | real | [auto_lab.py](auto_lab.py), [lab_techs_runner.py](lab_techs_runner.py) |
+| AutoLab Studio and desktop UI | real | [apps/autolab_studio.py](apps/autolab_studio.py), [apps/autolab_desktop/](apps/autolab_desktop/) |
+| AutoLab feedback from the Guardian field index | broken | [autolab/feedback_loop.py](autolab/feedback_loop.py) |
+
+AutoLab is a real runner around the modular simulation. It is not a saved scientific discovery by itself.
+
+---
+
+## Core simulation and lab tools
+
+| Item | Tag | Where |
+|---|---|---|
+| Core agent world simulation | real | [01_CORE_SIMULATION/main.py](01_CORE_SIMULATION/main.py) |
+| Modular simulation package | real | [sim/experiments.py](sim/experiments.py), [sim/world.py](sim/world.py), [sim/run_study.py](sim/run_study.py) |
+| Extended simulation package | real | [sim_ext/extended_sweep.py](sim_ext/extended_sweep.py), [sim_ext/self_modeling.py](sim_ext/self_modeling.py) |
+| Bridge that can launch the real simulation | real | [adapters/real_sim_shim.py](adapters/real_sim_shim.py) |
+| Fake simulation used for adapter tests | stand-in | [adapters/fake_sim_main.py](adapters/fake_sim_main.py) |
+| Guardian v4 document checker | real | [qc/guardian_v4/guardian_v4.py](qc/guardian_v4/guardian_v4.py) |
+| Guardian stub used by pipelines | stand-in, test-only | [tools/guardian_stub.py](tools/guardian_stub.py) |
+| OriginChain core | real | [originchain_core.py](originchain_core.py), [tools/origin_cli.py](tools/origin_cli.py) |
+| OriginChain merge script | real | [originchain.py](originchain.py) |
+| TruthLens causal and evidence helpers | real | [causal_parser.py](causal_parser.py), [truthgraph_builder.py](truthgraph_builder.py) |
+| TruthLens core stub | stand-in | [truthlens_impl.py](truthlens_impl.py) |
+| TruthLens command-line tool | broken | [tools/truthlens_cli.py](tools/truthlens_cli.py) |
+| Aletheia coherence calculator | synthetic | [aletheia_core.py](aletheia_core.py) |
+| Retired engine version generators | synthetic | [engines/](engines/) |
+
+Guardian v4, MeaningForge, and OriginChain are writing tools. They help check reports. They do not replace a simulation run.
+
+---
+
+## How to use this map
+
+1. Pick a theme above.
+2. Prefer items tagged **real**.
+3. If an item is **stand-in**, **synthetic**, or **broken**, read the matching section in [RESEARCH_AUDIT.md](RESEARCH_AUDIT.md) before using its numbers.
+4. To reproduce the first verified experiment, run:
+
 ```bash
-python -m src.simulation_runner \
-    --experiment experiments/cci_experiments/cci_stability.yaml \
-    --output data/results/cci/reproduction/
-
-# Compare with paper results
-python -m tools.compare_results \
-    --paper-data data/results/cci/overlap_vs_stability.json \
-    --reproduction-data data/results/cci/reproduction/overlap_vs_stability.json
+python scripts/run_verified_step3.py --seeds 11,17,23,29,35 --out results/verified_step3 --verify-repeat
 ```
 
----
-
-## Guardian Validation in Research
-
-Every experiment run includes Guardian validation to ensure research integrity:
-
-### Pre-Execution Validation
-- Configuration sanity checks
-- Parameter bounds verification
-- Charter compliance (for threshold changes)
-
-### Post-Execution Validation
-- Coherence ≥0.85 (semantic consistency maintained)
-- Noise ≤0.20 (random effects bounded)
-- Expected outcome achieved (experiment-specific)
-
-### Validation Logs
-
-Guardian creates detailed logs for each experiment:
-```
-data/guardian_logs/
-├── cci_experiments/
-│   ├── basic_cci_20240115_validation.json
-│   └── context_transfer_20240115_validation.json
-├── meaning_experiments/
-│   └── semantic_emergence_20240116_validation.json
-└── time_experiments/
-    └── temporal_flow_20240117_validation.json
-```
-
-These logs are referenced in papers to demonstrate experimental rigor.
-
----
-
-## AutoLab Contributions
-
-AutoLab (autonomous learning system) has discovered several findings that became paper contributions:
-
-### AutoLab-Discovered Findings
-
-**CCI Research:**
-- Optimal context overlap varies by domain type (discovered via UCB exploration)
-- Network topology effect on CCI speed (40% improvement in scale-free networks)
-
-**Meaning Research:**
-- Interaction frequency affects convergence speed nonlinearly
-- Optimal agent diversity for semantic stability
-
-**Time Research:**
-- Memory depth interacts with causal complexity
-- Distributed synchronization requires minimum 3-agent clusters
-
-**AutoLab Logs:**
-```
-data/autolab_logs/
-├── hypothesis_generation_20240101-20240131.json
-├── ucb_learning_curves.json
-└── discovered_parameters.json
-```
-
-These discoveries are noted in papers with acknowledgment to AutoLab's contribution.
-
----
-
-## Code Stability and Research Continuity
-
-### Why main.py is Monolithic
-
-The 4,307-line `main.py` file is **intentionally monolithic** to ensure research continuity:
-
-1. **200+ Agent fields encode the entire theoretical framework**
-2. **100+ experiments depend on this stable schema**
-3. **Decomposition would break research reproducibility**
-4. **Changes cascade across three research programs**
-
-**This is a feature, not a bug.** Research code prioritizes theoretical coherence over software engineering modularity.
-
-### Adding New Research
-
-When extending the framework:
-
-1. **Add to main.py** - Don't create new modules for core theory
-2. **Write experiments** - Test new ideas with Guardian validation
-3. **Update this mapping** - Document code↔paper connections
-4. **Run AutoLab** - Let autonomous learning explore parameter space
-
----
-
-## Questions?
-
-**"Where is the code for [specific paper claim]?"**
-→ Use the mapping tables in sections 1-3 above
-
-**"How do I reproduce paper results?"**
-→ See "To Reproduce Paper Results" section
-
-**"Can I modify main.py safely?"**
-→ Only with deep understanding of cascading effects - consult research team first
-
-**"Where are the raw data files?"**
-→ `data/results/[category]/` - organized by research domain
-
-**"How does Guardian ensure research integrity?"**
-→ See "Guardian Validation in Research" section
-
----
-
-**Last Updated:** 2024-01-26  
-**Maintained By:** Research Team  
-**Related Docs:** [README.md](README.md), [EXPERIMENTS.md](EXPERIMENTS.md), [API_GUIDE.md](API_GUIDE.md)
+The stand-in gateway outputs that used to live in `shim_runs/` are still in git history. See [ARCHIVE_NOTES.md](ARCHIVE_NOTES.md).

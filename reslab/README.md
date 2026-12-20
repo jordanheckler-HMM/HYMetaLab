@@ -1,67 +1,59 @@
----
-title: README.md
-date: 2025-10-16
-version: draft
-checksum: 9d200f409b77
----
+# Stability and Alignment Lab
 
-# Stability & Alignment Lab (Adapter Mode)
-This lab runs four experiments to help set policy for a **stable, human-aligned multi-agent system**:
+This lab runs four sweeps on the real modular agent-world simulation:
 
-1) **coord_sweep**: find the smallest coordination strength that keeps survival near max at shock=0.40  
-2) **ineq_ramp**: find the inequality elbow where survival degrades; set cap ~10–20% below it  
-3) **shock_chaos**: time series with shock spikes ≥0.50 to test recovery and resilience  
-4) **stability_grid**: heatmap at shock=0.50 to identify the safe operating region (coord vs inequality)
+1. **coord_sweep**: coordination strength versus survival at shock 0.40
+2. **ineq_ramp**: inequality versus survival
+3. **shock_chaos**: recovery after larger shocks
+4. **stability_grid**: coordination versus inequality
 
-### How it uses your sim
-- Calls the real modular agent-world simulation through `reslab/adapter.py`.
+## How it uses the simulation
+
+- `reslab/adapter.py` calls the mapped simulation function.
 - `configs/adapter_mapping.yaml` points at `reslab.sim_wrapper.run_consciousness_sim`.
 - That wrapper runs `sim.experiments.run_sim` and returns measured survival and coherence.
 
-### Outputs (ALL in `reslab/exports/`)
-- `coord_sweep.csv/.png`, `ineq_ramp.csv/.png`, `shock_chaos.csv/.png`, `stability_grid.csv/.png`  
-- `adapter_report.json` (what function/args were used)  
-- `summary.md` (one-page human readout you can upload back into ChatGPT)
+The older saved files under `reslab/results/` were mostly zeros from the broken adapter path. After Step 3, Stability Lab calls the real simulation. The first verified multi-seed result is in [../results/verified_step3/](../results/verified_step3/).
 
-### Quick start
+## Quick start
+
+From the repository root:
+
 ```bash
 bash reslab/run.sh
-Interpreting results (fast rules)
-If coord_sweep says coord_min_for_near_max_survival ≤ 0.60, your 0.60 target is safe; else raise it.
-If ineq_ramp elbow < 0.30, drop your inequality cap; if >0.30, you can keep or relax it slightly.
-Stability grid: aim to operate in cells where coord ≥ 0.60 and ineq ≤ 0.30 with survival within 2% of grid max.
-Chaos: confirm survival recovers quickly after spikes ≥0.50.
+```
 
----
+That script installs `reslab/requirements.txt` and then runs the four sweeps. The sweep configs include `configs/base.yaml`, which is a long run. For a short verified check, use:
 
-### What you'll do now
+```bash
+python scripts/run_verified_step3.py --seeds 11,17,23,29,35 --out results/verified_step3 --verify-repeat
+```
 
-1) Paste the prompt above in Cursor in your sim repo.  
-2) Run: `bash reslab/run.sh`.  
-3) Upload the contents of `reslab/exports/` here (the **CSV/PNGs + summary.md** are all in one place).
+## Outputs
 
-If your sim uses different arg names/returns, just fill `configs/adapter_mapping.yaml` (module, func, argmap, returns) and re-run.
+`bash reslab/run.sh` writes into `reslab/exports/`:
+
+- `coord_sweep.csv` / `.png`
+- `ineq_ramp.csv` / `.png`
+- `shock_chaos.csv` / `.png`
+- `stability_grid.csv` / `.png`
+- `adapter_report.json`
+- `summary.md`
 
 ## Methods
-Briefly state datasets, parameters, seeds, and procedures.
+
+The verified Step 3 run used 24 agents, 40 ticks, and seeds 11, 17, 23, 29, and 35. It swept coordination at shock 0.40 and shock at coordination 0.30. CCI was scored from the measured calibration, coherence, emergence, and noise. Guardian v4 scored the written report.
+
+The longer `reslab/run.sh` sweeps use the settings in `configs/base.yaml` and the four experiment YAML files under `configs/`.
 
 ## Limitations
-List key caveats (sampling bias, small N, model assumptions).
 
-## Evidence & Links
-- [Link 1](#)
-- [Link 2](#)
+These runs are simulation results. They depend on the current model, the chosen seeds, and the bounded settings. They are not measurements of people, institutions, or the physical world.
 
-Epistemic boundary: Results are contingent on dataset scope, fixed seeds, and current model versions; claims are provisional and subject to replication.
+The first verified run found that, at shock 0.40, higher coordination went with lower survival. That is a result from this model and these settings. It is not a general policy rule.
 
-## Data Sources
-- Primary: Simulation outputs from HYMetaLab framework
-- Seeds: Fixed for reproducibility
-- Version: Tracked in git repository
+## Related docs
 
-## References
-1. HYMetaLab Framework Documentation (internal)
-2. Guardian v4 Validation System
-3. Reproducibility standards per SOP v1.1
-
-**Citation Format:** Author (Year). Title. Framework/Journal.
+- [../README.md](../README.md)
+- [../RESEARCH_AUDIT.md](../RESEARCH_AUDIT.md)
+- [../results/verified_step3/REPORT.md](../results/verified_step3/REPORT.md)
