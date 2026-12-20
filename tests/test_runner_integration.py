@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Integration test for Guardian-gated lab_techs_runner.py"""
+
 import subprocess
 import sys
 from pathlib import Path

@@ -5,6 +5,7 @@ Validates resonance detection ≥85% accuracy
 
 v2 Resonance: Polarity, motifs, cadence testing
 """
+
 import sys
 from pathlib import Path
 

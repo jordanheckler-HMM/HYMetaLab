@@ -3,6 +3,7 @@
 OriginChain v1 Genesis Test Suite
 Tests for Emergence Quotient (EQ) calculation and monotonicity
 """
+
 import sys
 from pathlib import Path
 

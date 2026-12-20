@@ -4,6 +4,10 @@ TruthLens Core Implementation - Minimal Stub
 Provides basic text quality scoring for testing purposes
 """
 
+from __future__ import annotations
+
+import re
+
 
 class TruthLensCore:
     """
@@ -11,7 +15,8 @@ class TruthLensCore:
     Returns deterministic scores based on text features
     """
 
-    def __init__(self):
+    def __init__(self, config_path=None):
+        self.config_path = config_path
         self.weight_claim_clarity = 0.33
         self.weight_citation_presence = 0.33
         self.weight_causal_tokens = 0.34
@@ -25,23 +30,58 @@ class TruthLensCore:
             raise TypeError("Input must be a string")
 
         if not text or len(text.strip()) == 0:
-            return {"truth_index": 0.0, "error": "Empty text"}
+            return {
+                "truth_index": 0.0,
+                "word_count": 0,
+                "has_citations": False,
+                "components": {
+                    "claim_clarity": 0.0,
+                    "citation_presence": 0.0,
+                    "causal_tokens": 0.0,
+                },
+                "error": "Empty text",
+            }
 
-        # Simple heuristics for demonstration
-        score = 0.5  # baseline
-
-        # Citation presence (simple check for brackets/references)
-        if "[" in text and "]" in text:
-            score += 0.1
-        if any(word in text.lower() for word in ["et al", "doi", "http"]):
-            score += 0.1
-
-        # Clarity (penalize very short or very long texts)
         word_count = len(text.split())
-        if 20 <= word_count <= 200:
-            score += 0.1
+        citation_count = self._citation_count(text)
+        causal_count = self._causal_count(text)
 
-        # Causal tokens
+        claim_clarity = self._claim_clarity(text, word_count)
+        citation_presence = min(1.0, citation_count / 2.0)
+        causal_tokens = min(1.0, causal_count / 2.0)
+
+        score = (
+            self.weight_claim_clarity * claim_clarity
+            + self.weight_citation_presence * citation_presence
+            + self.weight_causal_tokens * causal_tokens
+        )
+        score = max(0.0, min(1.0, score))
+
+        return {
+            "truth_index": score,
+            "word_count": word_count,
+            "has_citations": citation_count > 0,
+            "components": {
+                "claim_clarity": claim_clarity,
+                "citation_presence": citation_presence,
+                "causal_tokens": causal_tokens,
+            },
+        }
+
+    def _citation_count(self, text: str) -> int:
+        count = 0
+        count += len(re.findall(r"\[[^\]]+\]", text))
+        count += len(re.findall(r"\([^)]*\d{4}[^)]*\)", text))
+        lowered = text.lower()
+        if "doi.org/" in lowered or "doi:" in lowered:
+            count += 1
+        if "http://" in lowered or "https://" in lowered:
+            count += 1
+        if "et al" in lowered:
+            count += 1
+        return count
+
+    def _causal_count(self, text: str) -> int:
         causal_words = [
             "because",
             "therefore",
@@ -50,20 +90,19 @@ class TruthLensCore:
             "leads to",
             "causes",
         ]
-        if any(word in text.lower() for word in causal_words):
-            score += 0.1
+        lowered = text.lower()
+        return sum(1 for word in causal_words if word in lowered)
 
-        # Hedge words (reduce score for excessive hedging)
-        hedge_words = ["might", "possibly", "perhaps", "maybe"]
+    def _claim_clarity(self, text: str, word_count: int) -> float:
+        score = 0.35
+        if 8 <= word_count <= 250:
+            score += 0.25
+        if re.search(r"\d", text):
+            score += 0.2
+        if any(token in text.lower() for token in ["mean", "ci", "p<", "n="]):
+            score += 0.2
+        hedge_words = ["might", "possibly", "perhaps", "maybe", "unclear"]
         hedge_count = sum(1 for word in hedge_words if word in text.lower())
-        if hedge_count > 3:
-            score -= 0.1
-
-        # Clamp to [0, 1]
-        score = max(0.0, min(1.0, score))
-
-        return {
-            "truth_index": score,
-            "word_count": word_count,
-            "has_citations": "[" in text and "]" in text,
-        }
+        if hedge_count:
+            score -= min(0.3, 0.1 * hedge_count)
+        return max(0.0, min(1.0, score))

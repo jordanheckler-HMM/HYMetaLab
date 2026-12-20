@@ -25,7 +25,7 @@ DHAZARD_MIN = -1.0
 DHAZARD_MAX = 0.05
 
 
-def test_scenario(
+def check_scenario(
     name, trust, hope, meaning, sensitivity=1.8, seeds=range(1, 6), noise=0.0
 ):
     """Test a scenario across multiple seeds."""
@@ -82,7 +82,7 @@ def main():
     ]
 
     for name, trust, hope, meaning in tests:
-        if not test_scenario(name, trust, hope, meaning, noise=0.0):
+        if not check_scenario(name, trust, hope, meaning, noise=0.0):
             all_tests_pass = False
 
     # Test with noise (stochastic)
@@ -91,7 +91,7 @@ def main():
     print("=" * 60)
 
     for name, trust, hope, meaning in tests:
-        if not test_scenario(
+        if not check_scenario(
             f"{name} (with noise)", trust, hope, meaning, noise=0.02, seeds=range(1, 21)
         ):
             all_tests_pass = False

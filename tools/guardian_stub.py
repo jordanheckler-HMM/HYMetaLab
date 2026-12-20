@@ -13,11 +13,12 @@ def _score_from_text(text: str) -> float:
 
 
 def run_guardian_checks(envelope) -> Tuple[Dict[str, float], list[str]]:
-    payload = (
-        envelope.payload
-        if hasattr(envelope, "payload") or isinstance(envelope, dict)
-        else envelope
-    )
+    if isinstance(envelope, dict):
+        payload = envelope.get("payload", envelope)
+    elif hasattr(envelope, "payload"):
+        payload = envelope.payload
+    else:
+        payload = envelope
     if hasattr(payload, "payload"):
         payload = payload.payload
     blob = json.dumps(payload, sort_keys=True)

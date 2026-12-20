@@ -3,6 +3,7 @@
 OriginChain v5 Catalyst Test Suite
 Tests for generative hypothesis system
 """
+
 import json
 import sys
 from pathlib import Path

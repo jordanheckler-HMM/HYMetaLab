@@ -6,17 +6,17 @@ jobs:
   build:
     runs-on: ubuntu-latest
     steps:
-      - uses: actions/checkout@v4
-      - uses: actions/setup-python@v5
-        with: {python-version: "3.10"}
+      - uses: actions/checkout@v7
+      - uses: actions/setup-python@v7
+        with: {python-version: "3.11"}
       - run: python -m pip install --upgrade pip
-      - run: pip install black ruff pytest mypy pre-commit
-      - run: pre-commit run --all-files
-      - run: pytest || true
-      - name: OpenLaws dry run
+      - run: pip install -r requirements.txt
+      - run: pip install ruff
+      - run: ruff check .
+      - run: black --check tests
+      - run: pytest -q
+      - name: OpenLaws CLI smoke check
         run: |
           if [ -f openlaws_automation.py ]; then
-            python openlaws_automation.py run --dry || true
-            python openlaws_automation.py validate --dry || true
-            python openlaws_automation.py report --dry || true
+            python openlaws_automation.py --help
           fi

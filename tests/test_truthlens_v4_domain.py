@@ -5,6 +5,7 @@ Validates cross-domain truth alignment within ±5%
 
 v4 Domain Adapter: Inter-domain variance ≤5%
 """
+
 import sys
 from pathlib import Path
 

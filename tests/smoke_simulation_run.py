@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 """Smoke test: run ultimate_simulation_optimized and assert outputs exist."""
+
 import json
 import shutil
 from importlib import import_module

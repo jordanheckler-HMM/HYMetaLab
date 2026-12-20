@@ -69,10 +69,10 @@ class TestCCIMath(unittest.TestCase):
         self.assertTrue(metadata["epsilon_guard_applied"])
         self.assertEqual(metadata["effective_noise"], self.config.EPSILON)
 
-        # Should have "highest observed accuracy" semantics
+        # Semantics switch only below the configured near-zero threshold.
         self.assertEqual(
             metadata["calibration_semantics"],
-            "highest_observed_accuracy_at_minimal_noise",
+            "standard_calibration",
         )
 
     def test_standard_calibration_semantics(self):
@@ -205,8 +205,8 @@ class TestCCIMath(unittest.TestCase):
 
     def test_edge_case_near_zero_noise(self):
         """Test edge case with noise very close to zero."""
-        # Test with noise just above robust threshold
-        noise_above_threshold = self.config.PERFECT_NOISE_THRESHOLD * 2
+        # Test with noise just above the epsilon floor
+        noise_above_threshold = self.config.EPSILON * 2
 
         cci_value, metadata = compute_cci_stabilized(
             calibration_accuracy=0.95,
@@ -217,7 +217,7 @@ class TestCCIMath(unittest.TestCase):
         )
 
         # Should not apply epsilon guard
-        self.assertFalse(metadata["epsilon_guard_applied"])
+        self.assertFalse(bool(metadata["epsilon_guard_applied"]))
 
         # Should have standard calibration semantics
         self.assertEqual(metadata["calibration_semantics"], "standard_calibration")

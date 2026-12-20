@@ -7,7 +7,7 @@ Tracks energy drift and enforces conservation laws to prevent
 
 import warnings
 from contextlib import contextmanager
-from dataclasses import dataclass, field
+from dataclasses import dataclass
 from typing import Any
 
 
@@ -39,7 +39,7 @@ class EnergyGuard:
     def __init__(self, tolerance: float = 1e-6):
         self.tolerance = tolerance
         self.energy_history: list[EnergyState] = []
-        self.violations: list[str] = field(default_factory=list)
+        self.violations: list[str] = []
         self.initial_energy: float | None = None
 
     def record_energy(self, t: int, state: dict[str, Any]) -> None:
@@ -55,12 +55,22 @@ class EnergyGuard:
             potential_energy=potential,
             information_energy=info_energy,
         )
+        # Honor an explicit total when component values were not supplied.
+        if (
+            "total_energy" in state
+            and "kinetic_energy" not in state
+            and "potential_energy" not in state
+            and "information_energy" not in state
+        ):
+            energy_state.total_energy = float(state["total_energy"])
 
         self.energy_history.append(energy_state)
 
         # Set initial energy reference
         if self.initial_energy is None:
             self.initial_energy = energy_state.total_energy
+        elif len(self.energy_history) >= 2:
+            self.check_conservation()
 
     def check_conservation(self) -> bool:
         """
@@ -113,22 +123,18 @@ class EnergyGuard:
         if len(loop_events) < 2:
             return True
 
-        # Sum energy changes around the loop
-        total_delta = 0.0
+        # A closed loop is energy-neutral only if every step stays within tolerance.
+        reference = abs(loop_events[0].get("total_energy", 0.0)) or 1.0
         for i in range(len(loop_events)):
             current = loop_events[i]
             next_event = loop_events[(i + 1) % len(loop_events)]
-
             delta = next_event.get("total_energy", 0.0) - current.get(
                 "total_energy", 0.0
             )
-            total_delta += delta
-
-        # Loop should be energy-neutral
-        if abs(total_delta) > self.tolerance:
-            violation_msg = f"Loop energy violation: ΔE = {total_delta:.2e}"
-            self.violations.append(violation_msg)
-            return False
+            if abs(delta) / reference > self.tolerance:
+                violation_msg = f"Loop energy violation: ΔE = {delta:.2e}"
+                self.violations.append(violation_msg)
+                return False
 
         return True
 
@@ -161,6 +167,7 @@ def energy_guard(tolerance: float = 1e-6):
     try:
         yield guard
     finally:
+        guard.reset()
         _global_energy_guard = old_guard
 
 

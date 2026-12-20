@@ -5,6 +5,7 @@ Validates MQ robustness under 10% noise perturbations
 
 v5 Stability: Stability ≥0.8 on perturbed text
 """
+
 import sys
 from pathlib import Path
 

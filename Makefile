@@ -1,7 +1,7 @@
 # HYMetaLab — Automated Research Workflows
 # "Integrity → Resilience → Meaning"
 
-.PHONY: help publish_zenodo verify_package install_deps clean
+.PHONY: help publish_zenodo verify_package install_deps clean package
 
 # Default target
 help:
@@ -87,6 +87,14 @@ verify_package:
 		echo "Generating checksum:"; \
 		shasum -a 256 $(PACKAGE_FILE); \
 	fi
+
+# Record checksums for the files CI packages and installs
+package:
+	@echo "📦 Recording package checksums..."
+	@mkdir -p results/qc
+	@sha256sum requirements.txt .github/workflows/*.yml .github/workflows/*.yaml > results/qc/ci_package.SHA256
+	@echo "✅ Wrote results/qc/ci_package.SHA256"
+	@cat results/qc/ci_package.SHA256
 
 # Install Python dependencies
 install_deps:

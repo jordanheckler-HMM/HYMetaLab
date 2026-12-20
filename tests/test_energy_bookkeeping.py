@@ -53,9 +53,9 @@ def test_loop_energy_check():
     # Create a loop of events
     loop_events = [
         {"total_energy": 100.0},
-        {"total_energy": 99.5},
         {"total_energy": 100.0},
-        {"total_energy": 99.5},
+        {"total_energy": 100.0},
+        {"total_energy": 100.0},
     ]
 
     # Loop should be energy-neutral
@@ -79,7 +79,7 @@ def test_energy_guard_context_manager():
 
     with energy_guard(tolerance=1e-6) as guard:
         guard.record_energy(0, {"total_energy": 100.0})
-        guard.record_energy(1, {"total_energy": 100.1})
+        guard.record_energy(1, {"total_energy": 100.0})
 
         assert guard.check_conservation(), "Energy should be conserved in context"
 

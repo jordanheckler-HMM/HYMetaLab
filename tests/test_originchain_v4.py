@@ -3,6 +3,7 @@
 OriginChain v4 Adaptivity Test Suite
 Tests for adaptive parameter learning and optimization
 """
+
 import sys
 from pathlib import Path
 
