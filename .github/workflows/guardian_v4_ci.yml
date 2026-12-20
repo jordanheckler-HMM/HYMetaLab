@@ -297,6 +297,9 @@ jobs:
     runs-on: ubuntu-latest
     name: Guardian v8 Auto-Calibration
     if: github.event_name == 'schedule'  # Only run on weekly schedule
+    permissions:
+      contents: write
+      pull-requests: write
     
     steps:
     - name: Checkout code
