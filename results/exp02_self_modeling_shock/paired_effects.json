@@ -1,0 +1,31 @@
+{
+  "contrasts": {
+    "calibrated_minus_reactive": {
+      "avg_energy_kJ": {
+        "ci95_high": -2.323207190123176,
+        "ci95_low": -2.367536407262432,
+        "mean_difference": -2.345371798692804
+      },
+      "avg_healthspan": {
+        "ci95_high": -6.868925246032676e-07,
+        "ci95_low": -7.026278753825877e-07,
+        "mean_difference": -6.947601999929276e-07
+      }
+    },
+    "overconfident_minus_calibrated": {
+      "avg_energy_kJ": {
+        "ci95_high": 1.1137276098548457e-05,
+        "ci95_low": -9.803263967210797e-06,
+        "mean_difference": 6.670060656688293e-07
+      },
+      "avg_healthspan": {
+        "ci95_high": 1.6744021337558275e-11,
+        "ci95_low": 3.05962309596656e-13,
+        "mean_difference": 8.524991823577466e-12
+      }
+    }
+  },
+  "interpretation": "descriptive uncertainty only; no significance claims; seed-level values average the four severities",
+  "interval": "two-sided 95% t interval across 10 seed-level means (df=9; t*=2.262157)",
+  "n_paired_seeds": 10
+}
