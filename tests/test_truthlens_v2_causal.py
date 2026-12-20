@@ -5,6 +5,7 @@ Validates contradiction detection with ≥85% F1 score
 
 v2 Causal Consistency: Seeded pair testing
 """
+
 import sys
 from pathlib import Path
 

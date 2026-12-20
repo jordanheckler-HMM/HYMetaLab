@@ -5,6 +5,7 @@ Validates Meaning Quotient calculation and acceptance criteria
 
 v1 Genesis: MQ ≥0.6, variance <0.02, monotonicity
 """
+
 import sys
 from pathlib import Path
 

@@ -5,6 +5,7 @@ Validates evidence density ≥0.7 on test corpus
 
 v3 Evidence Graph: Claim→Evidence coverage testing
 """
+
 import sys
 from pathlib import Path
 

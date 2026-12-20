@@ -257,7 +257,7 @@ class GuardianAutoTuner:
                     "date": datetime.now().isoformat(),
                     "changes": [
                         f"Auto-calibrated based on {suggestions.get('analysis', {}).get('overrides_analyzed', 0)} overrides",
-                        f"Total drift: {total_drift:.4f} (limit: {max_drift:.4f})",
+                        f"Total drift: {total_drift:.4f} (limit: {max_drift_per_component:.4f})",
                         *[
                             f"{comp}: {adj['old_weight']:.3f} → {adj['new_weight']:.3f}"
                             for comp, adj in adjustments_applied.items()

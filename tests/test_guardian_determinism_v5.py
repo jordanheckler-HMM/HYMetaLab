@@ -3,6 +3,7 @@
 Guardian v5 Determinism Tests
 Ensures <±2% variance across multiple runs on same document
 """
+
 import sys
 from pathlib import Path
 from statistics import mean, stdev

@@ -1,0 +1,46 @@
+[tool.ruff]
+target-version = "py310"
+extend-exclude = [
+  ".cache",
+  "backups_20251014",
+  "backups_20251014_docs",
+  "Mathematical_Metaphysics_Zenodo_Portable_2025-10-09",
+  "operations",
+  "results",
+  "site",
+  "tmp_phase33_test",
+  "tmp_safety_outputs",
+  "validation_results_20251007_160339",
+  "tools/meaningforge_cli.py",
+  "experiments/phase13_collective_scaling.py",
+  "metaphysics_lab_fixup.py",
+  "metaphysics_lab_seal.py",
+  "panspermia_phaseV_runner.py",
+  "scripts/reconcile_social_weight.py",
+  "experiments/phase15b_robust_validation.py",
+]
+
+[tool.ruff.lint]
+# Catch real breakage in CI without forcing a full legacy style rewrite.
+select = ["E9", "F63", "F7", "F82"]
+
+[tool.black]
+target-version = ["py310"]
+extend-exclude = '''
+/(
+    \.cache
+  | backups_20251014
+  | backups_20251014_docs
+  | Mathematical_Metaphysics_Zenodo_Portable_2025-10-09
+  | operations
+  | results
+  | site
+  | tmp_phase33_test
+  | tmp_safety_outputs
+  | validation_results_20251007_160339
+)/
+'''
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+python_files = ["test_*.py"]

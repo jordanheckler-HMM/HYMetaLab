@@ -5,6 +5,7 @@ Validates reproducibility, non-NaN, and monotonicity properties
 
 v1 Genesis: Comprehensive validation
 """
+
 import sys
 from pathlib import Path
 

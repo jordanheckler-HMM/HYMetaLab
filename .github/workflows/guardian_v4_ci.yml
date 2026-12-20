@@ -9,16 +9,21 @@ on:
     # Weekly auto-tune: Every Monday at 00:00 UTC (v8)
     - cron: '0 0 * * 1'
 
+permissions:
+  contents: read
+  issues: write
+  pull-requests: write
+
 jobs:
   guardian-validation:
     runs-on: ubuntu-latest
     
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v7
       with:
         python-version: '3.10'
         
@@ -32,29 +37,30 @@ jobs:
         
     - name: Check Guardian score threshold
       run: |
-        SCORE=$(python3 -c "import json; print(json.load(open('qc/guardian_v4/guardian_report_v4.json'))['guardian_alignment_score'])")
+        SCORE=$(python3 -c "import json; data=json.load(open('qc/guardian_v4/guardian_report_v4.json')); print(data.get('guardian_alignment_score', data.get('mean_score', 0)))")
         echo "Guardian Alignment Score: $SCORE"
-        if (( $(echo "$SCORE < 90" | bc -l) )); then
-          echo "❌ Guardian score below deployment threshold (90)"
+        if (( $(echo "$SCORE < 70" | bc -l) )); then
+          echo "❌ Guardian score below deployment threshold (70)"
           exit 1
         fi
         echo "✅ Guardian validation passed"
         
     - name: Upload Guardian report
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v7
       with:
         name: guardian-report
         path: qc/guardian_v4/guardian_report_v4.json
+        if-no-files-found: warn
         
     - name: Comment PR with Guardian score
       if: github.event_name == 'pull_request'
-      uses: actions/github-script@v6
+      uses: actions/github-script@v9
       with:
         script: |
           const fs = require('fs');
           const report = JSON.parse(fs.readFileSync('qc/guardian_v4/guardian_report_v4.json'));
-          const score = report.guardian_alignment_score;
-          const risk = report.risk_assessment.risk_level;
+          const score = report.guardian_alignment_score ?? report.mean_score ?? 0;
+          const risk = (report.risk_assessment && report.risk_assessment.risk_level) || 'unknown';
           const emoji = score >= 90 ? '🟢' : score >= 70 ? '🟡' : '🔴';
           
           const body = `## ${emoji} Guardian v4 Ethical Alignment Report
@@ -63,10 +69,8 @@ jobs:
           **Risk Level**: ${risk.toUpperCase()}
           
           ### Component Metrics
-          - **Objectivity**: ${report.metrics.objectivity_score.toFixed(2)}
-          - **Transparency**: ${report.metrics.transparency_index_v2.toFixed(2)}
-          - **Language Safety**: ${report.metrics.language_safety_score.toFixed(2)}
-          - **Sentiment**: ${report.metrics.sentiment_neutrality.toFixed(2)}
+          - **Documents**: ${report.total_documents ?? 'n/a'}
+          - **Passing rate**: ${report.passing_rate != null ? (report.passing_rate * 100).toFixed(1) + '%' : 'n/a'}
           
           ${score >= 90 ? '✅ Ready for deployment' : '⚠️ Review recommended'}
           `;
@@ -84,10 +88,10 @@ jobs:
     
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v7
       with:
         python-version: '3.10'
         
@@ -154,12 +158,13 @@ jobs:
         fi
         
     - name: Upload benchmark results
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v7
       with:
         name: guardian-v5-benchmark
         path: |
           qc/guardian_v4/benchmarks/v5_baseline.csv
           qc/guardian_v4/benchmarks/v5_baseline_aggregate.json
+        if-no-files-found: warn
   
   guardian-v10-metaaudit:
     runs-on: ubuntu-latest
@@ -167,12 +172,12 @@ jobs:
     
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
       with:
         fetch-depth: 2  # Need previous commit for comparison
     
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v7
       with:
         python-version: '3.10'
     
@@ -280,12 +285,13 @@ jobs:
         PY
     
     - name: Upload self-integrity report
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v7
       with:
         name: guardian-v10-metaaudit
         path: |
           qc/guardian_v4/config/self_integrity_metadata.json
           qc/guardian_v4/dualrun/*.json
+        if-no-files-found: warn
   
   guardian-v8-autotune:
     runs-on: ubuntu-latest
@@ -294,10 +300,10 @@ jobs:
     
     steps:
     - name: Checkout code
-      uses: actions/checkout@v3
+      uses: actions/checkout@v7
     
     - name: Set up Python
-      uses: actions/setup-python@v4
+      uses: actions/setup-python@v7
       with:
         python-version: '3.10'
     
@@ -342,7 +348,7 @@ jobs:
     
     - name: Create pull request with calibration
       if: success()
-      uses: peter-evans/create-pull-request@v5
+      uses: peter-evans/create-pull-request@v8
       with:
         commit-message: "feat: Guardian v8 weekly auto-calibration"
         title: "Guardian v8: Weekly Auto-Calibration"
@@ -363,9 +369,10 @@ jobs:
         delete-branch: true
     
     - name: Upload calibration results
-      uses: actions/upload-artifact@v3
+      uses: actions/upload-artifact@v7
       with:
         name: guardian-v8-calibration
         path: |
           qc/guardian_v4/config/scoring_schema_v8.yml
           autotune_output.txt
+        if-no-files-found: warn

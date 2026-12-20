@@ -71,7 +71,7 @@ def test_bootstrap_paradox_consistency():
     for test in battery.tests:
         if (
             test.paradox_type == ParadoxType.BOOTSTRAP
-            and "information" in test.description
+            and "information" in test.description.lower()
         ):
             bootstrap_test = test
             break

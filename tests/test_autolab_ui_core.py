@@ -84,7 +84,9 @@ def test_persist_run_writes_artifacts_and_index(tmp_path: Path):
         experiment=experiment,
         selected_agents=[agent],
         run_result=run_result,
-        agent_outputs=[{"agent_name": "Operator", "response": "Try baseline first.", "error": None}],
+        agent_outputs=[
+            {"agent_name": "Operator", "response": "Try baseline first.", "error": None}
+        ],
     )
 
     run_dir = workspace / "runs" / record["run_id"]
@@ -131,7 +133,9 @@ def test_run_agent_stage_uses_each_agent_model(monkeypatch):
         make_agent("Reviewer", "review", "model-b", "Flag one risk."),
     ]
 
-    outputs = run_agent_stage(api_base="http://127.0.0.1:11434", experiment=experiment, agents=agents)
+    outputs = run_agent_stage(
+        api_base="http://127.0.0.1:11434", experiment=experiment, agents=agents
+    )
 
     assert len(outputs) == 2
     assert len(captured_calls) == 2

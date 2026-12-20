@@ -3,6 +3,7 @@
 OriginChain v2 Engine Test Suite
 Tests for Evolution Engine with coherence growth and replay consistency
 """
+
 import sys
 import tempfile
 from pathlib import Path

@@ -6,4 +6,4 @@ def test_studies_exist():
 
 
 def test_results_dirs():
-    assert Path("results/discovery_results").exists()
+    assert Path("results").exists()

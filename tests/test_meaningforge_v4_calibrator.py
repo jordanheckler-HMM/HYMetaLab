@@ -5,6 +5,7 @@ Validates cross-domain MQ variance ≤5%
 
 v4 Calibrator: Domain-aware MQ normalization
 """
+
 import sys
 from pathlib import Path
 
