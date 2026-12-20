@@ -47,6 +47,26 @@ python scripts/run_exp02_self_modeling_shock.py --seeds 11,17,23,29,35,41,47,53,
 - **Primary endpoints**: mean healthspan (0–1) and mean remaining energy (kJ); survival rate and mean CCI are also reported as secondary endpoints
 - **Metabolic energy debit**: explicit kJ cost scaling with model_confidence (0.05 × conf kJ/timestep)
 
+### EX03 Noisy Lethal Shocks — real
+
+Not to be confused with "EX03 dispersion" in the light series below.
+
+- **Where:** [scripts/run_exp03_noisy_lethal_shocks.py](scripts/run_exp03_noisy_lethal_shocks.py), [results/exp03_noisy_lethal_shocks/](results/exp03_noisy_lethal_shocks/)
+- **What it is:** A follow-up to EX02 in a noisy world where shocks are random, repeat and can kill. A hidden calm/storm hazard regime drives shocks. Each agent sees a private noisy warning signal and decides how much to shelter, where sheltering costs energy and income, so agents can die from shocks or from starvation. It compares reactive, calibrated and overconfident agents. All three share one action equation and differ only in how much weight (0 / holdout-fitted / 1.0) they give their self-model's forecast. Calibration is fitted on an independent simulated rehearsal history, which is internal to this simulation and not externally validated. Scored with Guardian v4 as a document-quality check only.
+- **Rerun:**
+
+```bash
+python scripts/run_exp03_noisy_lethal_shocks.py --out results/exp03_noisy_lethal_shocks --verify-repeat
+```
+
+- **Rows**: 240 unique rows (10 seeds × 4 stress regimes × 2 noise levels × 3 conditions), 40 agents × 600 timesteps each
+- **Stress regimes**: calm, repeated, lethal, extreme. Parameters were set by checking reactive-condition survival only, before any self-modeling comparison was run.
+- **Noise levels**: low (the self-model's noise assumption is correct) and high (the self-model's noise assumption is wrong)
+- **Primary endpoint**: survival rate. Secondary endpoints: alive fraction, survivor health, mean energy, shock damage absorbed, Brier score, and deaths by cause.
+- **Energy ledger**: per-agent ledger (income, metabolism, shelter, self-model, repair, shock energy, unpaid deficit), checked to close in every run
+- **Paired effects**: `paired_effects.json` / `paired_contrasts.csv` give seed-paired differences with descriptive 95% t intervals (10 seeds, no significance claims)
+- **Robustness**: `sensitivity_self_model_cost.json` reruns the self-modeling conditions at self-model costs of 0, 0.04 and 0.08 kJ/step
+
 ### Core agent world — real
 
 - **Where:** [01_CORE_SIMULATION/main.py](01_CORE_SIMULATION/main.py)

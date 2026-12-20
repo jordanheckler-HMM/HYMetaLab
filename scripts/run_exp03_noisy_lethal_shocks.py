@@ -76,7 +76,9 @@ INCOME_SHELTER_PENALTY = 0.6  # foraging income multiplied by (1 - 0.6 a)
 INCOME_NOISE = 0.35
 METABOLISM = 1.0
 SHELTER_COST = 0.3  # maintenance cost x a
-SELF_MODEL_COST = 0.08  # flat cost of running the self-model (calibrated + overconfident)
+SELF_MODEL_COST = (
+    0.08  # flat cost of running the self-model (calibrated + overconfident)
+)
 REPAIR_RATE = 0.004  # max health repaired per step
 REPAIR_COST_PER_HEALTH = 250.0  # kJ per unit of health repaired
 REPAIR_RESERVE = 10.0  # no repair spending below this reserve
@@ -211,7 +213,9 @@ def generate_environment(cell: Cell, steps: int, stream: int) -> dict:
     lam = np.where(states == 1, regime["lam_storm"], regime["lam_calm"])
     events = rng.random(steps) < lam
     obs_z = rng.normal(0.0, 1.0, (steps, N_AGENTS))
-    magnitude = regime["damage"] * rng.lognormal(0.0, MAGNITUDE_LOG_SD, (steps, N_AGENTS))
+    magnitude = regime["damage"] * rng.lognormal(
+        0.0, MAGNITUDE_LOG_SD, (steps, N_AGENTS)
+    )
     income_noise = rng.normal(0.0, 1.0, (steps, N_AGENTS))
     return {
         "states": states,
@@ -270,13 +274,21 @@ def confidence_for(condition: str, calibration: dict) -> float:
     raise ValueError(f"unknown condition: {condition}")
 
 
-def run_single_simulation(seed: int, stress: str, noise: str, condition: str) -> dict:
+def run_single_simulation(
+    seed: int,
+    stress: str,
+    noise: str,
+    condition: str,
+    self_model_cost: float = SELF_MODEL_COST,
+) -> dict:
     if condition not in EXPERIMENT_CONDITIONS:
         raise ValueError(f"unknown condition: {condition}")
     if stress not in REGIMES:
         raise ValueError(f"unknown stress regime: {stress}")
     if noise not in OBS_SIGMA:
         raise ValueError(f"unknown noise level: {noise}")
+    if self_model_cost < 0:
+        raise ValueError("self_model_cost must be non-negative")
     cell = Cell(int(seed), stress, noise)
     regime = REGIMES[stress]
     calibration = calibration_for(cell)
@@ -305,7 +317,9 @@ def run_single_simulation(seed: int, stress: str, noise: str, condition: str) ->
         forecast = filt.update(env["obs"][t])
         p_eff = risk_estimate(confidence, forecast, prior)
         shelter = np.clip(
-            anticipatory_shelter(p_eff, regime) + REACTIVE_GAIN * recent_damage, 0.0, 1.0
+            anticipatory_shelter(p_eff, regime) + REACTIVE_GAIN * recent_damage,
+            0.0,
+            1.0,
         )
         event = bool(env["events"][t])
 
@@ -327,7 +341,7 @@ def run_single_simulation(seed: int, stress: str, noise: str, condition: str) ->
             * (1.0 + INCOME_NOISE * env["income_noise"][t]),
         )
         shelter_cost = SHELTER_COST * shelter
-        model_cost = np.full(N_AGENTS, SELF_MODEL_COST if uses_self_model else 0.0)
+        model_cost = np.full(N_AGENTS, self_model_cost if uses_self_model else 0.0)
         repair_health = np.where(
             (health < 1.0) & (energy > REPAIR_RESERVE),
             np.minimum(REPAIR_RATE, 1.0 - health),
@@ -403,8 +417,13 @@ def run_single_simulation(seed: int, stress: str, noise: str, condition: str) ->
         "obs_sigma": OBS_SIGMA[noise],
         "model_sigma": MODEL_SIGMA,
         "confidence_parameter": float(confidence),
+        "self_model_cost_kJ_per_step": float(
+            self_model_cost if uses_self_model else 0.0
+        ),
         "calibrated_confidence": float(calibration["calibrated_confidence"]),
-        "calibration_gap": float(abs(confidence - calibration["calibrated_confidence"])),
+        "calibration_gap": float(
+            abs(confidence - calibration["calibrated_confidence"])
+        ),
         "holdout_brier_self_model": calibration["holdout_brier_self_model"],
         "holdout_brier_prior": calibration["holdout_brier_prior"],
         "holdout_brier_calibrated": calibration["holdout_brier_calibrated"],
@@ -438,7 +457,9 @@ def _canonical(rows: Iterable[dict]) -> list[dict]:
         for key, value in row.items():
             if isinstance(value, (float, np.floating)):
                 if not math.isfinite(float(value)):
-                    raise ValueError(f"non-finite value in row {_key(row)}: {key}={value}")
+                    raise ValueError(
+                        f"non-finite value in row {_key(row)}: {key}={value}"
+                    )
                 row[key] = round(float(value), 12)
     return normalized
 
@@ -449,24 +470,38 @@ def expected_keys(
     noises: Iterable[str],
     conditions: Iterable[str],
 ) -> set[tuple]:
-    return {(s, v, n, c) for s in seeds for v in stresses for n in noises for c in conditions}
+    return {
+        (s, v, n, c)
+        for s in seeds
+        for v in stresses
+        for n in noises
+        for c in conditions
+    }
 
 
 def _validate_rows(rows: list[dict], expected: set[tuple]) -> None:
     keys = [_key(r) for r in rows]
-    if len(rows) != len(expected) or len(set(keys)) != len(keys) or set(keys) != expected:
+    if (
+        len(rows) != len(expected)
+        or len(set(keys)) != len(keys)
+        or set(keys) != expected
+    ):
         raise ValueError(
             f"row set mismatch: expected {len(expected)} unique rows, got {len(rows)}"
         )
     for row in rows:
         for key, value in row.items():
-            if isinstance(value, (float, np.floating)) and not math.isfinite(float(value)):
+            if isinstance(value, (float, np.floating)) and not math.isfinite(
+                float(value)
+            ):
                 raise ValueError(f"non-finite {key} in row {_key(row)}")
         if row["ledger_residual_kJ"] > 1e-6:
             raise ValueError(f"energy ledger does not close for row {_key(row)}")
 
 
-REQUIRED_KEYS = expected_keys(REQUIRED_SEEDS, STRESS_REGIMES, NOISE_LEVELS, EXPERIMENT_CONDITIONS)
+REQUIRED_KEYS = expected_keys(
+    REQUIRED_SEEDS, STRESS_REGIMES, NOISE_LEVELS, EXPERIMENT_CONDITIONS
+)
 
 
 def verify_repeat(first: list[dict], second: list[dict]) -> bool:
@@ -498,7 +533,12 @@ def run_sweep(
 def _t_interval(values: list[float]) -> dict:
     mean = statistics.mean(values)
     if len(values) < 2:
-        return {"mean_difference": mean, "ci95_low": mean, "ci95_high": mean, "n": len(values)}
+        return {
+            "mean_difference": mean,
+            "ci95_low": mean,
+            "ci95_high": mean,
+            "n": len(values),
+        }
     if len(values) != 10:
         raise ValueError("t interval constant assumes 10 paired seeds (df=9)")
     margin = T_CRIT_DF9 * statistics.stdev(values) / math.sqrt(len(values))
@@ -515,7 +555,13 @@ CONTRASTS = (
     ("overconfident", "reactive", "overconfident_minus_reactive"),
     ("calibrated", "overconfident", "calibrated_minus_overconfident"),
 )
-ENDPOINTS = ("survival_rate", "alive_fraction", "survivor_mean_health", "mean_energy_kJ")
+ENDPOINTS = (
+    "survival_rate",
+    "alive_fraction",
+    "survivor_mean_health",
+    "mean_energy_kJ",
+    "total_damage_taken",
+)
 
 
 def paired_effects(rows: list[dict], seeds: list[int]) -> dict:
@@ -537,7 +583,8 @@ def paired_effects(rows: list[dict], seeds: list[int]) -> dict:
                 out["slices"][slice_label][label] = {
                     ep: _t_interval(
                         [
-                            by[(s, stress, noise, left)][ep] - by[(s, stress, noise, right)][ep]
+                            by[(s, stress, noise, left)][ep]
+                            - by[(s, stress, noise, right)][ep]
                             for s in seeds
                         ]
                     )
@@ -560,6 +607,75 @@ def paired_effects(rows: list[dict], seeds: list[int]) -> dict:
     return out
 
 
+SENSITIVITY_COSTS = (0.0, 0.04, SELF_MODEL_COST)
+
+
+def self_model_cost_sensitivity(seeds: list[int], primary_rows: list[dict]) -> dict:
+    """Robustness check: rerun self-model conditions at other self-model energy costs.
+
+    The reactive condition does not pay this cost, so its rows are reused. Survival only.
+    """
+    reactive = {_key(r)[:3]: r for r in primary_rows if r["condition"] == "reactive"}
+    out: dict = {
+        "note": (
+            "robustness check, not the primary analysis; primary cost is "
+            f"{SELF_MODEL_COST} kJ/step"
+        ),
+        "costs_kJ_per_step": list(SENSITIVITY_COSTS),
+        "by_cost": {},
+    }
+    for cost in SENSITIVITY_COSTS:
+        rows = {}
+        for s in seeds:
+            for v in STRESS_REGIMES:
+                for n in NOISE_LEVELS:
+                    for c in ("calibrated", "overconfident"):
+                        rows[(s, v, n, c)] = run_single_simulation(
+                            s, v, n, c, self_model_cost=cost
+                        )
+        entry: dict = {"slice_survival": {}, "pooled_survival_contrasts": {}}
+        for v in STRESS_REGIMES:
+            for n in NOISE_LEVELS:
+                entry["slice_survival"][f"{v}/{n}"] = {
+                    "reactive": statistics.mean(
+                        reactive[(s, v, n)]["survival_rate"] for s in seeds
+                    ),
+                    **{
+                        c: statistics.mean(
+                            rows[(s, v, n, c)]["survival_rate"] for s in seeds
+                        )
+                        for c in ("calibrated", "overconfident")
+                    },
+                }
+        for c in ("calibrated", "overconfident"):
+            entry["pooled_survival_contrasts"][f"{c}_minus_reactive"] = _t_interval(
+                [
+                    statistics.mean(
+                        rows[(s, v, n, c)]["survival_rate"]
+                        - reactive[(s, v, n)]["survival_rate"]
+                        for v in STRESS_REGIMES
+                        for n in NOISE_LEVELS
+                    )
+                    for s in seeds
+                ]
+            )
+        entry["pooled_survival_contrasts"]["calibrated_minus_overconfident"] = (
+            _t_interval(
+                [
+                    statistics.mean(
+                        rows[(s, v, n, "calibrated")]["survival_rate"]
+                        - rows[(s, v, n, "overconfident")]["survival_rate"]
+                        for v in STRESS_REGIMES
+                        for n in NOISE_LEVELS
+                    )
+                    for s in seeds
+                ]
+            )
+        )
+        out["by_cost"][f"{cost:g}"] = entry
+    return out
+
+
 def _fmt_ci(effect: dict, digits: int = 3) -> str:
     return (
         f"{effect['mean_difference']:+.{digits}f} "
@@ -575,7 +691,9 @@ def _excludes_zero(effect: dict) -> int:
     return 0
 
 
-def build_report(rows: list[dict], summary: dict, effects: dict) -> str:
+def build_report(
+    rows: list[dict], summary: dict, effects: dict, sensitivity: dict
+) -> str:
     cm = summary["slice_means"]
     lines = [
         "# EX03: Self-modeling under noisy, unpredictable, lethal shocks",
@@ -588,10 +706,12 @@ def build_report(rows: list[dict], summary: dict, effects: dict) -> str:
         "",
         f"- {len(summary['seeds'])} paired seeds x {len(STRESS_REGIMES)} stress regimes x {len(NOISE_LEVELS)} observation-noise levels x {len(EXPERIMENT_CONDITIONS)} conditions = {summary['n_rows']} runs; {N_AGENTS} agents x {TIMESTEPS} timesteps each.",
         "- A hidden calm/storm regime follows a Markov chain. Shocks are world-level events with regime-dependent probability. Each agent sees a private noisy precursor `y = 1[storm] + N(0, sigma_obs)`. Shock magnitudes (lognormal), foraging income and precursor noise are random.",
-        "- Stress regimes: " + "; ".join(
+        "- Stress regimes: "
+        + "; ".join(
             f"`{name}` (hazard calm/storm {p['lam_calm']}/{p['lam_storm']}, mean damage scale {p['damage']})"
             for name, p in REGIMES.items()
-        ) + ".",
+        )
+        + ".",
         f"- Noise levels: `low` sigma_obs = {OBS_SIGMA['low']} (the self-model is correctly specified) and `high` sigma_obs = {OBS_SIGMA['high']} (the self-model, which assumes {MODEL_SIGMA}, is misspecified).",
         "- Pairing: within each seed/regime/noise cell, all three conditions see the identical regime path, shock events, magnitudes, precursor noise, income noise and initial agent states (common random numbers).",
         "",
@@ -663,6 +783,37 @@ def build_report(rows: list[dict], summary: dict, effects: dict) -> str:
                 f"{_fmt_ci(s['overconfident_minus_reactive']['survival_rate'])} | "
                 f"{_fmt_ci(s['calibrated_minus_overconfident']['survival_rate'])} |"
             )
+    lines += [
+        "",
+        "## Paired damage contrasts (total shock damage absorbed per run, summed over 40 agents)",
+        "",
+        "| Regime | Noise | Calibrated - reactive | Overconfident - reactive | Calibrated - overconfident |",
+        "|---|---|---:|---:|---:|",
+    ]
+    for stress in STRESS_REGIMES:
+        for noise in NOISE_LEVELS:
+            s = effects["slices"][f"{stress}/{noise}"]
+            lines.append(
+                f"| {stress} | {noise} | {_fmt_ci(s['calibrated_minus_reactive']['total_damage_taken'], 2)} | "
+                f"{_fmt_ci(s['overconfident_minus_reactive']['total_damage_taken'], 2)} | "
+                f"{_fmt_ci(s['calibrated_minus_overconfident']['total_damage_taken'], 2)} |"
+            )
+    lines += [
+        "",
+        "## Sensitivity to the self-model energy cost (robustness check)",
+        "",
+        "The self-model cost is a stipulated parameter. The self-modeling conditions were rerun at other costs (the reactive condition does not pay it). Pooled survival differences, mean [95% t interval] over 10 seeds:",
+        "",
+        "| Self-model cost (kJ/step) | Calibrated - reactive | Overconfident - reactive | Calibrated - overconfident |",
+        "|---:|---:|---:|---:|",
+    ]
+    for cost, entry in sensitivity["by_cost"].items():
+        pc = entry["pooled_survival_contrasts"]
+        lines.append(
+            f"| {cost} | {_fmt_ci(pc['calibrated_minus_reactive'])} | "
+            f"{_fmt_ci(pc['overconfident_minus_reactive'])} | "
+            f"{_fmt_ci(pc['calibrated_minus_overconfident'])} |"
+        )
     lines += ["", "## Findings", ""]
     lines += summary["findings"]
     lines += [
@@ -673,6 +824,7 @@ def build_report(rows: list[dict], summary: dict, effects: dict) -> str:
         "- The action rule is fixed and not optimized; a different rule could change which condition does better.",
         "- Calibration is model-internal (fitted on a simulated rehearsal history from the same process), not validated against external data.",
         "- Intervals are descriptive over a small fixed set of 10 seeds and are not significance tests; eight slices are reported without multiplicity correction.",
+        f"- Analysis order: environment parameters were frozen (checked on reactive survival only) and the primary self-model cost ({SELF_MODEL_COST} kJ/step) was fixed before any self-modeling contrast was run. The damage-absorbed endpoint and the self-model cost sensitivity check were added after inspecting the first full results, so they are exploratory, not pre-planned.",
         "",
         "## Study metadata",
         "",
@@ -680,7 +832,7 @@ def build_report(rows: list[dict], summary: dict, effects: dict) -> str:
         "- classification: UNDER_REVIEW",
         f"- seeds: {summary['seeds']}",
         "- preregistration: not preregistered",
-        "- data_availability: `results/exp03_noisy_lethal_shocks/raw_data.csv`, `paired_contrasts.csv`, `paired_effects.json`, `summary.json`",
+        "- data_availability: `results/exp03_noisy_lethal_shocks/raw_data.csv`, `paired_contrasts.csv`, `paired_effects.json`, `summary.json`, `sensitivity_self_model_cost.json`",
         "- code_availability: `scripts/run_exp03_noisy_lethal_shocks.py`",
         "- reproduction_instructions: `python scripts/run_exp03_noisy_lethal_shocks.py --out results/exp03_noisy_lethal_shocks --verify-repeat`",
         "",
@@ -699,10 +851,11 @@ def build_report(rows: list[dict], summary: dict, effects: dict) -> str:
     return "\n".join(lines)
 
 
-def derive_findings(summary: dict, effects: dict) -> list[str]:
+def derive_findings(summary: dict, effects: dict, sensitivity: dict) -> list[str]:
     """Plain-language findings generated from the numbers (no hand-written claims)."""
     out = []
     cm = summary["slice_means"]
+    n_slices = len(effects["slices"])
     reactive_surv = {k: v["reactive"]["survival_rate"] for k, v in cm.items()}
     worst = min(reactive_surv, key=reactive_surv.get)
     out.append(
@@ -710,10 +863,27 @@ def derive_findings(summary: dict, effects: dict) -> list[str]:
         f"(`{worst}`) to {max(reactive_surv.values()):.3f}."
     )
     for noise in NOISE_LEVELS:
-        cs = [cm[f"{s}/{noise}"]["calibrated"]["calibrated_confidence"] for s in STRESS_REGIMES]
+        cs = [
+            cm[f"{s}/{noise}"]["calibrated"]["calibrated_confidence"]
+            for s in STRESS_REGIMES
+        ]
         out.append(
             f"- With `{noise}` observation noise, the rehearsal-fitted calibrated confidence averages "
             f"{statistics.mean(cs):.3f} (range {min(cs):.3f}-{max(cs):.3f}) versus the overconfident 1.0."
+        )
+    for label, text in (
+        ("calibrated_minus_reactive", "Calibrated vs reactive"),
+        ("overconfident_minus_reactive", "Overconfident vs reactive"),
+    ):
+        lower = [
+            k
+            for k, s in effects["slices"].items()
+            if _excludes_zero(s[label]["total_damage_taken"]) < 0
+        ]
+        pooled = effects["pooled"][label]["total_damage_taken"]
+        out.append(
+            f"- {text}, shock damage absorbed (pooled): {_fmt_ci(pooled, 2)}; interval below zero "
+            f"(less damage) in {len(lower)} of {n_slices} slices."
         )
     for label, text in (
         ("calibrated_minus_reactive", "Calibrated vs reactive"),
@@ -726,17 +896,56 @@ def derive_findings(summary: dict, effects: dict) -> list[str]:
             (pos if d > 0 else neg if d < 0 else null).append(f"`{slice_label}`")
         pooled = effects["pooled"][label]["survival_rate"]
         out.append(
-            f"- {text} (survival, pooled over all slices): {_fmt_ci(pooled)}. "
-            f"Interval above zero in {len(pos)} of {len(effects['slices'])} slices"
+            f"- {text}, survival (pooled over all slices): {_fmt_ci(pooled)}. "
+            f"Interval above zero in {len(pos)} of {n_slices} slices"
             + (f" ({', '.join(pos)})" if pos else "")
             + f"; below zero in {len(neg)}"
             + (f" ({', '.join(neg)})" if neg else "")
             + f"; overlapping zero in {len(null)}."
         )
+    deaths = {
+        c: (
+            statistics.mean(cm[k][c]["deaths_shock"] for k in cm),
+            statistics.mean(cm[k][c]["deaths_starvation"] for k in cm),
+        )
+        for c in EXPERIMENT_CONDITIONS
+    }
+    shift = (
+        deaths["calibrated"][1] > deaths["reactive"][1]
+        and deaths["calibrated"][0] < deaths["reactive"][0]
+    )
+    out.append(
+        "- Cause of death (mean per run across slices, shock / starvation): "
+        + "; ".join(f"{c} {s:.1f} / {v:.1f}" for c, (s, v) in deaths.items())
+        + (
+            ". Calibrated agents had fewer shock deaths but more starvation deaths than reactive agents."
+            if shift
+            else "."
+        )
+    )
+    sens = sensitivity["by_cost"]
+    signs = {
+        _excludes_zero(e["pooled_survival_contrasts"]["calibrated_minus_reactive"])
+        for e in sens.values()
+    }
+    out.append(
+        "- Self-model cost sensitivity, pooled calibrated - reactive survival: "
+        + "; ".join(
+            f"{cost} kJ/step {_fmt_ci(e['pooled_survival_contrasts']['calibrated_minus_reactive'])}"
+            for cost, e in sens.items()
+        )
+        + (
+            ". The interval's position relative to zero changes with this stipulated cost."
+            if len(signs) > 1
+            else ". The interval's position relative to zero is the same at every tested cost."
+        )
+    )
     return out
 
 
-def _write_outputs(out: Path, rows: list[dict], repeated: bool, seeds: list[int]) -> dict:
+def _write_outputs(
+    out: Path, rows: list[dict], repeated: bool, seeds: list[int]
+) -> dict:
     out.mkdir(parents=True, exist_ok=True)
     _validate_rows(rows, REQUIRED_KEYS)
     with (out / "raw_data.csv").open("w", newline="", encoding="utf-8") as f:
@@ -744,7 +953,9 @@ def _write_outputs(out: Path, rows: list[dict], repeated: bool, seeds: list[int]
         writer.writeheader()
         writer.writerows(rows)
 
-    numeric = [k for k, v in rows[0].items() if isinstance(v, (int, float)) and k != "seed"]
+    numeric = [
+        k for k, v in rows[0].items() if isinstance(v, (int, float)) and k != "seed"
+    ]
     slice_means: dict = {}
     for stress in STRESS_REGIMES:
         for noise in NOISE_LEVELS:
@@ -753,13 +964,19 @@ def _write_outputs(out: Path, rows: list[dict], repeated: bool, seeds: list[int]
                     k: statistics.mean(
                         r[k]
                         for r in rows
-                        if r["stress"] == stress and r["noise"] == noise and r["condition"] == cond
+                        if r["stress"] == stress
+                        and r["noise"] == noise
+                        and r["condition"] == cond
                     )
                     for k in numeric
                 }
                 for cond in EXPERIMENT_CONDITIONS
             }
     effects = paired_effects(rows, seeds)
+    sensitivity = self_model_cost_sensitivity(seeds, rows)
+    (out / "sensitivity_self_model_cost.json").write_text(
+        json.dumps(sensitivity, indent=2, sort_keys=True) + "\n", encoding="utf-8"
+    )
     summary = {
         "experiment": "EX03 Noisy Lethal Shocks",
         "n_rows": len(rows),
@@ -785,7 +1002,7 @@ def _write_outputs(out: Path, rows: list[dict], repeated: bool, seeds: list[int]
         "max_ledger_residual_kJ": max(r["ledger_residual_kJ"] for r in rows),
         "slice_means": slice_means,
     }
-    summary["findings"] = derive_findings(summary, effects)
+    summary["findings"] = derive_findings(summary, effects, sensitivity)
     (out / "summary.json").write_text(
         json.dumps(summary, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
@@ -799,7 +1016,8 @@ def _write_outputs(out: Path, rows: list[dict], repeated: bool, seeds: list[int]
                 for left, right, label in CONTRASTS:
                     for ep in ENDPOINTS:
                         row[f"{label}_{ep}"] = (
-                            by[(s, stress, noise, left)][ep] - by[(s, stress, noise, right)][ep]
+                            by[(s, stress, noise, left)][ep]
+                            - by[(s, stress, noise, right)][ep]
                         )
                 contrasts.append(row)
     with (out / "paired_contrasts.csv").open("w", newline="", encoding="utf-8") as f:
@@ -810,7 +1028,7 @@ def _write_outputs(out: Path, rows: list[dict], repeated: bool, seeds: list[int]
         json.dumps(effects, indent=2, sort_keys=True) + "\n", encoding="utf-8"
     )
 
-    report = build_report(rows, summary, effects)
+    report = build_report(rows, summary, effects, sensitivity)
     (out / "REPORT.md").write_text(report, encoding="utf-8")
     from tools.guardian_client import score_with_guardian_v4
 
@@ -847,7 +1065,9 @@ def main(argv: list[str] | None = None) -> int:
                     sel = [
                         r
                         for r in rows
-                        if r["stress"] == stress and r["noise"] == noise and r["condition"] == cond
+                        if r["stress"] == stress
+                        and r["noise"] == noise
+                        and r["condition"] == cond
                     ]
                     print(
                         f"{stress:9s} {noise:5s} {cond:13s} "

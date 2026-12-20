@@ -1,0 +1,889 @@
+{
+  "interpretation": "descriptive uncertainty only; fixed seed set; no significance claims",
+  "interval": "two-sided 95% t interval across 10 seed-level paired differences (df=9; t*=2.262157)",
+  "n_paired_seeds": 10,
+  "pooled": {
+    "calibrated_minus_overconfident": {
+      "alive_fraction": {
+        "ci95_high": 0.04614986654856665,
+        "ci95_low": 0.01270325845148335,
+        "mean_difference": 0.029426562500024997,
+        "n": 10
+      },
+      "mean_energy_kJ": {
+        "ci95_high": 18.851588466027774,
+        "ci95_low": 9.071648534538703,
+        "mean_difference": 13.961618500283238,
+        "n": 10
+      },
+      "survival_rate": {
+        "ci95_high": 0.04785202835051787,
+        "ci95_low": 0.004647971649482132,
+        "mean_difference": 0.02625,
+        "n": 10
+      },
+      "survivor_mean_health": {
+        "ci95_high": -0.010815742457044766,
+        "ci95_low": -0.07686694679093023,
+        "mean_difference": -0.0438413446239875,
+        "n": 10
+      },
+      "total_damage_taken": {
+        "ci95_high": 9.21807674394084,
+        "ci95_low": 6.194033911980911,
+        "mean_difference": 7.7060553279608754,
+        "n": 10
+      }
+    },
+    "calibrated_minus_reactive": {
+      "alive_fraction": {
+        "ci95_high": 0.020063179276479756,
+        "ci95_low": -0.028601720943054756,
+        "mean_difference": -0.0042692708332875,
+        "n": 10
+      },
+      "mean_energy_kJ": {
+        "ci95_high": -4.876279085736879,
+        "ci95_low": -23.857847700304575,
+        "mean_difference": -14.367063393020727,
+        "n": 10
+      },
+      "survival_rate": {
+        "ci95_high": 0.06585837246693459,
+        "ci95_low": -0.013983372466934582,
+        "mean_difference": 0.025937500000000002,
+        "n": 10
+      },
+      "survivor_mean_health": {
+        "ci95_high": 0.14985279551384575,
+        "ci95_low": 0.04507370946275426,
+        "mean_difference": 0.09746325248830001,
+        "n": 10
+      },
+      "total_damage_taken": {
+        "ci95_high": -12.761431316195917,
+        "ci95_low": -14.921677400989108,
+        "mean_difference": -13.841554358592512,
+        "n": 10
+      }
+    },
+    "overconfident_minus_reactive": {
+      "alive_fraction": {
+        "ci95_high": 0.005685117496980509,
+        "ci95_low": -0.0730767841636055,
+        "mean_difference": -0.0336958333333125,
+        "n": 10
+      },
+      "mean_energy_kJ": {
+        "ci95_high": -14.807311691590982,
+        "ci95_low": -41.85005209501695,
+        "mean_difference": -28.328681893303965,
+        "n": 10
+      },
+      "survival_rate": {
+        "ci95_high": 0.052750772842528416,
+        "ci95_low": -0.05337577284252842,
+        "mean_difference": -0.0003125000000000001,
+        "n": 10
+      },
+      "survivor_mean_health": {
+        "ci95_high": 0.2167552015731719,
+        "ci95_low": 0.06585399265140313,
+        "mean_difference": 0.14130459711228752,
+        "n": 10
+      },
+      "total_damage_taken": {
+        "ci95_high": -19.183698367059772,
+        "ci95_low": -23.911521006047,
+        "mean_difference": -21.547609686553386,
+        "n": 10
+      }
+    }
+  },
+  "slices": {
+    "calm/high": {
+      "calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 113.92318275297208,
+          "ci95_low": 70.32792998059051,
+          "mean_difference": 92.1255563667813,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0003460380029035318,
+          "ci95_low": -0.0016590592971035436,
+          "mean_difference": -0.000656510647100006,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 3.3000533734243325,
+          "ci95_low": 0.7688636424204678,
+          "mean_difference": 2.0344585079224,
+          "n": 10
+        }
+      },
+      "calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -54.57605846454319,
+          "ci95_low": -94.3633151638212,
+          "mean_difference": -74.4696868141822,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0009016263353663771,
+          "ci95_low": -0.00020873830256638957,
+          "mean_difference": 0.0003464440163999938,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -0.08247995586198859,
+          "ci95_low": -0.6533180997218109,
+          "mean_difference": -0.36789902779189976,
+          "n": 10
+        }
+      },
+      "overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -157.57415308412348,
+          "ci95_low": -175.61633327780353,
+          "mean_difference": -166.5952431809635,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.002554434819494648,
+          "ci95_low": -0.0005485254924946488,
+          "mean_difference": 0.0010029546634999996,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -1.199383928338229,
+          "ci95_low": -3.6053311430903707,
+          "mean_difference": -2.4023575357143,
+          "n": 10
+        }
+      }
+    },
+    "calm/low": {
+      "calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 5.137854467984965,
+          "ci95_low": -7.162634783692953,
+          "mean_difference": -1.0123901578539942,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 3.524455626814226e-06,
+          "ci95_low": -1.3636426268180725e-06,
+          "mean_difference": 1.0804064999980767e-06,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 2.189861746482218,
+          "ci95_low": -0.33218855739801767,
+          "mean_difference": 0.9288365945421002,
+          "n": 10
+        }
+      },
+      "calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -31.120748655921812,
+          "ci95_low": -53.0606408154418,
+          "mean_difference": -42.09069473568181,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.004066758502119745,
+          "ci95_low": -0.002177146250119751,
+          "mean_difference": 0.0009448061259999974,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -0.658506895985043,
+          "ci95_low": -2.239912777089557,
+          "mean_difference": -1.4492098365373,
+          "n": 10
+        }
+      },
+      "overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -27.195902107938153,
+          "ci95_low": -54.96070704771746,
+          "mean_difference": -41.07830457782781,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.004066556170727581,
+          "ci95_low": -0.0021791047317275825,
+          "mean_difference": 0.0009437257194999993,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -0.8779285732355229,
+          "ci95_low": -3.8781642889232772,
+          "mean_difference": -2.3780464310794,
+          "n": 10
+        }
+      }
+    },
+    "extreme/high": {
+      "calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.1999014200916432,
+          "ci95_low": 0.037856913241556836,
+          "mean_difference": 0.1188791666666,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 4.153349887276642,
+          "ci95_low": 0.7004684792009581,
+          "mean_difference": 2.4269091832388,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.19603756207492073,
+          "ci95_low": -0.016037562074920728,
+          "mean_difference": 0.09000000000000001,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.06151035292270937,
+          "ci95_low": -0.14905919014090938,
+          "mean_difference": -0.0437744186091,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 25.773972353282993,
+          "ci95_low": 17.84886154226961,
+          "mean_difference": 21.8114169477763,
+          "n": 10
+        }
+      },
+      "calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0008788511516662212,
+          "ci95_low": -0.07796218448486618,
+          "mean_difference": -0.03854166666659998,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -1.6633049293682238,
+          "ci95_low": -7.804469256232576,
+          "mean_difference": -4.7338870928003995,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.023578467514034536,
+          "ci95_low": -0.14857846751403453,
+          "mean_difference": -0.06249999999999999,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.041741358882653234,
+          "ci95_low": -0.09650337358485322,
+          "mean_difference": -0.0273810073511,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -8.127982394892413,
+          "ci95_low": -20.657520116871787,
+          "mean_difference": -14.3927512558821,
+          "n": 10
+        }
+      },
+      "overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": -0.06436928419428477,
+          "ci95_low": -0.2504723824721152,
+          "mean_difference": -0.15742083333319998,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -5.190867806153712,
+          "ci95_low": -9.130724745924688,
+          "mean_difference": -7.1607962760392,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.023019752692962553,
+          "ci95_low": -0.3280197526929626,
+          "mean_difference": -0.1525,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.15807787028082163,
+          "ci95_low": -0.1252910477648216,
+          "mean_difference": 0.016393411258,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -32.51103394222673,
+          "ci95_low": -39.897302465090064,
+          "mean_difference": -36.2041682036584,
+          "n": 10
+        }
+      }
+    },
+    "extreme/low": {
+      "calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.008052473669255355,
+          "ci95_low": -0.03138580700265535,
+          "mean_difference": -0.011666666666699998,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 1.8587083670469293,
+          "ci95_low": -7.712534853092729,
+          "mean_difference": -2.9269132430229,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.015776962500000002,
+          "ci95_low": -0.0407769625,
+          "mean_difference": -0.0125,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.028161340199440908,
+          "ci95_low": -0.0832676095462409,
+          "mean_difference": -0.027553134673400002,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 2.510957223046057,
+          "ci95_low": -0.4723875704594569,
+          "mean_difference": 1.0192848262933,
+          "n": 10
+        }
+      },
+      "calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.08514692160797782,
+          "ci95_low": -0.1617885882741778,
+          "mean_difference": -0.0383208333331,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 22.151511780876312,
+          "ci95_low": -12.246134184623115,
+          "mean_difference": 4.9526887981266,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.2190333654999161,
+          "ci95_low": -0.1740333654999161,
+          "mean_difference": 0.022500000000000003,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.6876810977318258,
+          "ci95_low": 0.17786485612217418,
+          "mean_difference": 0.432772976927,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -28.232222202595267,
+          "ci95_low": -38.53215464349154,
+          "mean_difference": -33.3821884230434,
+          "n": 10
+        }
+      },
+      "overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.08014193363561677,
+          "ci95_low": -0.13345026696841678,
+          "mean_difference": -0.026654166666399998,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 29.16309607797313,
+          "ci95_low": -13.40389199567413,
+          "mean_difference": 7.879602041149499,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.2088413646768207,
+          "ci95_low": -0.1388413646768207,
+          "mean_difference": 0.03500000000000001,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.7162727337717847,
+          "ci95_low": 0.2043794894290153,
+          "mean_difference": 0.4603261116004,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -30.110630388032202,
+          "ci95_low": -38.6923161106412,
+          "mean_difference": -34.4014732493367,
+          "n": 10
+        }
+      }
+    },
+    "lethal/high": {
+      "calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.025048936055620863,
+          "ci95_low": -0.015990602721820894,
+          "mean_difference": 0.004529166666899986,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 54.47080532617656,
+          "ci95_low": 3.263644173829441,
+          "mean_difference": 28.867224750003,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.09368429870072126,
+          "ci95_low": -0.10868429870072124,
+          "mean_difference": -0.007499999999999997,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": -0.06529229434062225,
+          "ci95_low": -0.22820806955737774,
+          "mean_difference": -0.146750181949,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 20.519011263409684,
+          "ci95_low": 9.253316464689519,
+          "mean_difference": 14.886163864049601,
+          "n": 10
+        }
+      },
+      "calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.04236887891380224,
+          "ci95_low": -0.007993878913602263,
+          "mean_difference": 0.017187500000099987,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -24.09911857142794,
+          "ci95_low": -75.36152280114305,
+          "mean_difference": -49.730320686285495,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.12342340201241644,
+          "ci95_low": -0.06342340201241642,
+          "mean_difference": 0.030000000000000006,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.05580370264428008,
+          "ci95_low": -0.03615883468888003,
+          "mean_difference": 0.009822433977700024,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -2.8816340814551578,
+          "ci95_low": -7.179267023391837,
+          "mean_difference": -5.030450552423497,
+          "n": 10
+        }
+      },
+      "overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0492319465964684,
+          "ci95_low": -0.023915279930068405,
+          "mean_difference": 0.0126583333332,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -34.41519625503253,
+          "ci95_low": -122.77989461754447,
+          "mean_difference": -78.5975454362885,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.20232771638411998,
+          "ci95_low": -0.12732771638411997,
+          "mean_difference": 0.0375,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.2346438596454982,
+          "ci95_low": 0.07850137220790185,
+          "mean_difference": 0.15657261592670002,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -13.068589206904225,
+          "ci95_low": -26.764639626041973,
+          "mean_difference": -19.9166144164731,
+          "n": 10
+        }
+      }
+    },
+    "lethal/low": {
+      "calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.0022416025399964756,
+          "ci95_low": -0.005941602539996468,
+          "mean_difference": -0.0018499999999999962,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 0.8640878158085705,
+          "ci95_low": -24.16392379328738,
+          "mean_difference": -11.649917988739405,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.013214054830307942,
+          "ci95_low": -0.04321405483030792,
+          "mean_difference": -0.01499999999999999,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.03621394095419555,
+          "ci95_low": -0.08657961594239555,
+          "mean_difference": -0.025182837494099997,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 7.535733475234704,
+          "ci95_low": -2.2463112913439045,
+          "mean_difference": 2.6447110919453993,
+          "n": 10
+        }
+      },
+      "calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.1808087924739366,
+          "ci95_low": 0.025341207526063378,
+          "mean_difference": 0.103075,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 70.2932486441069,
+          "ci95_low": -11.909991567321509,
+          "mean_difference": 29.191628538392695,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.48996391615752416,
+          "ci95_low": 0.11503608384247582,
+          "mean_difference": 0.3025,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.3555855995292058,
+          "ci95_low": 0.13069010412079424,
+          "mean_difference": 0.24313785182500003,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -15.257591627517286,
+          "ci95_low": -31.85159496791271,
+          "mean_difference": -23.554593297714998,
+          "n": 10
+        }
+      },
+      "overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.18237695352546685,
+          "ci95_low": 0.027473046474533164,
+          "mean_difference": 0.104925,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 78.4209508829551,
+          "ci95_low": 3.262142171309108,
+          "mean_difference": 40.8415465271321,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.516834201409252,
+          "ci95_low": 0.1181657985907481,
+          "mean_difference": 0.3175,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.391069405062532,
+          "ci95_low": 0.14557197357566803,
+          "mean_difference": 0.2683206893191,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -17.533347263083634,
+          "ci95_low": -34.86526151623716,
+          "mean_difference": -26.199304389660398,
+          "n": 10
+        }
+      }
+    },
+    "repeated/high": {
+      "calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.21031158114355816,
+          "ci95_low": 0.043121752189841794,
+          "mean_difference": 0.12671666666669998,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 13.102633435928428,
+          "ci95_low": 0.7593889546721728,
+          "mean_difference": 6.9310111953003,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.2989034417518214,
+          "ci95_low": 0.0510965582481786,
+          "mean_difference": 0.175,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.07041863987941298,
+          "ci95_low": -0.26866784404041294,
+          "mean_difference": -0.09912460208049999,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 26.03607614853953,
+          "ci95_low": 10.111719651081467,
+          "mean_difference": 18.073897899810497,
+          "n": 10
+        }
+      },
+      "calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0008264299789560586,
+          "ci95_low": -0.025276429978956075,
+          "mean_difference": -0.012225000000000008,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -4.189476122648202,
+          "ci95_low": -38.0718978189498,
+          "mean_difference": -21.130686970799,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.003319551826953898,
+          "ci95_low": -0.10331955182695392,
+          "mean_difference": -0.05000000000000001,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": -0.0063260158882771506,
+          "ci95_low": -0.11286399847452283,
+          "mean_difference": -0.05959500718139999,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -4.398998888557305,
+          "ci95_low": -10.3491007847563,
+          "mean_difference": -7.374049836656803,
+          "n": 10
+        }
+      },
+      "overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": -0.04612727119930732,
+          "ci95_low": -0.23175606213409267,
+          "mean_difference": -0.1389416666667,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -6.111665174463358,
+          "ci95_low": -50.01173115773524,
+          "mean_difference": -28.0616981660993,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": -0.07922196603216078,
+          "ci95_low": -0.37077803396783926,
+          "mean_difference": -0.225,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.22055818827018703,
+          "ci95_low": -0.14149899847198705,
+          "mean_difference": 0.03952959489909999,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -14.665210024926587,
+          "ci95_low": -36.23068544800801,
+          "mean_difference": -25.4479477364673,
+          "n": 10
+        }
+      }
+    },
+    "repeated/low": {
+      "calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.0015093294124579287,
+          "ci95_low": -0.0039009960790579294,
+          "mean_difference": -0.0011958333333000003,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -0.6193696130209116,
+          "ci95_low": -5.517694593861481,
+          "mean_difference": -3.0685321034411963,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.025243140000000008,
+          "ci95_low": -0.06524314000000002,
+          "mean_difference": -0.020000000000000007,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.009937637216836544,
+          "ci95_low": -0.02531794110723656,
+          "mean_difference": -0.007690151945200008,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 0.44684852273485615,
+          "ci95_low": 0.052497259959944864,
+          "mean_difference": 0.2496728913474005,
+          "n": 10
+        }
+      },
+      "calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.010010793841221804,
+          "ci95_low": -0.14066912717462182,
+          "mean_difference": -0.06532916666670001,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 74.08173187520036,
+          "ci95_low": 12.067171762927241,
+          "mean_difference": 43.0744518190638,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.05105782271999399,
+          "ci95_low": -0.12105782271999402,
+          "mean_difference": -0.03500000000000001,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.3960032209208229,
+          "ci95_low": -0.036688177787222886,
+          "mean_difference": 0.1796575215668,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -14.818345978627194,
+          "ci95_low": -35.54423929875301,
+          "mean_difference": -25.181292638690103,
+          "n": 10
+        }
+      },
+      "overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.011801080320555796,
+          "ci95_low": -0.14006774698735583,
+          "mean_difference": -0.06413333333340002,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 78.4392272793441,
+          "ci95_low": 13.84674056566589,
+          "mean_difference": 46.142983922504996,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.10428574059027865,
+          "ci95_low": -0.13428574059027865,
+          "mean_difference": -0.015000000000000001,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.4090939497146139,
+          "ci95_low": -0.034398602690613816,
+          "mean_difference": 0.18734767351200002,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -15.137291740229019,
+          "ci95_low": -35.724639319845984,
+          "mean_difference": -25.4309655300375,
+          "n": 10
+        }
+      }
+    }
+  }
+}
