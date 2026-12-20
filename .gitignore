@@ -20,3 +20,8 @@ operations/_auto/
 
 .env
 node_modules
+
+# Stand-in runner output and leftover backup copies.
+# Older copies remain in git history; see ARCHIVE_NOTES.md.
+shim_runs/
+*.bak

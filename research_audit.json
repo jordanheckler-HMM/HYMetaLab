@@ -1,0 +1,1190 @@
+{
+  "repo": "jordanheckler-HMM/HYMetaLab",
+  "audited_from_commit": "17e3ce9065cfe06dba8f1dafaefdedac892ab8be",
+  "note": "Each tag was checked against code and saved outputs in the pre-cleanup tree. shim_runs/ was inspected before it was removed from the working tree.",
+  "counts": {
+    "real": 15,
+    "stand-in": 28,
+    "synthetic": 36,
+    "broken": 19
+  },
+  "item_count": 98,
+  "items": [
+    {
+      "id": "core-agent-world",
+      "section": "Core world simulation",
+      "name": "Core agent world simulation",
+      "paths": [
+        "01_CORE_SIMULATION/main.py"
+      ],
+      "tag": "real",
+      "evidence": "This is a real tick-based agent world. The file is a large Consciousness Proxy Simulation with a Simulation class, agents, food, and CSV logging. No committed agents_tick.csv or world_tick.csv from a saved run was found in this checkout.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "sim-package",
+      "section": "Core world simulation",
+      "name": "Modular simulation package",
+      "paths": [
+        "sim/experiments.py",
+        "sim/world.py",
+        "sim/run_study.py"
+      ],
+      "tag": "real",
+      "evidence": "sim/experiments.py builds World and Agent objects and runs ticks from study settings. This is working simulation code, separate from the stand-in HTTP shim.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "sim-ext",
+      "section": "Core world simulation",
+      "name": "Extended simulation package",
+      "paths": [
+        "sim_ext/extended_sweep.py",
+        "sim_ext/self_modeling.py"
+      ],
+      "tag": "real",
+      "evidence": "sim_ext runs its own AgentState/WorldState model with modules such as energy and disease. It is real simulation code, but it is not the same engine as 01_CORE_SIMULATION/main.py. No bundled result tree from this package was found.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "real-sim-bridge",
+      "section": "Core world simulation",
+      "name": "Bridge that can launch the real simulation",
+      "paths": [
+        "adapters/real_sim_shim.py"
+      ],
+      "tag": "real",
+      "evidence": "This adapter starts a real simulation process (SIM_MAIN_PATH, default main.py) and reads JSON/CSV back. It is not connected to the experiment gateway that produced shim_runs/.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "fake-sim-adapter",
+      "section": "Core world simulation",
+      "name": "Fake simulation used for adapter tests",
+      "paths": [
+        "adapters/fake_sim_main.py"
+      ],
+      "tag": "stand-in",
+      "evidence": "This writes a deterministic summary from command-line settings. It is a test double, not the world simulation.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "ultimate-toy-harness",
+      "section": "Core world simulation",
+      "name": "Toy research harness labeled as an ultimate simulation",
+      "paths": [
+        "01_CORE_SIMULATION/ultimate_simulation_optimized.py",
+        "scripts/run_phase31b_sweep.py"
+      ],
+      "tag": "synthetic",
+      "evidence": "The harness docstring calls these toy models. scripts/run_phase31b_sweep.py uses this file as its HARNESS. It is not the agent world in 01_CORE_SIMULATION/main.py.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "saved-sim-20251011",
+      "section": "Core world simulation",
+      "name": "Saved simulation snapshot from 11 October 2025",
+      "paths": [
+        "simulation_20251011_213947/results.json",
+        "simulation_20251011_213947/run_manifest.json"
+      ],
+      "tag": "synthetic",
+      "evidence": "results.json holds consciousness, quantum, and biology blocks plus meta.version 0.1-research. That matches the toy harness, not a saved agent-world run.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "simulation-core-stubs",
+      "section": "Core world simulation",
+      "name": "Lightweight simulation stubs",
+      "paths": [
+        "simulation_core.py"
+      ],
+      "tag": "synthetic",
+      "evidence": "The file says it contains intentionally simple stubs that produce plausible outputs. calibration_experiment.run returns made-up CCI values rather than agent-world logs.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "cci-math",
+      "section": "CCI and coherence scoring",
+      "name": "CCI math library",
+      "paths": [
+        "core/cci_math.py",
+        "tests/test_cci_math.py"
+      ],
+      "tag": "real",
+      "evidence": "compute_cci_stabilized combines calibration accuracy, coherence, emergence, and noise with guards against divide-by-zero. tests/test_cci_math.py exercises this library. This is scoring math, not a saved study result.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "cci-from-data-defaults",
+      "section": "CCI and coherence scoring",
+      "name": "CCI helper that fills missing scores with defaults",
+      "paths": [
+        "core/cci_math.py"
+      ],
+      "tag": "stand-in",
+      "evidence": "When coherence or emergence columns are missing, compute_cci_from_data falls back to default scores such as 0.7 and 0.8. Those defaults are placeholders, not measured values.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "coherence-sensors",
+      "section": "CCI and coherence scoring",
+      "name": "Coherence sensors",
+      "paths": [
+        "coherence_sensors.py"
+      ],
+      "tag": "synthetic",
+      "evidence": "simulated_local_call invents latency, health, and value numbers with a random generator. The comment says it is simulating polling.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "python-shim",
+      "section": "CCI and coherence scoring",
+      "name": "Python stand-in simulation server",
+      "paths": [
+        "experiments/runner/python_shim.py"
+      ],
+      "tag": "stand-in",
+      "evidence": "The file describes itself as a lightweight shim with a fake health check. On each run it writes a finished result immediately. survival_rate, collapse_risk, and the other scores come from hash(runId), not from agents.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "shim-runs-corpus",
+      "section": "CCI and coherence scoring",
+      "name": "Saved gateway experiment results",
+      "paths": [
+        "shim_runs/"
+      ],
+      "tag": "stand-in",
+      "evidence": "Before cleanup this folder held 59,776 JSON files. Sample results such as collective_amplification_9_3.result.json finish in exactly one second and use the same metric names as python_shim.py. The files remain in git history at the pre-cleanup commit. See ARCHIVE_NOTES.md.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "experiment-gateway",
+      "section": "CCI and coherence scoring",
+      "name": "Experiment gateway that talks to simulation servers",
+      "paths": [
+        "experiments/runner/plan.ts",
+        "experiments/runner/dispatch.ts",
+        "experiments/runner/collect.ts",
+        "experiments/runner/README.md"
+      ],
+      "tag": "broken",
+      "evidence": "The gateway expects live servers on ports 5201-5209 and collected output under data/gateway/. Those collected result files are not in this checkout, and the saved shim_runs corpus came from the stand-in server.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "openlaws-cci-tracking",
+      "section": "OpenLaws and case studies",
+      "name": "OpenLaws CCI tracking study",
+      "paths": [
+        "openlaws_studies/cci_tracking_v1_0/study.yml",
+        "openlaws_studies/adapters/cci_tracking_adapter.py",
+        "openlaws_studies/evals/metrics.py"
+      ],
+      "tag": "stand-in",
+      "evidence": "openlaws_studies/evals/metrics.py tries to import real metric modules and, when they are missing, returns random scores in fixed bands such as 0.90-0.98. No discovery_results/cci_tracking/ output folder is in the repo.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "open-family-labs",
+      "section": "OpenLaws and case studies",
+      "name": "Open Family mini-labs",
+      "paths": [
+        "open_family/",
+        "open_family/openlife_lab/studies/openlife_phase43.yml"
+      ],
+      "tag": "stand-in",
+      "evidence": "Study files such as openlife_phase43.yml set data_source: SIMULATION_ONLY. The labs contain protocols and YAML, not saved run tables from the core simulation.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "open-data-pipeline",
+      "section": "OpenLaws and case studies",
+      "name": "Open-data integration reports",
+      "paths": [
+        "open_data/PHASE5_COMPLETION_REPORT.md",
+        "open_data/synthesis_narrative.md",
+        "open_data/origin_output.json"
+      ],
+      "tag": "synthetic",
+      "evidence": "synthesis_narrative.md says all standardized datasets are generated for demonstration and are not real respondent data. The Phase 5 report still records TruthLens 1.000 and MeaningForge 1.000 from the checklist wrappers.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "wvs-standardized",
+      "section": "Real-world survey files",
+      "name": "World Values Survey standardized table",
+      "paths": [
+        "open_data/standardized/wvs_trust_wellbeing_wave7_standardized.csv"
+      ],
+      "tag": "synthetic",
+      "evidence": "The file has 1,000 generated rows. record_id values run from wvs_trust_wellbeing_wave7_000000, timestamps advance one day at a time from 2020-01-01, and scores are smooth 0-1 numbers. etl_open.py builds this table with numpy random draws.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "ess-standardized",
+      "section": "Real-world survey files",
+      "name": "European Social Survey standardized table",
+      "paths": [
+        "open_data/standardized/ess_wellbeing_trust_round10_standardized.csv"
+      ],
+      "tag": "synthetic",
+      "evidence": "Same 1,000-row generated schema as the WVS table. This is not a downloaded ESS Round 10 file.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "gss-standardized",
+      "section": "Real-world survey files",
+      "name": "General Social Survey standardized table",
+      "paths": [
+        "open_data/standardized/gss_trust_social_capital_2022_standardized.csv"
+      ],
+      "tag": "synthetic",
+      "evidence": "Same 1,000-row generated schema. This is not a downloaded GSS 2022 file.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "oecd-standardized",
+      "section": "Real-world survey files",
+      "name": "OECD standardized table",
+      "paths": [
+        "open_data/standardized/oecd_education_collaboration_2023_standardized.csv"
+      ],
+      "tag": "synthetic",
+      "evidence": "Same 1,000-row generated schema, including random quality_flag values. This is not a downloaded OECD Education at a Glance file.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "coop-learning-meta",
+      "section": "Real-world survey files",
+      "name": "Cooperative-learning meta-analysis table",
+      "paths": [
+        "open_data/standardized/cooperative_learning_meta_2023_standardized.csv"
+      ],
+      "tag": "synthetic",
+      "evidence": "Same generated 1,000-row pattern as the survey tables.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "etl-open",
+      "section": "Real-world survey files",
+      "name": "Open-data standardization script",
+      "paths": [
+        "etl_open.py",
+        "open_data/etl_processing_log.json"
+      ],
+      "tag": "synthetic",
+      "evidence": "etl_open.py says it is doing simulated standardization and then creates 1,000 fake records with np.random.beta and np.random.choice. It does not download WVS, ESS, GSS, or OECD files.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "raw-survey-downloads",
+      "section": "Real-world survey files",
+      "name": "Raw WVS, ESS, GSS, and OECD downloads",
+      "paths": [
+        "open_data/",
+        "data_sources/",
+        ".cache/"
+      ],
+      "tag": "broken",
+      "evidence": "No raw survey download files are in the repo. Only the generated standardized CSVs are present.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "real-world-validation",
+      "section": "Real-world survey files",
+      "name": "Real-world validation module",
+      "paths": [
+        "real_world_validation/",
+        "real_world_validation/fetchers.py"
+      ],
+      "tag": "real",
+      "evidence": "This module fetches outside series such as Our World in Data COVID, Stooq market prices, and World Bank indicators. It does not contain the WVS/ESS/GSS/OECD survey lane.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "owid-covid-cache",
+      "section": "Real-world survey files",
+      "name": "Cached Our World in Data COVID file",
+      "paths": [
+        ".cache/real_world/raw/owid/covid_data.csv"
+      ],
+      "tag": "real",
+      "evidence": "The cached file is about 99 MB and starts with real country rows such as Afghanistan on 2020-01-05, with case and death columns.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "stooq-market-cache",
+      "section": "Real-world survey files",
+      "name": "Cached Stooq market file",
+      "paths": [
+        ".cache/real_world/raw/stooq/market_^spx_d.csv"
+      ],
+      "tag": "real",
+      "evidence": "The cached file has Date, Open, High, Low, Close, Volume columns and rows beginning in 1789. This is downloaded market history, not generated demo rows.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "worldbank-cache",
+      "section": "Real-world survey files",
+      "name": "Cached World Bank indicator files",
+      "paths": [
+        ".cache/real_world/raw/worldbank/gini_ITA.csv",
+        ".cache/real_world/raw/worldbank/gdp_growth_ITA.csv"
+      ],
+      "tag": "broken",
+      "evidence": "Both cached files contain only the indicator metadata header. There are no country-year values to analyze.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "observations-pack",
+      "section": "Real-world survey files",
+      "name": "Observations pack",
+      "paths": [
+        "observations/",
+        "observations/meta_info.json"
+      ],
+      "tag": "synthetic",
+      "evidence": "meta_info.json says the oncology, epidemic, and fairness tables are synthetic data generated for Phase 4 testing and are not based on real-world observations.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "phase33",
+      "section": "Phase 31-35 studies",
+      "name": "Phase 33 cooperative meaning study",
+      "paths": [
+        "studies/phase33_coop_meaning.yml",
+        "adapters/phase33_coop_meaning.py",
+        "studies/PHASE33_STATUS.md"
+      ],
+      "tag": "synthetic",
+      "evidence": "PHASE33_STATUS.md records about 2 seconds of execution on synthetic data. The adapter comment says TODO: Replace with actual simulation, then computes CCI from a formula plus np.random.normal.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "phase33b-33c",
+      "section": "Phase 31-35 studies",
+      "name": "Phase 33b and 33c follow-up sweeps",
+      "paths": [
+        "studies/phase33b_coop_meaning.yml",
+        "studies/phase33c_coop_meaning.yml",
+        "adapters/phase33_coop_meaning.py"
+      ],
+      "tag": "synthetic",
+      "evidence": "These configs reuse the same Phase 33 adapter, which still generates formula scores instead of calling the core simulation.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "phase33-publication-csv",
+      "section": "Phase 31-35 studies",
+      "name": "Saved Phase 33 publication table",
+      "paths": [
+        "results/archive/publication_pack_20251015_065829/data/phase33c/phase33_coop_meaning_results.csv"
+      ],
+      "tag": "synthetic",
+      "evidence": "The table has 288 data rows. CCI values sit in a tight band around 0.56, matching the formula adapter rather than a noisy agent-world run.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "phase33-archives",
+      "section": "Phase 31-35 studies",
+      "name": "Phase 33 archive checksums",
+      "paths": [
+        "results/archive/"
+      ],
+      "tag": "broken",
+      "evidence": "results/archive contains 218 .sha256.json sidecar files and 0 zip payloads. The checksum records point at an old local machine path, so the archived study bundles are not in this repo.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "phase33a-meta",
+      "section": "Phase 31-35 studies",
+      "name": "Phase 33-A meta-validation",
+      "paths": [
+        "experiments/phase33_meta_validation/study.yml",
+        "sim/adapters/phase33_meta_adapter.py",
+        "tmp_phase33_test/"
+      ],
+      "tag": "synthetic",
+      "evidence": "The adapter uses a lightweight random CCI process. tmp_phase33_test saved a run of that stub, including implausibly large CxCI values, not a core-simulation campaign.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "phase31",
+      "section": "Phase 31-35 studies",
+      "name": "Phase 31 distributed neurocoherence",
+      "paths": [
+        "studies/phase31_distributed_neurocoherence.yml",
+        "adapters/phase31_adapter.py"
+      ],
+      "tag": "synthetic",
+      "evidence": "simulate_agents starts each agent at a random CCI near 0.5 and then applies coupling plus noise. The docstring calls this a surrogate multi-agent simulation.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "neuro-cci",
+      "section": "Phase 31-35 studies",
+      "name": "Neuro CCI study",
+      "paths": [
+        "studies/neuro_cci.yml",
+        "adapters/neuro_cci_adapter.py"
+      ],
+      "tag": "broken",
+      "evidence": "The adapter looks for EEG tables under data/input/neuro/*.csv. That folder is missing, and no neuro CSV files were found in the repo, so a run would have no participant rows.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "phase34",
+      "section": "Phase 31-35 studies",
+      "name": "Phase 34 empirical calibration",
+      "paths": [
+        "studies/phase34_empirical_calibration.yml",
+        "adapters/phase34_empirical_calibration.py"
+      ],
+      "tag": "broken",
+      "evidence": "The study expects empirical graphs under data/empirical/. That folder is missing. The adapter then creates synthetic 100-node graphs if the files are absent.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "phase35",
+      "section": "Phase 31-35 studies",
+      "name": "Phase 35 cosmic bridge",
+      "paths": [
+        "studies/phase35_cosmic_bridge.yml",
+        "adapters/phase35_cosmic_bridge.py"
+      ],
+      "tag": "synthetic",
+      "evidence": "The adapter prints that a cosmic dataset was not found and then creates synthetic cosmic data. data/cosmic/ is not in the repo.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "phase35b",
+      "section": "Phase 31-35 studies",
+      "name": "Phase 35b cross-survey cosmic replication",
+      "paths": [
+        "studies/phase35b_cross_survey_replication.yml",
+        "adapters/phase35b_cross_survey_replication.py"
+      ],
+      "tag": "broken",
+      "evidence": "The adapter raises or skips when a dataset path such as data/cosmic/ is missing. Those cosmic survey catalogs are not in the repo, and no phase35b result folder is committed.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "phase35c",
+      "section": "Phase 31-35 studies",
+      "name": "Phase 35c cross-domain generalization",
+      "paths": [
+        "studies/phase35c_cross_domain_generalization.yml",
+        "adapters/phase35c_cross_domain_generalization.py"
+      ],
+      "tag": "broken",
+      "evidence": "This study also needs node tables that are not present under data/. No committed phase35c output folder was found.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "religion-hope",
+      "section": "Religion as a Collective Hope Mechanism",
+      "name": "Religion as a Collective Hope Mechanism",
+      "paths": [
+        "meaning_experiment.py",
+        "experiments/meaning_experiment.py"
+      ],
+      "tag": "broken",
+      "evidence": "meaning_experiment.py is titled Religion as a Collective Hope Mechanism and writes discovery_results/religion_hope_mechanism_<stamp>/. That output folder is not in the repo. results/archive only has checksum sidecars for religion_hope_mechanism zips, and the zip files themselves are missing. The script itself is a self-contained random agent model, not a call into 01_CORE_SIMULATION/main.py.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ai-self-rating",
+      "section": "AI self-rating studies",
+      "name": "AI self-rating studies",
+      "paths": [
+        "ai_consciousness_deep_test.py",
+        "simulation_core.py"
+      ],
+      "tag": "broken",
+      "evidence": "No file or folder is named as an AI self-rating study. The closest saved program is ai_consciousness_deep_test.py, which writes discovery_results/ai_consciousness_deep_<stamp>/. That folder is missing. The script calls simulation_core stubs and ignores the self_awareness argument because the stub does not accept it. state_diversity is a hand formula, int(units/50) times 1.2.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "consciousness-fingerprint",
+      "section": "AI self-rating studies",
+      "name": "Consciousness fingerprint outputs",
+      "paths": [
+        "consciousness_fingerprint.py",
+        "outputs_fingerprint/",
+        "outputs_crossseed/"
+      ],
+      "tag": "synthetic",
+      "evidence": "consciousness_fingerprint.py builds repeating made-up patterns in synth_run. The saved fingerprint and cross-seed reports come from that generator, not from recorded agent traces.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "confidence-calibration",
+      "section": "AI self-rating studies",
+      "name": "Agent confidence calibration runs",
+      "paths": [
+        "experiments/calibration_experiment.py",
+        "outputs/calibration/"
+      ],
+      "tag": "synthetic",
+      "evidence": "The experiment comment says it uses simple synthetic decisions: reported confidence is a true probability plus noise. Saved runs under outputs/calibration/ include decisions.jsonl and calibration_summary.json from that generator. This is the closest saved self-rating-style output, and it is still demo data.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex01",
+      "section": "Light series EX01-EX24",
+      "name": "EX01 light-speed wavefront timing",
+      "paths": [
+        "ex01_wavefront_timing.py",
+        "light_experiments_framework.py",
+        "HYMetaLab/light/EX01_LIGHT_SPEED/20251020/seed_17/summary.json"
+      ],
+      "tag": "real",
+      "evidence": "EX01 steps a 1D wave simulation and records detector arrival times. seed_17 summary.json reports c_mean_ms about 2.987e8 against theoretical_c_ms 2.998e8, a 0.35% deviation.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "ex02",
+      "section": "Light series EX01-EX24",
+      "name": "EX02 Snell's law",
+      "paths": [
+        "light_experiments_ex02_ex12.py",
+        "HYMetaLab/light/EX02_SNELL/"
+      ],
+      "tag": "stand-in",
+      "evidence": "The runner steps the wave grid, then writes the textbook refraction angle from (n1/n2)*sin(theta). The saved angle is the formula, not a measured bend from the field.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex03",
+      "section": "Light series EX01-EX24",
+      "name": "EX03 dispersion",
+      "paths": [
+        "light_experiments_ex02_ex12.py",
+        "HYMetaLab/light/EX03_DISPERSION/20251020/seed_11/summary.json"
+      ],
+      "tag": "broken",
+      "evidence": "The Cauchy formula uses wavelength in meters inside A/lambda^2, so saved n_center is about 16,000,000,001 instead of about 1.5. summary.json records pass_dispersion_check: false.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "ex04",
+      "section": "Light series EX01-EX24",
+      "name": "EX04 Michelson-Morley null test",
+      "paths": [
+        "light_experiments_ex02_ex12.py",
+        "HYMetaLab/light/EX04_MICHELSON/"
+      ],
+      "tag": "stand-in",
+      "evidence": "The code sets phase_shift = 0.0 and adds tiny random noise. There is no interferometer simulation.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex05",
+      "section": "Light series EX01-EX24",
+      "name": "EX05 Sagnac ring",
+      "paths": [
+        "light_experiments_ex02_ex12.py",
+        "HYMetaLab/light/EX05_SAGNAC/"
+      ],
+      "tag": "stand-in",
+      "evidence": "The saved result is the closed-form Sagnac phase formula, not a measured ring simulation.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex06",
+      "section": "Light series EX01-EX24",
+      "name": "EX06 Fizeau drag",
+      "paths": [
+        "light_experiments_ex02_ex12.py",
+        "HYMetaLab/light/EX06_FIZEAU/"
+      ],
+      "tag": "stand-in",
+      "evidence": "phase_shift is computed from the textbook formula only.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex07",
+      "section": "Light series EX01-EX24",
+      "name": "EX07 light clock",
+      "paths": [
+        "light_experiments_ex02_ex12.py",
+        "HYMetaLab/light/EX07_LIGHT_CLOCK/"
+      ],
+      "tag": "stand-in",
+      "evidence": "The result is the special-relativity gamma formula, not a simulated clock.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex08",
+      "section": "Light series EX01-EX24",
+      "name": "EX08 relativistic Doppler",
+      "paths": [
+        "light_experiments_ex02_ex12.py",
+        "HYMetaLab/light/EX08_DOPPLER/"
+      ],
+      "tag": "stand-in",
+      "evidence": "The frequency shift is written from the Doppler formula, and analyze() sets pass_doppler_test to True.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex09",
+      "section": "Light series EX01-EX24",
+      "name": "EX09 velocity addition",
+      "paths": [
+        "light_experiments_ex02_ex12.py",
+        "HYMetaLab/light/EX09_VEL_ADD/"
+      ],
+      "tag": "stand-in",
+      "evidence": "measured_c is set equal to self.config.c for every platform speed, so the deviation is zero by construction.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex10",
+      "section": "Light series EX01-EX24",
+      "name": "EX10 graded-index lensing",
+      "paths": [
+        "light_experiments_ex02_ex12.py",
+        "HYMetaLab/light/EX10_LENSING/"
+      ],
+      "tag": "stand-in",
+      "evidence": "The saved deflection is a simplified stand-in, deflection_angle = alpha * 0.1, not a traced wave or ray grid.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex11",
+      "section": "Light series EX01-EX24",
+      "name": "EX11 Shapiro delay",
+      "paths": [
+        "light_experiments_ex02_ex12.py",
+        "HYMetaLab/light/EX11_SHAPIRO/"
+      ],
+      "tag": "stand-in",
+      "evidence": "The delay is formula-based. Saved outputs exist under HYMetaLab/light/EX11_SHAPIRO/.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex12",
+      "section": "Light series EX01-EX24",
+      "name": "EX12 bandwidth versus timing",
+      "paths": [
+        "light_experiments_ex02_ex12.py",
+        "HYMetaLab/light/EX12_BANDWIDTH/"
+      ],
+      "tag": "stand-in",
+      "evidence": "The timing-bandwidth relation is written from a formula. Saved outputs exist under HYMetaLab/light/EX12_BANDWIDTH/.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex13",
+      "section": "Light series EX01-EX24",
+      "name": "EX13 photoelectric effect",
+      "paths": [
+        "light_experiments_phase2.py",
+        "HYMetaLab/light_phase2/EX13_PHOTOELECTRIC/"
+      ],
+      "tag": "stand-in",
+      "evidence": "The run uses Einstein's equation and a straight-line fit. The recovered constant matches because the same equation generated the points.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex14",
+      "section": "Light series EX01-EX24",
+      "name": "EX14 Compton scattering",
+      "paths": [
+        "light_experiments_phase2.py",
+        "HYMetaLab/light_phase2/EX14_COMPTON/"
+      ],
+      "tag": "stand-in",
+      "evidence": "Wavelength shift is the Compton formula only, not a scattering simulation.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex15",
+      "section": "Light series EX01-EX24",
+      "name": "EX15 2D gravitational lensing",
+      "paths": [
+        "light_experiments_phase2.py",
+        "HYMetaLab/light_phase2/EX15_LENSING2D/"
+      ],
+      "tag": "stand-in",
+      "evidence": "The code uses a small-angle approximation, not a ray-traced grid.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex16",
+      "section": "Light series EX01-EX24",
+      "name": "EX16 time delay in curved space",
+      "paths": [
+        "light_experiments_phase2.py",
+        "HYMetaLab/light_phase2/EX16_TIME_DELAY/"
+      ],
+      "tag": "stand-in",
+      "evidence": "This follows the same analytic profile as EX15.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex17",
+      "section": "Light series EX01-EX24",
+      "name": "EX17 double slit",
+      "paths": [
+        "light_experiments_phase2.py",
+        "HYMetaLab/light_phase2/EX17_DOUBLE_SLIT/"
+      ],
+      "tag": "stand-in",
+      "evidence": "Visibility is set to 1 minus detector probability. There is no wave interference grid.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "ex18",
+      "section": "Light series EX01-EX24",
+      "name": "EX18 metrology",
+      "paths": [
+        "light_experiments_phase2.py",
+        "HYMetaLab/light_phase2/EX18_METROLOGY/"
+      ],
+      "tag": "broken",
+      "evidence": "A saved seed summary records calibration_success_rate 0.5 and pass_metrology_test false. The Planck-constant path can fall back to a simulation default instead of a measured EX13 result.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "ex19",
+      "section": "Light series EX01-EX24",
+      "name": "EX19 entanglement analog",
+      "paths": [
+        "light_experiments_phase3.py",
+        "HYMetaLab/light_phase3/EX19_ENTANGLEMENT/"
+      ],
+      "tag": "synthetic",
+      "evidence": "Each trial draws a random phase and then sets correlation to -cos(2*delta) plus or minus 5% noise.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "ex20",
+      "section": "Light series EX01-EX24",
+      "name": "EX20 observer density",
+      "paths": [
+        "light_experiments_phase3.py",
+        "HYMetaLab/light_phase3/EX20_OBSERVER_DENSITY/"
+      ],
+      "tag": "synthetic",
+      "evidence": "Visibility follows a made-up exponential decay plus noise.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "ex21",
+      "section": "Light series EX01-EX24",
+      "name": "EX21 meaning resonance",
+      "paths": [
+        "light_experiments_phase3.py",
+        "HYMetaLab/light_phase3/EX21_MEANING_RESONANCE/"
+      ],
+      "tag": "synthetic",
+      "evidence": "The run adds phase noise to a fixed bit pattern and a hardcoded consciousness bonus. Fewer saved summaries are present than for the neighboring experiments.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "ex22",
+      "section": "Light series EX01-EX24",
+      "name": "EX22 energy and information",
+      "paths": [
+        "light_experiments_phase3.py",
+        "HYMetaLab/light_phase3/EX22_ENERGY_INFO/"
+      ],
+      "tag": "synthetic",
+      "evidence": "The experiment builds random fields and then computes entropy from those generated numbers.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "ex23",
+      "section": "Light series EX01-EX24",
+      "name": "EX23 CCI telemetry calibration",
+      "paths": [
+        "light_experiments_phase3.py",
+        "HYMetaLab/light_phase3/EX23_CCI_CALIBRATION/"
+      ],
+      "tag": "synthetic",
+      "evidence": "The code says it runs synthetic calibration runs, then draws wave_coherence, noise, and emergence from np.random.random and invents Guardian-like scores from that CCI.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "ex24",
+      "section": "Light series EX01-EX24",
+      "name": "EX24 agent feedback",
+      "paths": [
+        "light_experiments_phase3.py",
+        "HYMetaLab/light_phase3/EX24_AGENT_FEEDBACK/"
+      ],
+      "tag": "synthetic",
+      "evidence": "The loop uses a sinusoid plus random noise. The consciousness index is derived from those toy scores, not from the core agent world.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "light-validators",
+      "section": "Light series EX01-EX24",
+      "name": "Light-series validation stamps",
+      "paths": [
+        "validators/guardian.py",
+        "validators/truthlens.py",
+        "validators/meaningforge.py",
+        "light_coordinator.py"
+      ],
+      "tag": "stand-in",
+      "evidence": "validators/guardian.py sets primary_score to 1.0 minus harm_score from a runner-written input file. The light coordinators write those input files, so a Guardian pass on EX01 is not a Guardian v4 review.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "trust-survival",
+      "section": "Trust and survival studies",
+      "name": "Trust and survival study grid",
+      "paths": [
+        "studies/trust_survival/study.yml",
+        "studies/trust_survival/adapter_trust.py"
+      ],
+      "tag": "stand-in",
+      "evidence": "adapter_trust.py says _fallback_sim_run is a heuristic placeholder, and sweep_and_collect calls only that fallback. The metrics are a small random walk, not the core simulation.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "trust-survival-outputs",
+      "section": "Trust and survival studies",
+      "name": "Saved trust and survival outputs",
+      "paths": [
+        "studies/trust_survival/study.yml",
+        "results/archive/"
+      ],
+      "tag": "broken",
+      "evidence": "study.yml points exports at discovery_results/trust_survival_v1/data, which is missing. Archive checksums for trust_survival zips are present, but the zip files are not.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "trust-wave",
+      "section": "Trust and survival studies",
+      "name": "Trust wave-propagation study",
+      "paths": [
+        "studies/trust_survival/adapter_trust_wave_propagation.py"
+      ],
+      "tag": "broken",
+      "evidence": "run_study raises ImportError when simcore.runner helpers are missing. There is no simcore/ package in this repo.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "fis-trust-hope",
+      "section": "Trust and survival studies",
+      "name": "FIS trust and hope stabilizers",
+      "paths": [
+        "studies/fis_trust_hope_stabilizers.yml",
+        "adapters/fis_trust_hope_stabilizers.py",
+        "results/archive/publication_pack_20251015_065829/data/fis_trust_hope/"
+      ],
+      "tag": "synthetic",
+      "evidence": "The adapter sets CCI, hazard, and survival from baseline numbers plus epsilon and np.random.normal. The saved publication table has only 9 data rows.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "fis-emotion",
+      "section": "Trust and survival studies",
+      "name": "FIS emotion CCI stabilizers",
+      "paths": [
+        "studies/fis_emotion_cci_stabilizers.yml",
+        "adapters/fis_emotion_cci_stabilizers.py"
+      ],
+      "tag": "synthetic",
+      "evidence": "Same pattern as the trust-and-hope adapter: formula baselines plus small random noise, with no call into the core simulation.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "fis-ai-safety",
+      "section": "Trust and survival studies",
+      "name": "FIS AI safety toolkit study",
+      "paths": [
+        "studies/fis_ai_safety_toolkit.yml",
+        "adapters/fis_ai_safety_toolkit.py"
+      ],
+      "tag": "synthetic",
+      "evidence": "The adapter writes CCI, hazard, and survival from baseline formulas and np.random.normal.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "reslab",
+      "section": "Stability lab",
+      "name": "Stability and Alignment Lab",
+      "paths": [
+        "reslab/",
+        "reslab/results/coord_sweep.csv",
+        "reslab/adapter.py",
+        "configs/adapter_mapping.yaml"
+      ],
+      "tag": "broken",
+      "evidence": "reslab/README.md describes a stability lab that calls a simulation through reslab/adapter.py. configs/adapter_mapping.yaml has an empty module and function. Saved results are mostly zeros: coord_sweep.csv has survival 0.996875 only at coordination 0.0 and 0.0 after that; noise_sweep.csv and shock_sweep.csv are all zeros. ablations.csv repeats 0.98 for every condition.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "baby-universe",
+      "section": "Stability lab",
+      "name": "Baby-Universe Lab",
+      "paths": [
+        "baby_universe_lab.py"
+      ],
+      "tag": "synthetic",
+      "evidence": "The script says travel mechanisms use synthetic physics-aware proxies. It writes discovery_results/baby_universe_<stamp>/, and that folder is not in the repo.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "phase26f",
+      "section": "Stability lab",
+      "name": "Phase 26F stability plateau",
+      "paths": [
+        "phase26f_stability_plateau_runner.py",
+        "results/archive/"
+      ],
+      "tag": "broken",
+      "evidence": "No discovery_results/phase26f_stability output folder is in the repo. Only archive checksum sidecars remain. The related validation runner can fall back to random CCI if the simulation entry point fails.",
+      "next_step": "Rerun on real simulation"
+    },
+    {
+      "id": "autolab-lite",
+      "section": "AutoLab",
+      "name": "AutoLab Lite",
+      "paths": [
+        "auto_lab.py",
+        "lab_techs_runner.py",
+        "AUTOLAB_README.md",
+        "autolab/knowledge.json"
+      ],
+      "tag": "stand-in",
+      "evidence": "auto_lab.py picks a text hypothesis and calls lab_techs_runner.py. That runner's task returns {\"result\": \"dummy_ok\"}. Guardian checks go through tools/guardian_client.py, which falls back to a hash stub when the local API is down. autolab/knowledge.json stores 2,360 runs from this loop.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "autolab-feedback",
+      "section": "AutoLab",
+      "name": "AutoLab feedback from the Guardian field index",
+      "paths": [
+        "autolab/feedback_loop.py"
+      ],
+      "tag": "broken",
+      "evidence": "The feedback loop reads HYMetaLab_CMVDataset_v1/summaries/field_index.csv. That dataset folder is not in the repo, so the loop can only warn and skip.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "autolab-ui",
+      "section": "AutoLab",
+      "name": "AutoLab Studio and desktop UI",
+      "paths": [
+        "apps/autolab_studio.py",
+        "apps/autolab_ui_core.py",
+        "apps/autolab_desktop/",
+        "tests/test_autolab_ui_core.py"
+      ],
+      "tag": "real",
+      "evidence": "These are working interface files for AutoLab, with a UI test in tests/test_autolab_ui_core.py. They are a control panel, not a saved scientific result.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "guardian-v4",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "Guardian v4 document checker",
+      "paths": [
+        "qc/guardian_v4/guardian_v4.py",
+        "qc/guardian_v4/guardian_summary_v4.md",
+        "qc/guardian_v4/guardian_report_v4.json"
+      ],
+      "tag": "real",
+      "evidence": "Guardian v4 reads document text and scores objectivity, sentiment, transparency, and risk. The saved summary reports 6 documents, mean score 82.2/100, and a range from 77.7 to 87.0. Scores change with the text. This is a writing checker, not a physics validator.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "guardian-stub",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "Guardian stub used by pipelines",
+      "paths": [
+        "tools/guardian_stub.py",
+        "tools/guardian_client.py"
+      ],
+      "tag": "stand-in",
+      "evidence": "The stub turns a SHA256 of the payload into a coherence score between 0.7 and 1.0. The client uses this stub whenever the local Guardian API does not answer.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "guardian-version-generator",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "Guardian version-number generator",
+      "paths": [
+        "engines/guardian/run_version.py"
+      ],
+      "tag": "synthetic",
+      "evidence": "The script draws a random value between 0.7 and 0.95 from a seed. It does not read a document or a simulation.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "truthlens-stub",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "TruthLens core stub",
+      "paths": [
+        "truthlens_impl.py"
+      ],
+      "tag": "stand-in",
+      "evidence": "The file is titled Minimal Stub. compute_truth_index starts at 0.5 and adds small bonuses for brackets, citation words, and length.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "truthlens-cli",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "TruthLens command-line tool",
+      "paths": [
+        "tools/truthlens_cli.py",
+        "truthlens_impl.py"
+      ],
+      "tag": "broken",
+      "evidence": "The CLI constructs TruthLensCore(config_path=...). The stub class only accepts no arguments, so that call cannot succeed as written.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "truthlens-v2-v3",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "TruthLens causal and evidence helpers",
+      "paths": [
+        "causal_parser.py",
+        "truthgraph_builder.py",
+        "tests/test_truthlens_v2_causal.py"
+      ],
+      "tag": "real",
+      "evidence": "These modules scan document text for causal phrases and claim links. The tests exercise that text analysis. They are heuristic readers, and the main CLI is not currently wired to a matching core.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "truthlens-phase3",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "TruthLens Phase 3 checklist",
+      "paths": [
+        "truthlens_wrapper.py",
+        "open_data/validation/truthlens_report.json"
+      ],
+      "tag": "stand-in",
+      "evidence": "The Phase 3 path scores a preregistration YAML checklist. The saved open-data report is 1.0 on open_data/preregister.yml, not on survey responses.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "truthlens-site",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "TruthLens site validator",
+      "paths": [
+        "truthlens_validate.py"
+      ],
+      "tag": "synthetic",
+      "evidence": "The script sets truthlens_score = 0.968 as a fixed number and does not read site pages.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "meaningforge-core",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "MeaningForge core",
+      "paths": [
+        "meaning_core.py",
+        "tests/test_meaningforge_v1.py"
+      ],
+      "tag": "real",
+      "evidence": "MeaningCore reads text and scores relevance, resonance, and transformative wording. The MeaningForge tests check that behavior. This is a writing heuristic, not a simulation result.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "meaningforge-wrapper",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "MeaningForge Phase 3 wrapper",
+      "paths": [
+        "meaningforge_wrapper.py",
+        "open_data/validation/meaningforge_report.json"
+      ],
+      "tag": "stand-in",
+      "evidence": "conceptual_consistency and meaning_coherence are hardcoded True. The saved open-data report is a YAML checklist score, not a MeaningCore reading of study text.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "meaningforge-cli",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "MeaningForge command-line link",
+      "paths": [
+        "tools/meaningforge_cli.py"
+      ],
+      "tag": "broken",
+      "evidence": "tools/meaningforge_cli.py is a symbolic link to meaningforge_wrapper.py, and that target is not in tools/. The link is broken.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "originchain-core",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "OriginChain core",
+      "paths": [
+        "originchain_core.py",
+        "tools/origin_cli.py",
+        "tests/test_originchain_v1.py"
+      ],
+      "tag": "real",
+      "evidence": "OriginChainCore reads a file and scores complexity, novelty, and interconnectedness from the text. The OriginChain tests cover this path.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "originchain-merge",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "OriginChain merge script",
+      "paths": [
+        "originchain.py",
+        "open_data/origin_output.json"
+      ],
+      "tag": "real",
+      "evidence": "originchain.py loads saved validation JSON files and merges them. It does not rescore the underlying studies. The merged file is only as trustworthy as the inputs it combines.",
+      "next_step": "Keep & build on"
+    },
+    {
+      "id": "originchain-records",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "OriginChain record documents",
+      "paths": [
+        "OriginChain_Record_RealityLoop.md",
+        "OriginChain_Record_RealityLoop_QGtheta_iota.md"
+      ],
+      "tag": "synthetic",
+      "evidence": "These notes record fixed pass numbers, including the hardcoded TruthLens site score, rather than a fresh tool run.",
+      "next_step": "Retire/archive"
+    },
+    {
+      "id": "aletheia-core",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "Aletheia coherence calculator",
+      "paths": [
+        "aletheia_core.py",
+        "coherence_equation.yml"
+      ],
+      "tag": "synthetic",
+      "evidence": "The docstring says it computes Psi C from mock component scores. seeded_component_scores draws four random values. It does not read Guardian, TruthLens, MeaningForge, or OriginChain outputs.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "aletheia-sync",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "Aletheia dashboard sync",
+      "paths": [
+        "aletheia_sync.py"
+      ],
+      "tag": "synthetic",
+      "evidence": "The dashboard entry hardcodes guardian_score 87.2 and validation scores of 1.000 for TruthLens and MeaningForge.",
+      "next_step": "Fix wiring"
+    },
+    {
+      "id": "engine-version-generators",
+      "section": "Guardian, TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "name": "Engine version generators for TruthLens, MeaningForge, OriginChain, and Aletheia",
+      "paths": [
+        "engines/truthlens/run_version.py",
+        "engines/meaningforge/run_version.py",
+        "engines/originchain/run_version.py",
+        "engines/aletheia/run_version.py"
+      ],
+      "tag": "synthetic",
+      "evidence": "These scripts write a seeded random value into outputs/. They do not run the named tools.",
+      "next_step": "Retire/archive"
+    }
+  ]
+}
