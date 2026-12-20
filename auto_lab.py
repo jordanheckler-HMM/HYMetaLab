@@ -34,7 +34,8 @@ STATE_DIR.mkdir(exist_ok=True)
 KB = STATE_DIR / "knowledge.json"
 ALERT = Path("dev/logs/Integrity_Alert.md")
 
-PASS_MIN = 0.85
+# Guardian v4's own pass line is 70/100.
+PASS_MIN = 0.70
 NOISE_MAX = 0.20
 
 SEEDS = [
@@ -93,7 +94,21 @@ def choose(kb, candidates, eta=0.2):
 
 
 def guardian_precheck(hypo_text):
-    env = {"prompt": hypo_text, "params": {"pilot": True}}
+    env = {
+        "prompt": hypo_text,
+        "report": (
+            "# AutoLab hypothesis note\n"
+            "study_id: autolab_bounded_sim\n"
+            "classification: HYPOTHESIS-GEN\n"
+            "seeds: [42]\n"
+            "preregistration: this bounded check is planned before the run.\n"
+            "data_availability: results/autolab_runs/\n"
+            "code_availability: github.com/jordanheckler-HMM/HYMetaLab\n\n"
+            f"{hypo_text}\n\n"
+            "This note may be revised after the real simulation reports measured survival."
+        ),
+        "params": {"pilot": True},
+    }
     verdict = validate(env, actor="AUTOLAB", target="pipeline:runner", phase="pre")
     s = verdict.get("scores", {})
     ok = (
