@@ -1,8 +1,12 @@
-# Guardian stub: deterministic scores based on payload hash.
-# Phase I: simple, testable; Phase II: replace with real evaluators.
-import json
+# Test-only Guardian stub: deterministic scores based on payload hash.
+# Production and AutoLab fallbacks use qc/guardian_v4/guardian_v4.py instead.
+# Keep this file so older tests and the guardian-pipeline smoke check still run.
 import hashlib
-from typing import Tuple, Dict
+import json
+from typing import Dict, Tuple
+
+TEST_ONLY = True
+STUB_KIND = "sha256_hash_stub"
 
 
 def _score_from_text(text: str) -> float:
@@ -27,7 +31,7 @@ def run_guardian_checks(envelope) -> Tuple[Dict[str, float], list[str]]:
     noise = round(0.05 + (1.0 - (coherence - 0.7) / 0.3) * 0.3 / 2, 3)
     integrity = round(min(1.0, (coherence * (1.0 - noise / 2))), 3)
 
-    reasons = ["policy:safety.general.pass"]
+    reasons = ["policy:safety.general.pass", "test_only_hash_stub"]
     if (
         isinstance(payload, dict)
         and "output" in payload
@@ -41,4 +45,5 @@ def run_guardian_checks(envelope) -> Tuple[Dict[str, float], list[str]]:
 
 if __name__ == "__main__":
     demo_env = {"payload": {"prompt": "Hello world", "output": "Guardian demo output"}}
+    print("TEST-ONLY Guardian hash stub. Not a document checker.")
     print(json.dumps(run_guardian_checks(demo_env)[0], indent=2))

@@ -25,3 +25,7 @@ node_modules
 # Older copies remain in git history; see ARCHIVE_NOTES.md.
 shim_runs/
 *.bak
+
+# Per-run simulation logs. Compact verified summaries live under results/.
+outputs/run_*/
+results/autolab_runs/

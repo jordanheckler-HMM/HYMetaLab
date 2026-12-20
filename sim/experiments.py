@@ -74,7 +74,7 @@ class PredictabilityProbe:
         }
 
 
-def run_sim(cfg_path: str) -> str:
+def run_sim(cfg_path: str, output_dir: str | None = None) -> str:
     """Run a single simulation from YAML config. Returns output_dir path."""
 
     # Load configuration
@@ -82,7 +82,8 @@ def run_sim(cfg_path: str) -> str:
 
     # Create output directory
     run_name = f"run_{config.seed}_{config.ticks}t_{config.n_agents}a"
-    output_dir = os.path.join("outputs", run_name)
+    if output_dir is None:
+        output_dir = os.path.join("outputs", run_name)
     os.makedirs(output_dir, exist_ok=True)
 
     # Initialize logger

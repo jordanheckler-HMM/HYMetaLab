@@ -26,6 +26,8 @@ class World:
         self.volatility_period = config.volatility_period
         self.volatility_strength = config.volatility_strength
         self.observe_radius = config.observe_radius
+        # Seed the world from the study seed so a fixed seed is reproducible.
+        self.rng = np.random.Generator(np.random.PCG64(int(getattr(config, "seed", 0))))
 
         # Initialize food grid
         self.food_grid = np.zeros((self.grid_size, self.grid_size))
@@ -39,8 +41,8 @@ class World:
         """Initialize food cells randomly across the grid."""
         for x in range(self.grid_size):
             for y in range(self.grid_size):
-                if np.random.random() < self.food_regen_prob:
-                    self.food_grid[x, y] = np.random.uniform(5.0, 15.0)
+                if self.rng.random() < self.food_regen_prob:
+                    self.food_grid[x, y] = self.rng.uniform(5.0, 15.0)
 
     def get_observation(self, agent_x: int, agent_y: int) -> dict[str, Any]:
         """Get local observation for an agent."""
@@ -95,11 +97,8 @@ class World:
         """Regenerate food cells randomly."""
         for x in range(self.grid_size):
             for y in range(self.grid_size):
-                if (
-                    self.food_grid[x, y] == 0
-                    and np.random.random() < self.food_regen_prob
-                ):
-                    self.food_grid[x, y] = np.random.uniform(5.0, 15.0)
+                if self.food_grid[x, y] == 0 and self.rng.random() < self.food_regen_prob:
+                    self.food_grid[x, y] = self.rng.uniform(5.0, 15.0)
 
     def _apply_volatility(self) -> None:
         """Apply volatility shocks to the world."""
@@ -108,15 +107,15 @@ class World:
             for y in range(self.grid_size):
                 if self.food_grid[x, y] > 0:
                     # Apply random shock
-                    shock = np.random.normal(0, self.volatility_strength)
+                    shock = self.rng.normal(0, self.volatility_strength)
                     self.food_grid[x, y] = max(0, self.food_grid[x, y] + shock)
 
         # Randomly add/remove food cells
         for x in range(self.grid_size):
             for y in range(self.grid_size):
-                if np.random.random() < self.volatility_strength * 0.1:
+                if self.rng.random() < self.volatility_strength * 0.1:
                     if self.food_grid[x, y] == 0:
-                        self.food_grid[x, y] = np.random.uniform(5.0, 15.0)
+                        self.food_grid[x, y] = self.rng.uniform(5.0, 15.0)
                     else:
                         self.food_grid[x, y] = 0.0
 

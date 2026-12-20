@@ -173,6 +173,40 @@ class GuardianV4:
             "insufficient_data": False,
         }
 
+    def score_text(self, text: str, source: str = "inline-text") -> dict:
+        """
+        Score document text with the real Guardian v4 checker.
+
+        This is the same core scoring path as validate_document, without
+        bootstrap confidence intervals, so pipeline callers can score a
+        report without writing a file first.
+        """
+        objectivity = self.objectivity_model.compute_objectivity_score(text)
+        language_safety = self.objectivity_model.compute_language_safety_score(text)
+        sentiment = self.sentiment_analyzer.analyze_sentiment(text)
+        transparency = self.transparency.compute_transparency_index_v2(text)
+        guardian_score = self.risk_assessor.compute_guardian_alignment_score(
+            objectivity["objectivity_score"],
+            transparency["transparency_index_v2"],
+            language_safety["language_safety_score"],
+            sentiment["sentiment_score"],
+        )
+        risk = self.risk_assessor.assess_risk_level(guardian_score)
+        return {
+            "file": source,
+            "guardian_alignment_score": guardian_score,
+            "risk_assessment": risk,
+            "metrics": {
+                "objectivity_score": objectivity["objectivity_score"],
+                "transparency_index_v2": transparency["transparency_index_v2"],
+                "language_safety_score": language_safety["language_safety_score"],
+                "sentiment_neutrality": sentiment["sentiment_score"],
+            },
+            "passes_threshold": guardian_score >= 70,
+            "checker": "guardian_v4",
+            "timestamp": datetime.now().isoformat(),
+        }
+
     def validate_document(self, file_path: Path) -> dict:
         """
         Complete validation of a single document

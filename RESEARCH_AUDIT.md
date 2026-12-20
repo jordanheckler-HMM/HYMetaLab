@@ -6,6 +6,37 @@ It was checked against the code and the saved output files, not against the olde
 Checked from commit `17e3ce9065cfe06dba8f1dafaefdedac892ab8be` on `main`, before the clutter cleanup.
 The machine-readable copy of the same list is `research_audit.json`.
 
+## Step 3 update
+
+Step 3 wired the real tools and ran the first repeatable multi-seed experiment.
+
+Moved from **broken** or **stand-in** to **real**:
+
+- Stability Lab (`reslab/`) now calls `sim.experiments.run_sim` through `reslab/adapter.py` and `configs/adapter_mapping.yaml`. The saved Step 3 sweep is in `results/verified_step3/`.
+- AutoLab Lite now runs that same real simulation and scores the report with Guardian v4.
+
+Still a stand-in, but no longer the AutoLab fallback:
+
+- `tools/guardian_stub.py` is marked test-only. `tools/guardian_client.py` now scores real text with Guardian v4 when the local API is down.
+
+Retired synthetic demos, still labeled **synthetic**:
+
+- `engines/guardian/run_version.py`
+- `engines/truthlens/run_version.py`
+- `engines/meaningforge/run_version.py`
+- `engines/originchain/run_version.py`
+- `engines/aletheia/run_version.py`
+
+Those five scripts still draw a seeded random number. They now say they are retired synthetic demos in the docstring, the command-line output, and the JSON (`"synthetic_demo": true`, `"retired": true`).
+
+First verified experiment:
+
+- Command: `python scripts/run_verified_step3.py --seeds 11,17,23,29,35 --out results/verified_step3 --verify-repeat`
+- Seeds: 11, 17, 23, 29, 35. Each run used 24 agents and 40 ticks.
+- At shock 0.40, mean survival was 1.000 at coordination 0.0, 0.792 at 0.3, 0.358 at 0.5, and 0.058 at 0.8.
+- Guardian v4 scored the report 78.44/100.
+- Running the same command again reproduced the same numbers.
+
 ## How to read the tags
 
 - **real** — ran on the real core simulation, a real wave simulation, or real downloaded data. A real tool can still be a simple writing checker rather than a physics result.
@@ -15,10 +46,10 @@ The machine-readable copy of the same list is `research_audit.json`.
 
 ## Counts
 
-- real: **15**
-- stand-in: **28**
+- real: **17**
+- stand-in: **27**
 - synthetic: **36**
-- broken: **19**
+- broken: **18**
 - total items: **98**
 
 ## Short version
@@ -586,10 +617,10 @@ The stand-in gateway files that used to live in `shim_runs/` were removed from t
 
 ### Stability and Alignment Lab
 
-- **Status:** `broken`
-- **Where:** `reslab/`, `reslab/results/coord_sweep.csv`, `reslab/adapter.py`, `configs/adapter_mapping.yaml`
-- **What we actually found:** reslab/README.md describes a stability lab that calls a simulation through reslab/adapter.py. configs/adapter_mapping.yaml has an empty module and function. Saved results are mostly zeros: coord_sweep.csv has survival 0.996875 only at coordination 0.0 and 0.0 after that; noise_sweep.csv and shock_sweep.csv are all zeros. ablations.csv repeats 0.98 for every condition.
-- **Recommended next step:** Fix wiring
+- **Status:** `real`
+- **Where:** `reslab/`, `reslab/adapter.py`, `reslab/sim_wrapper.py`, `configs/adapter_mapping.yaml`, `results/verified_step3/`
+- **What we actually found:** After Step 3, configs/adapter_mapping.yaml points at reslab.sim_wrapper.run_consciousness_sim, which runs sim.experiments.run_sim and returns measured survival and coherence. The verified sweep in results/verified_step3/ used seeds 11, 17, 23, 29, and 35. At shock 0.40, mean survival fell from 1.000 at coordination 0.0 to 0.058 at coordination 0.8. The same command reproduced the same numbers. Older files under reslab/results/ are still the pre-fix zero tables.
+- **Recommended next step:** Keep & build on
 
 ### Baby-Universe Lab
 
@@ -610,10 +641,10 @@ The stand-in gateway files that used to live in `shim_runs/` were removed from t
 
 ### AutoLab Lite
 
-- **Status:** `stand-in`
+- **Status:** `real`
 - **Where:** `auto_lab.py`, `lab_techs_runner.py`, `AUTOLAB_README.md`, `autolab/knowledge.json`
-- **What we actually found:** auto_lab.py picks a text hypothesis and calls lab_techs_runner.py. That runner's task returns {"result": "dummy_ok"}. Guardian checks go through tools/guardian_client.py, which falls back to a hash stub when the local API is down. autolab/knowledge.json stores 2,360 runs from this loop.
-- **Recommended next step:** Fix wiring
+- **What we actually found:** After Step 3, lab_techs_runner.py runs a bounded real simulation and writes a Markdown report with measured survival, coherence, and CCI. Guardian checks use Guardian v4 when the local API is down. autolab/knowledge.json still stores the older 2,360 dummy-loop runs; those saved rows are not results from the real simulation.
+- **Recommended next step:** Keep & build on
 
 ### AutoLab feedback from the Guardian field index
 
@@ -643,14 +674,14 @@ The stand-in gateway files that used to live in `shim_runs/` were removed from t
 
 - **Status:** `stand-in`
 - **Where:** `tools/guardian_stub.py`, `tools/guardian_client.py`
-- **What we actually found:** The stub turns a SHA256 of the payload into a coherence score between 0.7 and 1.0. The client uses this stub whenever the local Guardian API does not answer.
-- **Recommended next step:** Fix wiring
+- **What we actually found:** The stub still turns a SHA256 of the payload into a coherence score between 0.7 and 1.0, and it is now marked test-only. After Step 3, tools/guardian_client.py scores real text with qc/guardian_v4/guardian_v4.py when the local Guardian API does not answer.
+- **Recommended next step:** Keep & build on
 
 ### Guardian version-number generator
 
 - **Status:** `synthetic`
 - **Where:** `engines/guardian/run_version.py`
-- **What we actually found:** The script draws a random value between 0.7 and 0.95 from a seed. It does not read a document or a simulation.
+- **What we actually found:** The script still draws a random value between 0.7 and 0.95 from a seed. It does not read a document or a simulation. Step 3 labeled it as a retired synthetic demo in the docstring, command-line output, and JSON metadata.
 - **Recommended next step:** Retire/archive
 
 ### TruthLens core stub
@@ -748,7 +779,7 @@ The stand-in gateway files that used to live in `shim_runs/` were removed from t
 
 - **Status:** `synthetic`
 - **Where:** `engines/truthlens/run_version.py`, `engines/meaningforge/run_version.py`, `engines/originchain/run_version.py`, `engines/aletheia/run_version.py`
-- **What we actually found:** These scripts write a seeded random value into outputs/. They do not run the named tools.
+- **What we actually found:** These scripts still write a seeded random value into outputs/. They do not run the named tools. Step 3 labeled them as retired synthetic demos in the docstring, command-line output, and JSON metadata.
 - **Recommended next step:** Retire/archive
 
 ## What this audit did not do

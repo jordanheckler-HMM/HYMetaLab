@@ -14,8 +14,9 @@ This lab runs four experiments to help set policy for a **stable, human-aligned 
 4) **stability_grid**: heatmap at shock=0.50 to identify the safe operating region (coord vs inequality)
 
 ### How it uses your sim
-- Calls your existing entrypoint via `reslab/adapter.py`.  
-- If auto-detect fails, fill `configs/adapter_mapping.yaml`.
+- Calls the real modular agent-world simulation through `reslab/adapter.py`.
+- `configs/adapter_mapping.yaml` points at `reslab.sim_wrapper.run_consciousness_sim`.
+- That wrapper runs `sim.experiments.run_sim` and returns measured survival and coherence.
 
 ### Outputs (ALL in `reslab/exports/`)
 - `coord_sweep.csv/.png`, `ineq_ramp.csv/.png`, `shock_chaos.csv/.png`, `stability_grid.csv/.png`  

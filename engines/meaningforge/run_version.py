@@ -1,4 +1,10 @@
 #!/usr/bin/env python3
+"""Retired synthetic demo for MeaningForge.
+
+This script draws a seeded random value between 0.5 and 0.9.
+It does not run MeaningForge or read study text.
+"""
+
 import argparse
 import json
 import random
@@ -7,11 +13,16 @@ from pathlib import Path
 
 import yaml
 
+RETIRED_NOTE = (
+    "Retired synthetic demo. This script draws a seeded random number. "
+    "It does not run MeaningForge or read study text."
+)
+
 p = Path(__file__).resolve().parent.parent.parent
 cfg = yaml.safe_load((p / "configs" / "global_seed.yml").read_text())
 SEED = int(cfg.get("SEED", 42))
 
-parser = argparse.ArgumentParser()
+parser = argparse.ArgumentParser(description=RETIRED_NOTE)
 parser.add_argument("--version", type=int, default=1)
 args = parser.parse_args()
 
@@ -25,7 +36,11 @@ payload = {
     "value": value,
     "seed": SEED,
     "timestamp": datetime.utcnow().isoformat() + "Z",
+    "synthetic_demo": True,
+    "retired": True,
+    "note": RETIRED_NOTE,
 }
 with open(out, "w") as f:
     json.dump(payload, f, indent=2)
+print(f"RETIRED SYNTHETIC DEMO (MeaningForge): {RETIRED_NOTE}")
 print(f"Wrote {out}")

@@ -16,7 +16,7 @@ def test_runner_runs():
         [sys.executable, "lab_techs_runner.py"],
         capture_output=True,
         text=True,
-        timeout=20,
+        timeout=30,
     )
     output = p.stdout + p.stderr
 

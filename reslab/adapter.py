@@ -11,13 +11,14 @@ from .utils import ensure_dir, find_candidates, import_attr, load_yaml, save_jso
 
 
 def _from_mapping():
-    try:
-        m = load_yaml("configs/adapter_mapping.yaml")
-    except Exception:
-        return None
-    if not m or not m.get("module") or not m.get("func"):
-        return None
-    return m
+    for path in ("configs/adapter_mapping.yaml", "reslab/configs/adapter_mapping.yaml"):
+        try:
+            mapping = load_yaml(path)
+        except Exception:
+            continue
+        if mapping and mapping.get("module") and mapping.get("func"):
+            return mapping
+    return None
 
 
 def _extract_returns(obj, retmap):
