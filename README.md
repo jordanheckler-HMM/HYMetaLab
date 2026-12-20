@@ -37,7 +37,7 @@ The five scripts in [engines/](engines/) are retired synthetic demos. They still
 
 ---
 
-## First verified experiment
+## First verified repeatable experiment
 
 The saved run is in [results/verified_step3/](results/verified_step3/). Read the plain-English note in [results/verified_step3/REPORT.md](results/verified_step3/REPORT.md).
 
@@ -47,6 +47,20 @@ The saved run is in [results/verified_step3/](results/verified_step3/). Read the
 - Guardian v4 scored the report 78.44/100
 - Running the same command again reproduced the same numbers
 - These numbers may change if the seeds or model settings change
+
+## EX02 Self-Modeling Shock
+
+- **Where:** [scripts/run_exp02_self_modeling_shock.py](scripts/run_exp02_self_modeling_shock.py), [results/exp02_self_modeling_shock/](results/exp02_self_modeling_shock/)
+- **What it is:** A multi-seed, multi-severity shock experiment comparing reactive baseline, calibrated self-modeling, and overconfident self-modeling under external shock. Uses normalized state dimensions and explicit metabolic energy debit (not work_cost=0). Scored with Guardian v4.
+- **Seeds**: 11, 17, 23, 29, 35, 41, 47, 53, 59, 67
+- **Severities**: 0.0, 0.3, 0.6, 0.85
+- **Conditions**: reactive, calibrated, overconfident
+- **Rows**: 120 unique rows (10 seeds × 4 severities × 3 conditions)
+- **Shock**: external, timing t=500
+- **Primary endpoints**: mean healthspan (0–1) and mean remaining energy (kJ); survival rate and mean CCI are secondary
+- **Metabolic energy debit**: explicit kJ cost scaling with model_confidence (0.05 × conf kJ/timestep, not work_cost=0)
+- **Rerun**: `python scripts/run_exp02_self_modeling_shock.py --seeds 11,17,23,29,35,41,47,53,59,67 --severities 0.0,0.3,0.6,0.85 --out results/exp02_self_modeling_shock --verify-repeat`
+- **Guardian v4**: Report quality check only; scores the REPORT.md for ethical alignment
 
 Exact one-line rerun command:
 

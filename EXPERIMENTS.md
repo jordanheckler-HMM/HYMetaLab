@@ -28,6 +28,22 @@ For the full 98-item inventory, including tools that are not experiments, see [R
 python scripts/run_verified_step3.py --seeds 11,17,23,29,35 --out results/verified_step3 --verify-repeat
 ```
 
+### EX02 Self-Modeling Shock — real
+
+- **Where:** [scripts/run_exp02_self_modeling_shock.py](scripts/run_exp02_self_modeling_shock.py), [results/exp02_self_modeling_shock/](results/exp02_self_modeling_shock/)
+- **What it is:** A multi-seed, multi-severity shock experiment comparing reactive baseline, calibrated self-modeling, and overconfident self-modeling under external shock. Uses normalized state dimensions and explicit metabolic energy debit (not work_cost=0). Scored with Guardian v4.
+- **Rerun:**
+
+```bash
+python scripts/run_exp02_self_modeling_shock.py --seeds 11,17,23,29,35,41,47,53,59,67 --severities 0.0,0.3,0.6,0.85 --out results/exp02_self_modeling_shock --verify-repeat
+```
+
+- **Rows**: 120 unique rows (10 seeds × 4 severities × 3 conditions)
+- **Conditions**: reactive (model_confidence=0), calibrated (model_confidence→0.5), overconfident (model_confidence=0.9)
+- **Shock**: external, timing t=500, severity 0.0–0.85
+- **Primary endpoints**: mean healthspan (0–1) and mean remaining energy (kJ); survival rate and mean CCI are also reported as secondary endpoints
+- **Metabolic energy debit**: explicit kJ cost scaling with model_confidence (0.05 × conf kJ/timestep)
+
 ### Core agent world — real
 
 - **Where:** [01_CORE_SIMULATION/main.py](01_CORE_SIMULATION/main.py)

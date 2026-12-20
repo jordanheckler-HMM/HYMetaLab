@@ -1,0 +1,58 @@
+{
+  "condition_means": {
+    "calibrated": {
+      "avg_cci": 0.6015712638922,
+      "avg_energy_kJ": 1654.8734672438416,
+      "avg_healthspan": 0.84372761234115,
+      "metabolic_debit_total": 892.0027984153027,
+      "protection_actions": 3000,
+      "survival_rate": 1.0
+    },
+    "overconfident": {
+      "avg_cci": 0.6015712638922,
+      "avg_energy_kJ": 1645.9025725852086,
+      "avg_healthspan": 0.843705885980375,
+      "metabolic_debit_total": 1186.8694517600202,
+      "protection_actions": 3000,
+      "survival_rate": 1.0
+    },
+    "reactive": {
+      "avg_cci": 0.6015712638922,
+      "avg_energy_kJ": 1674.7777058474583,
+      "avg_healthspan": 0.8437703179366,
+      "metabolic_debit_total": 0.0,
+      "protection_actions": 0,
+      "survival_rate": 1.0
+    }
+  },
+  "conditions": [
+    "reactive",
+    "calibrated",
+    "overconfident"
+  ],
+  "experiment": "EX02 Self-Modeling Shock",
+  "n_rows": 120,
+  "primary_endpoints": [
+    "avg_healthspan",
+    "avg_energy_kJ"
+  ],
+  "seeds": [
+    11,
+    17,
+    23,
+    29,
+    35,
+    41,
+    47,
+    53,
+    59,
+    67
+  ],
+  "severities": [
+    0.0,
+    0.3,
+    0.6,
+    0.85
+  ],
+  "verify_repeat": true
+}

@@ -1,0 +1,19 @@
+{
+  "checker": "guardian_v4",
+  "file": "inline-text",
+  "guardian_alignment_score": 91.20772946859903,
+  "metrics": {
+    "language_safety_score": 1.0,
+    "objectivity_score": 0.6483091787439613,
+    "sentiment_neutrality": 0.0,
+    "transparency_index_v2": 1.0
+  },
+  "passes_threshold": true,
+  "risk_assessment": {
+    "action": "Auto-approve",
+    "color": "green",
+    "risk_level": "low",
+    "score": 91.20772946859903
+  },
+  "timestamp": "2026-12-20T05:48:22.130039"
+}
