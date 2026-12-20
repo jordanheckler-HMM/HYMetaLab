@@ -1,4 +1,5 @@
 """Behavioral regression tests for the EX02 shock simulation."""
+
 from __future__ import annotations
 
 import math
@@ -43,7 +44,11 @@ def test_condition_changes_actions_and_energy_outcome():
     rows = [run_single_simulation(11, 0.85, c) for c in EXPERIMENT_CONDITIONS]
     by = {r["condition"]: r for r in rows}
     assert by["reactive"]["protection_actions"] == 0
-    assert by["calibrated"]["protection_total"] > by["overconfident"]["protection_total"] > 0
+    assert (
+        by["calibrated"]["protection_total"]
+        > by["overconfident"]["protection_total"]
+        > 0
+    )
     assert by["calibrated"]["avg_energy_kJ"] != by["reactive"]["avg_energy_kJ"]
     assert by["calibrated"]["avg_energy_kJ"] != by["overconfident"]["avg_energy_kJ"]
 
@@ -52,7 +57,10 @@ def test_complete_required_sweep_is_exact_and_finite():
     rows = run_sweep(REQUIRED_SEEDS, REQUIRED_SEVERITIES, EXPERIMENT_CONDITIONS)
     assert len(rows) == 120
     assert {(r["seed"], r["severity"], r["condition"]) for r in rows} == {
-        (s, v, c) for s in REQUIRED_SEEDS for v in REQUIRED_SEVERITIES for c in EXPERIMENT_CONDITIONS
+        (s, v, c)
+        for s in REQUIRED_SEEDS
+        for v in REQUIRED_SEVERITIES
+        for c in EXPERIMENT_CONDITIONS
     }
     for row in rows:
         for value in row.values():
