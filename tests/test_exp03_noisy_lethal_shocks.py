@@ -88,6 +88,17 @@ def test_single_run_ledger_closes_and_deaths_are_accounted(stress):
             assert row["ledger_self_model_kJ"] > 0.0
 
 
+def test_mean_energy_counts_dead_agents_as_zero():
+    # Shock-killed agents keep their last energy balance internally (for ledger
+    # closure), but the all-agent energy endpoint must count every dead agent as 0 kJ.
+    row = ex.run_single_simulation(11, "extreme", "low", "reactive")
+    assert row["deaths_shock"] > 0
+    n_alive = round(row["survival_rate"] * ex.N_AGENTS)
+    expected = row["survivor_mean_energy_kJ"] * n_alive / ex.N_AGENTS
+    assert row["mean_energy_kJ"] == pytest.approx(expected, abs=1e-9)
+    assert row["ledger_residual_kJ"] < 1e-6
+
+
 def test_reactive_condition_ignores_noise_level():
     a = ex.run_single_simulation(17, "lethal", "low", "reactive")
     b = ex.run_single_simulation(17, "lethal", "high", "reactive")

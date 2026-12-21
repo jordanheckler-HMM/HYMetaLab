@@ -58,24 +58,24 @@ Primary endpoint: survival rate at t = 600. Secondary endpoints: alive fraction 
 | calm | high | reactive | 1.000 | 1.000 | 0.997 | 347.9 | 0.095 | 0.00448 | 0.0 / 0.0 |
 | calm | high | calibrated | 1.000 | 1.000 | 0.998 | 273.5 | 0.131 | 0.00449 | 0.0 / 0.0 |
 | calm | high | overconfident | 1.000 | 1.000 | 0.998 | 181.3 | 0.264 | 0.00459 | 0.0 / 0.0 |
-| repeated | low | reactive | 0.735 | 0.949 | 0.628 | 47.3 | 0.192 | 0.02680 | 10.5 / 0.1 |
+| repeated | low | reactive | 0.735 | 0.949 | 0.628 | 45.6 | 0.192 | 0.02680 | 10.5 / 0.1 |
 | repeated | low | calibrated | 0.700 | 0.883 | 0.807 | 90.4 | 0.182 | 0.02548 | 0.0 / 12.0 |
 | repeated | low | overconfident | 0.720 | 0.884 | 0.815 | 93.4 | 0.180 | 0.02560 | 0.0 / 11.2 |
-| repeated | high | reactive | 0.735 | 0.949 | 0.628 | 47.3 | 0.192 | 0.02680 | 10.5 / 0.1 |
-| repeated | high | calibrated | 0.685 | 0.936 | 0.568 | 26.2 | 0.236 | 0.02655 | 10.3 / 2.3 |
+| repeated | high | reactive | 0.735 | 0.949 | 0.628 | 45.6 | 0.192 | 0.02680 | 10.5 / 0.1 |
+| repeated | high | calibrated | 0.685 | 0.936 | 0.568 | 24.8 | 0.236 | 0.02655 | 10.3 / 2.3 |
 | repeated | high | overconfident | 0.510 | 0.810 | 0.667 | 19.2 | 0.325 | 0.02888 | 1.1 / 18.5 |
-| lethal | low | reactive | 0.635 | 0.878 | 0.636 | 151.5 | 0.132 | 0.00766 | 13.0 / 1.6 |
-| lethal | low | calibrated | 0.938 | 0.981 | 0.879 | 180.6 | 0.124 | 0.00708 | 0.7 / 1.8 |
-| lethal | low | overconfident | 0.953 | 0.983 | 0.905 | 192.3 | 0.120 | 0.00706 | 0.2 / 1.7 |
-| lethal | high | reactive | 0.635 | 0.878 | 0.636 | 151.5 | 0.132 | 0.00766 | 13.0 / 1.6 |
-| lethal | high | calibrated | 0.665 | 0.895 | 0.646 | 101.7 | 0.173 | 0.00772 | 8.8 / 4.6 |
-| lethal | high | overconfident | 0.672 | 0.891 | 0.793 | 72.9 | 0.280 | 0.00810 | 2.8 / 10.3 |
-| extreme | low | reactive | 0.203 | 0.719 | 0.154 | 8.1 | 0.240 | 0.03981 | 29.9 / 2.0 |
+| lethal | low | reactive | 0.635 | 0.878 | 0.636 | 113.2 | 0.132 | 0.00766 | 13.0 / 1.6 |
+| lethal | low | calibrated | 0.938 | 0.981 | 0.879 | 177.7 | 0.124 | 0.00708 | 0.7 / 1.8 |
+| lethal | low | overconfident | 0.953 | 0.983 | 0.905 | 191.5 | 0.120 | 0.00706 | 0.2 / 1.7 |
+| lethal | high | reactive | 0.635 | 0.878 | 0.636 | 113.2 | 0.132 | 0.00766 | 13.0 / 1.6 |
+| lethal | high | calibrated | 0.665 | 0.895 | 0.646 | 85.9 | 0.173 | 0.00772 | 8.8 / 4.6 |
+| lethal | high | overconfident | 0.672 | 0.891 | 0.793 | 69.8 | 0.280 | 0.00810 | 2.8 / 10.3 |
+| extreme | low | reactive | 0.203 | 0.719 | 0.154 | 3.2 | 0.240 | 0.03981 | 29.9 / 2.0 |
 | extreme | low | calibrated | 0.225 | 0.680 | 0.587 | 13.0 | 0.258 | 0.03775 | 0.1 / 30.9 |
 | extreme | low | overconfident | 0.238 | 0.692 | 0.614 | 16.0 | 0.254 | 0.03731 | 0.0 / 30.5 |
-| extreme | high | reactive | 0.203 | 0.719 | 0.154 | 8.1 | 0.240 | 0.03981 | 29.9 / 2.0 |
-| extreme | high | calibrated | 0.140 | 0.680 | 0.127 | 3.4 | 0.284 | 0.03802 | 16.9 / 17.5 |
-| extreme | high | overconfident | 0.050 | 0.561 | 0.170 | 0.9 | 0.355 | 0.03886 | 1.2 / 36.8 |
+| extreme | high | reactive | 0.203 | 0.719 | 0.154 | 3.2 | 0.240 | 0.03981 | 29.9 / 2.0 |
+| extreme | high | calibrated | 0.140 | 0.680 | 0.127 | 1.3 | 0.284 | 0.03802 | 16.9 / 17.5 |
+| extreme | high | overconfident | 0.050 | 0.561 | 0.170 | 0.7 | 0.355 | 0.03886 | 1.2 / 36.8 |
 
 ## Paired survival contrasts (mean difference [95% t interval], 10 seeds)
 

@@ -435,7 +435,7 @@ def run_single_simulation(
         "alive_fraction": float(alive_steps.sum() / (N_AGENTS * TIMESTEPS)),
         "survivor_mean_health": float(health[survivors].mean()) if n_alive else 0.0,
         "survivor_mean_energy_kJ": float(energy[survivors].mean()) if n_alive else 0.0,
-        "mean_energy_kJ": float(energy.mean()),
+        "mean_energy_kJ": float(np.where(survivors, energy, 0.0).mean()),
         "mean_shelter": shelter_sum / shelter_n if shelter_n else 0.0,
         "test_brier": brier_sum / risk_n if risk_n else 0.0,
         "test_mean_risk_estimate": forecast_sum / risk_n if risk_n else 0.0,
