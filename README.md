@@ -63,6 +63,15 @@ The saved run is in [results/verified_step3/](results/verified_step3/). Read the
 - **Rerun**: `python scripts/run_exp02_self_modeling_shock.py --seeds 11,17,23,29,35,41,47,53,59,67 --severities 0.0,0.3,0.6,0.85 --out results/exp02_self_modeling_shock --verify-repeat`
 - **Guardian v4**: Report quality check only; scores the REPORT.md for ethical alignment
 
+## EX03 Noisy Lethal Shocks
+
+- **Where:** [scripts/run_exp03_noisy_lethal_shocks.py](scripts/run_exp03_noisy_lethal_shocks.py), [results/exp03_noisy_lethal_shocks/](results/exp03_noisy_lethal_shocks/). Read [REPORT.md](results/exp03_noisy_lethal_shocks/REPORT.md) for the plain-English results.
+- **What it is:** The follow-up to EX02. Shocks are random, repeat and can kill. Each agent gets a noisy warning signal and decides how much to shelter, and sheltering costs energy. It compares reactive, calibrated and overconfident agents, which share one action equation and differ only in how much they trust their own forecast. Calibration is internal to this simulation and not externally validated.
+- **Rows**: 240 (10 seeds × 4 stress regimes × 2 noise levels × 3 conditions)
+- **Primary endpoint**: survival rate. Deaths are split into shock and starvation, and every run checks that the energy ledger closes.
+- **Robustness**: results are rerun at three self-model energy costs, because the survival result depends on that cost
+- **Rerun**: `python scripts/run_exp03_noisy_lethal_shocks.py --out results/exp03_noisy_lethal_shocks --verify-repeat`
+
 Exact one-line rerun command:
 
 ```bash
