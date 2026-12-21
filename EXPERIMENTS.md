@@ -67,6 +67,22 @@ python scripts/run_exp03_noisy_lethal_shocks.py --out results/exp03_noisy_lethal
 - **Paired effects**: `paired_effects.json` / `paired_contrasts.csv` give seed-paired differences with descriptive 95% t intervals (10 seeds, no significance claims)
 - **Robustness**: `sensitivity_self_model_cost.json` reruns the self-modeling conditions at self-model costs of 0, 0.04 and 0.08 kJ/step
 
+### EX04 Adaptive Shelter Policy — real
+
+- **Where:** [scripts/run_exp04_adaptive_shelter_policy.py](scripts/run_exp04_adaptive_shelter_policy.py), [results/exp04_adaptive_shelter_policy/](results/exp04_adaptive_shelter_policy/)
+- **What it is:** A follow-up to EX03 on the same world (imported unchanged). In EX03 every condition used one fixed shelter rule. Here each condition (reactive, calibrated, overconfident) may tune a five-parameter shelter and energy rule (forecast gain, reaction to recent damage, a shelter offset, an energy reserve below which it shelters less, and an energy reserve below which it stops paying for repair). Tuning is a grid search scored only on 10 training seeds that are separate from the 10 EX03 test seeds. The selected rule and the EX03 fixed rule are then compared on the held-out test seeds. Scored with Guardian v4 as a document-quality check only.
+- **Rerun:**
+
+```bash
+python scripts/run_exp04_adaptive_shelter_policy.py --out results/exp04_adaptive_shelter_policy --verify-repeat
+```
+
+- **Rows**: 480 unique test rows (10 seeds × 4 stress regimes × 2 noise levels × 3 conditions × 2 policy types: fixed, tuned), 40 agents × 600 timesteps each
+- **Tuning**: 3,000-policy grid; objective = most training survivors, ties broken by agent-time alive, then mean final energy, then grid order. The design (world, grid, training seeds, objective) was committed in `f90dca53` before any tuned policy was run on a test seed. The grid was widened once, from 1,152 policies, after a training-seed-only look.
+- **Check against EX03**: the fixed-rule arm reproduces the committed EX03 results (same survivors and deaths in every row)
+- **Energy ledger**: same per-agent ledger as EX03, checked to close in every run; dead agents count as 0 kJ in mean final energy
+- **Outputs**: `selected_policies.json`, `paired_effects.json` / `paired_contrasts.csv` (seed-paired differences with descriptive 95% t intervals, no significance claims), `sensitivity_self_model_cost.json` (self-modelers re-tuned at 0, 0.04 and 0.08 kJ/step)
+
 ### Core agent world — real
 
 - **Where:** [01_CORE_SIMULATION/main.py](01_CORE_SIMULATION/main.py)
