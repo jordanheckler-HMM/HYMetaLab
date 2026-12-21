@@ -1,0 +1,792 @@
+{
+  "0": {
+    "calm/high/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2845,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 0.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 380.0124573948643,
+      "train_survival": 1.0,
+      "train_survival_fixed": 1.0
+    },
+    "calm/high/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2902,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 0.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 380.0124573948643,
+      "train_survival": 1.0,
+      "train_survival_fixed": 1.0
+    },
+    "calm/low/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2955,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 0.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 380.0124573948643,
+      "train_survival": 1.0,
+      "train_survival_fixed": 1.0
+    },
+    "calm/low/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2994,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 0.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 380.0124573948643,
+      "train_survival": 1.0,
+      "train_survival_fixed": 1.0
+    },
+    "extreme/high/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 1,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 3.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 15.75797346845923,
+      "train_survival": 0.615,
+      "train_survival_fixed": 0.3775
+    },
+    "extreme/high/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 1,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 1.5,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 18.0200876298428,
+      "train_survival": 0.6375,
+      "train_survival_fixed": 0.275
+    },
+    "extreme/low/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 6.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 60.0
+      },
+      "train_mean_energy_kJ": 75.59103257670398,
+      "train_survival": 0.9075,
+      "train_survival_fixed": 0.645
+    },
+    "extreme/low/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 6.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 60.0
+      },
+      "train_mean_energy_kJ": 75.7225983144623,
+      "train_survival": 0.9075,
+      "train_survival_fixed": 0.6475
+    },
+    "lethal/high/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 9,
+      "policy": {
+        "bias": 0.25,
+        "energy_reserve": 15.0,
+        "gain": 6.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 33.902486499568255,
+      "train_survival": 0.7825,
+      "train_survival_fixed": 0.72
+    },
+    "lethal/high/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 6,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 15.0,
+        "gain": 6.0,
+        "reactive_gain": 1.5,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 82.2608851722442,
+      "train_survival": 0.8275,
+      "train_survival_fixed": 0.7375
+    },
+    "lethal/low/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 3,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 15.0,
+        "gain": 4.5,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 239.62635308380672,
+      "train_survival": 0.9275,
+      "train_survival_fixed": 0.7875
+    },
+    "lethal/low/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 23,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 1.5,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 232.88560178291618,
+      "train_survival": 0.9275,
+      "train_survival_fixed": 0.785
+    },
+    "repeated/high/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 1,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 3.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 33.95525092541623,
+      "train_survival": 0.795,
+      "train_survival_fixed": 0.615
+    },
+    "repeated/high/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 1,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 1.5,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 33.777160324246566,
+      "train_survival": 0.8125,
+      "train_survival_fixed": 0.44
+    },
+    "repeated/low/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 48,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 3.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 110.2004965976736,
+      "train_survival": 1.0,
+      "train_survival_fixed": 0.6575
+    },
+    "repeated/low/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 59,
+      "policy": {
+        "bias": 0.25,
+        "energy_reserve": 5.0,
+        "gain": 2.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 110.68493172126928,
+      "train_survival": 1.0,
+      "train_survival_fixed": 0.6825
+    }
+  },
+  "0.04": {
+    "calm/high/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2799,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 0.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 356.0124573948613,
+      "train_survival": 1.0,
+      "train_survival_fixed": 1.0
+    },
+    "calm/high/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2839,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 0.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 356.0124573948613,
+      "train_survival": 1.0,
+      "train_survival_fixed": 0.9975
+    },
+    "calm/low/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2928,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 0.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 356.0124573948613,
+      "train_survival": 1.0,
+      "train_survival_fixed": 1.0
+    },
+    "calm/low/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2975,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 0.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 356.0124573948613,
+      "train_survival": 1.0,
+      "train_survival_fixed": 1.0
+    },
+    "extreme/high/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 3,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 2.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 16.0841751246587,
+      "train_survival": 0.55,
+      "train_survival_fixed": 0.27
+    },
+    "extreme/high/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2,
+      "policy": {
+        "bias": 0.25,
+        "energy_reserve": 5.0,
+        "gain": 1.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 16.128361288470682,
+      "train_survival": 0.5675,
+      "train_survival_fixed": 0.1725
+    },
+    "extreme/low/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 4,
+      "policy": {
+        "bias": 0.25,
+        "energy_reserve": 5.0,
+        "gain": 6.0,
+        "reactive_gain": 0.75,
+        "repair_reserve": 60.0
+      },
+      "train_mean_energy_kJ": 62.9757594724919,
+      "train_survival": 0.87,
+      "train_survival_fixed": 0.555
+    },
+    "extreme/low/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 1,
+      "policy": {
+        "bias": 0.1,
+        "energy_reserve": 5.0,
+        "gain": 6.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 60.0
+      },
+      "train_mean_energy_kJ": 61.70305440626068,
+      "train_survival": 0.8725,
+      "train_survival_fixed": 0.55
+    },
+    "lethal/high/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 3,
+      "policy": {
+        "bias": 0.25,
+        "energy_reserve": 15.0,
+        "gain": 4.5,
+        "reactive_gain": 5.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 58.22191399251993,
+      "train_survival": 0.7775,
+      "train_survival_fixed": 0.7125
+    },
+    "lethal/high/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 1,
+      "policy": {
+        "bias": 0.1,
+        "energy_reserve": 5.0,
+        "gain": 6.0,
+        "reactive_gain": 3.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 74.26771186533264,
+      "train_survival": 0.8175,
+      "train_survival_fixed": 0.7025
+    },
+    "lethal/low/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 8,
+      "policy": {
+        "bias": 0.25,
+        "energy_reserve": 0.0,
+        "gain": 4.5,
+        "reactive_gain": 1.5,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 221.71480622144477,
+      "train_survival": 0.9125,
+      "train_survival_fixed": 0.775
+    },
+    "lethal/low/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2,
+      "policy": {
+        "bias": 0.25,
+        "energy_reserve": 5.0,
+        "gain": 4.5,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 217.97195610725356,
+      "train_survival": 0.9175,
+      "train_survival_fixed": 0.77
+    },
+    "repeated/high/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 1,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 2.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 38.925779378013104,
+      "train_survival": 0.7325,
+      "train_survival_fixed": 0.5575
+    },
+    "repeated/high/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 1,
+      "policy": {
+        "bias": 0.1,
+        "energy_reserve": 5.0,
+        "gain": 1.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 27.057684559050603,
+      "train_survival": 0.755,
+      "train_survival_fixed": 0.37
+    },
+    "repeated/low/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 48,
+      "policy": {
+        "bias": 0.25,
+        "energy_reserve": 15.0,
+        "gain": 3.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 93.25336400103771,
+      "train_survival": 0.995,
+      "train_survival_fixed": 0.5925
+    },
+    "repeated/low/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 64,
+      "policy": {
+        "bias": 0.25,
+        "energy_reserve": 15.0,
+        "gain": 3.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 93.35254465903579,
+      "train_survival": 0.995,
+      "train_survival_fixed": 0.595
+    }
+  },
+  "0.08": {
+    "calm/high/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2771,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 0.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 332.01245739486393,
+      "train_survival": 1.0,
+      "train_survival_fixed": 1.0
+    },
+    "calm/high/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2770,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 0.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 332.01245739486393,
+      "train_survival": 1.0,
+      "train_survival_fixed": 0.9825
+    },
+    "calm/high/reactive": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2948,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 0.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 380.0124573948643,
+      "train_survival": 1.0,
+      "train_survival_fixed": 1.0
+    },
+    "calm/low/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2847,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 0.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 332.01245739486393,
+      "train_survival": 1.0,
+      "train_survival_fixed": 1.0
+    },
+    "calm/low/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2922,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 0.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 332.01245739486393,
+      "train_survival": 1.0,
+      "train_survival_fixed": 1.0
+    },
+    "calm/low/reactive": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2948,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 0.0,
+        "gain": 0.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 380.0124573948643,
+      "train_survival": 1.0,
+      "train_survival_fixed": 1.0
+    },
+    "extreme/high/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 1,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 2.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 13.658029328413559,
+      "train_survival": 0.49,
+      "train_survival_fixed": 0.1825
+    },
+    "extreme/high/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 1,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 2.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 12.538078712829986,
+      "train_survival": 0.51,
+      "train_survival_fixed": 0.095
+    },
+    "extreme/high/reactive": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 4,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 2.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 12.223897730751027,
+      "train_survival": 0.5275,
+      "train_survival_fixed": 0.3125
+    },
+    "extreme/low/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 5,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 4.5,
+        "reactive_gain": 1.5,
+        "repair_reserve": 60.0
+      },
+      "train_mean_energy_kJ": 56.04347480709399,
+      "train_survival": 0.83,
+      "train_survival_fixed": 0.465
+    },
+    "extreme/low/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 4,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 4.5,
+        "reactive_gain": 0.75,
+        "repair_reserve": 60.0
+      },
+      "train_mean_energy_kJ": 56.148856024194345,
+      "train_survival": 0.83,
+      "train_survival_fixed": 0.465
+    },
+    "extreme/low/reactive": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 4,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 2.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 12.223897730751027,
+      "train_survival": 0.5275,
+      "train_survival_fixed": 0.3125
+    },
+    "lethal/high/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 7,
+      "policy": {
+        "bias": 0.25,
+        "energy_reserve": 5.0,
+        "gain": 4.5,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 48.87636430231738,
+      "train_survival": 0.7675,
+      "train_survival_fixed": 0.6925
+    },
+    "lethal/high/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 8,
+      "policy": {
+        "bias": 0.1,
+        "energy_reserve": 5.0,
+        "gain": 4.5,
+        "reactive_gain": 0.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 67.57208049168565,
+      "train_survival": 0.8025,
+      "train_survival_fixed": 0.675
+    },
+    "lethal/high/reactive": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 8,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 30.0,
+        "gain": 3.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 57.3087022132451,
+      "train_survival": 0.78,
+      "train_survival_fixed": 0.7075
+    },
+    "lethal/low/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 1,
+      "policy": {
+        "bias": 0.25,
+        "energy_reserve": 5.0,
+        "gain": 4.5,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 198.02778516920316,
+      "train_survival": 0.8975,
+      "train_survival_fixed": 0.75
+    },
+    "lethal/low/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 6,
+      "policy": {
+        "bias": 0.25,
+        "energy_reserve": 0.0,
+        "gain": 4.5,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 198.64196026939834,
+      "train_survival": 0.905,
+      "train_survival_fixed": 0.74
+    },
+    "lethal/low/reactive": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 8,
+      "policy": {
+        "bias": 0.0,
+        "energy_reserve": 30.0,
+        "gain": 3.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 57.3087022132451,
+      "train_survival": 0.78,
+      "train_survival_fixed": 0.7075
+    },
+    "repeated/high/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 3,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 3.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 20.973283172289047,
+      "train_survival": 0.6575,
+      "train_survival_fixed": 0.5125
+    },
+    "repeated/high/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 1,
+      "policy": {
+        "bias": 0.1,
+        "energy_reserve": 5.0,
+        "gain": 1.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 21.39384599990336,
+      "train_survival": 0.6875,
+      "train_survival_fixed": 0.2775
+    },
+    "repeated/high/reactive": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 2.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 48.452312795590295,
+      "train_survival": 0.7175,
+      "train_survival_fixed": 0.5825
+    },
+    "repeated/low/calibrated": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 8,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 15.0,
+        "gain": 3.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 80.54935396417126,
+      "train_survival": 0.9875,
+      "train_survival_fixed": 0.5275
+    },
+    "repeated/low/overconfident": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 9,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 15.0,
+        "gain": 3.0,
+        "reactive_gain": 0.0,
+        "repair_reserve": 30.0
+      },
+      "train_mean_energy_kJ": 80.4442948027701,
+      "train_survival": 0.9875,
+      "train_survival_fixed": 0.5375
+    },
+    "repeated/low/reactive": {
+      "n_policies": 3000,
+      "n_policies_tied_on_survival": 2,
+      "policy": {
+        "bias": 0.4,
+        "energy_reserve": 5.0,
+        "gain": 2.0,
+        "reactive_gain": 5.0,
+        "repair_reserve": 10.0
+      },
+      "train_mean_energy_kJ": 48.452312795590295,
+      "train_survival": 0.7175,
+      "train_survival_fixed": 0.5825
+    }
+  }
+}

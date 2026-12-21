@@ -72,6 +72,14 @@ The saved run is in [results/verified_step3/](results/verified_step3/). Read the
 - **Robustness**: results are rerun at three self-model energy costs, because the survival result depends on that cost
 - **Rerun**: `python scripts/run_exp03_noisy_lethal_shocks.py --out results/exp03_noisy_lethal_shocks --verify-repeat`
 
+## EX04 Adaptive Shelter Policy
+
+- **Where:** [scripts/run_exp04_adaptive_shelter_policy.py](scripts/run_exp04_adaptive_shelter_policy.py), [results/exp04_adaptive_shelter_policy/](results/exp04_adaptive_shelter_policy/). Read [REPORT.md](results/exp04_adaptive_shelter_policy/REPORT.md) for the plain-English results.
+- **What it is:** The follow-up to EX03, on the same world. Instead of one fixed shelter rule, each kind of agent tunes its shelter and energy rule on practice worlds, and is then tested on the EX03 worlds it never saw. It asks whether self-modeling turns into a real survival edge once every agent gets to tune its rule.
+- **Rows**: 480 (10 test seeds × 4 stress regimes × 2 noise levels × 3 conditions × fixed or tuned rule)
+- **Fairness check**: the fixed-rule arm reproduces EX03 exactly, and tuning only ever saw separate training seeds
+- **Rerun**: `python scripts/run_exp04_adaptive_shelter_policy.py --out results/exp04_adaptive_shelter_policy --verify-repeat`
+
 Exact one-line rerun command:
 
 ```bash

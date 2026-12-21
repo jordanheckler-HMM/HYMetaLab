@@ -1,0 +1,2797 @@
+{
+  "interpretation": "descriptive uncertainty only; fixed seed set; no significance claims",
+  "interval": "two-sided 95% t interval across 10 seed-level paired differences (df=9; t*=2.262157)",
+  "n_paired_seeds": 10,
+  "pooled": {
+    "calibrated_tuned_minus_fixed": {
+      "alive_fraction": {
+        "ci95_high": 0.10939401938004903,
+        "ci95_low": 0.04950598061987596,
+        "mean_difference": 0.0794499999999625,
+        "n": 10
+      },
+      "deaths_shock": {
+        "ci95_high": 2.7327743842801233,
+        "ci95_low": -0.10777438428012354,
+        "mean_difference": 1.3125,
+        "n": 10
+      },
+      "deaths_starvation": {
+        "ci95_high": -6.875218946418757,
+        "ci95_low": -10.299781053581244,
+        "mean_difference": -8.5875,
+        "n": 10
+      },
+      "mean_energy_kJ": {
+        "ci95_high": 34.57195250139111,
+        "ci95_low": 19.942694972046294,
+        "mean_difference": 27.2573237367187,
+        "n": 10
+      },
+      "survival_rate": {
+        "ci95_high": 0.22828857115108298,
+        "ci95_low": 0.13546142884891704,
+        "mean_difference": 0.181875,
+        "n": 10
+      },
+      "survivor_mean_health": {
+        "ci95_high": 0.042062762843292745,
+        "ci95_low": -0.024742531149667762,
+        "mean_difference": 0.008660115846812491,
+        "n": 10
+      },
+      "total_damage_taken": {
+        "ci95_high": 1.4352402796587178,
+        "ci95_low": -3.1162711315818425,
+        "mean_difference": -0.8405154259615623,
+        "n": 10
+      }
+    },
+    "fixed_calibrated_minus_reactive": {
+      "alive_fraction": {
+        "ci95_high": 0.020063179276479756,
+        "ci95_low": -0.028601720943054756,
+        "mean_difference": -0.0042692708332875,
+        "n": 10
+      },
+      "deaths_shock": {
+        "ci95_high": -6.613472185201399,
+        "ci95_low": -10.886527814798601,
+        "mean_difference": -8.75,
+        "n": 10
+      },
+      "deaths_starvation": {
+        "ci95_high": 9.857763151243173,
+        "ci95_low": 5.567236848756828,
+        "mean_difference": 7.7125,
+        "n": 10
+      },
+      "mean_energy_kJ": {
+        "ci95_high": 0.5190384380978879,
+        "ci95_low": -12.398343778118239,
+        "mean_difference": -5.939652670010176,
+        "n": 10
+      },
+      "survival_rate": {
+        "ci95_high": 0.06585837246693459,
+        "ci95_low": -0.013983372466934582,
+        "mean_difference": 0.025937500000000002,
+        "n": 10
+      },
+      "survivor_mean_health": {
+        "ci95_high": 0.14985279551384575,
+        "ci95_low": 0.04507370946275426,
+        "mean_difference": 0.09746325248830001,
+        "n": 10
+      },
+      "total_damage_taken": {
+        "ci95_high": -12.761431316195917,
+        "ci95_low": -14.921677400989108,
+        "mean_difference": -13.841554358592512,
+        "n": 10
+      }
+    },
+    "overconfident_tuned_minus_fixed": {
+      "alive_fraction": {
+        "ci95_high": 0.15541095396846835,
+        "ci95_low": 0.06734946269823164,
+        "mean_difference": 0.11138020833335,
+        "n": 10
+      },
+      "deaths_shock": {
+        "ci95_high": 7.601195624515601,
+        "ci95_low": 2.723804375484398,
+        "mean_difference": 5.1625,
+        "n": 10
+      },
+      "deaths_starvation": {
+        "ci95_high": -10.411665797650482,
+        "ci95_low": -16.713334202349518,
+        "mean_difference": -13.5625,
+        "n": 10
+      },
+      "mean_energy_kJ": {
+        "ci95_high": 44.57092237606551,
+        "ci95_low": 36.26953484502842,
+        "mean_difference": 40.420228610546964,
+        "n": 10
+      },
+      "survival_rate": {
+        "ci95_high": 0.2629621963586903,
+        "ci95_low": 0.1570378036413097,
+        "mean_difference": 0.21,
+        "n": 10
+      },
+      "survivor_mean_health": {
+        "ci95_high": 0.027902879131223742,
+        "ci95_low": -0.07765232297764875,
+        "mean_difference": -0.024874721923212505,
+        "n": 10
+      },
+      "total_damage_taken": {
+        "ci95_high": 8.655138485717817,
+        "ci95_low": 3.336361911791285,
+        "mean_difference": 5.995750198754551,
+        "n": 10
+      }
+    },
+    "reactive_tuned_minus_fixed": {
+      "alive_fraction": {
+        "ci95_high": 0.05248666017901414,
+        "ci95_low": 0.01829250648783586,
+        "mean_difference": 0.035389583333425,
+        "n": 10
+      },
+      "deaths_shock": {
+        "ci95_high": -1.2833152416666667,
+        "ci95_low": -5.166684758333334,
+        "mean_difference": -3.225,
+        "n": 10
+      },
+      "deaths_starvation": {
+        "ci95_high": 0.11428109660615854,
+        "ci95_low": -1.0142810966061586,
+        "mean_difference": -0.45,
+        "n": 10
+      },
+      "mean_energy_kJ": {
+        "ci95_high": 31.924112847093816,
+        "ci95_low": -0.6658256108109146,
+        "mean_difference": 15.62914361814145,
+        "n": 10
+      },
+      "survival_rate": {
+        "ci95_high": 0.13164467101385258,
+        "ci95_low": 0.052105328986147406,
+        "mean_difference": 0.091875,
+        "n": 10
+      },
+      "survivor_mean_health": {
+        "ci95_high": 0.09278534839174296,
+        "ci95_low": 0.032421230944757046,
+        "mean_difference": 0.06260328966825,
+        "n": 10
+      },
+      "total_damage_taken": {
+        "ci95_high": 3.2040452307423224,
+        "ci95_low": 0.7932247682607776,
+        "mean_difference": 1.99863499950155,
+        "n": 10
+      }
+    },
+    "tuned_calibrated_minus_overconfident": {
+      "alive_fraction": {
+        "ci95_high": 0.00237508318430447,
+        "ci95_low": -0.0073823748510294706,
+        "mean_difference": -0.0025036458333625,
+        "n": 10
+      },
+      "deaths_shock": {
+        "ci95_high": 0.4919253736606234,
+        "ci95_low": -0.31692537366062346,
+        "mean_difference": 0.0875,
+        "n": 10
+      },
+      "deaths_starvation": {
+        "ci95_high": 0.07642144356562405,
+        "ci95_low": -0.10142144356562405,
+        "mean_difference": -0.0125,
+        "n": 10
+      },
+      "mean_energy_kJ": {
+        "ci95_high": 0.04022901645106258,
+        "ci95_low": -2.9840202502302864,
+        "mean_difference": -1.471895616889612,
+        "n": 10
+      },
+      "survival_rate": {
+        "ci95_high": 0.009086756183437716,
+        "ci95_low": -0.012836756183437712,
+        "mean_difference": -0.0018749999999999984,
+        "n": 10
+      },
+      "survivor_mean_health": {
+        "ci95_high": -0.0026479925629888977,
+        "ci95_low": -0.01796502114493611,
+        "mean_difference": -0.010306506853962503,
+        "n": 10
+      },
+      "total_damage_taken": {
+        "ci95_high": 1.18116398080508,
+        "ci95_low": 0.5584154256844441,
+        "mean_difference": 0.8697897032447621,
+        "n": 10
+      }
+    },
+    "tuned_calibrated_minus_reactive": {
+      "alive_fraction": {
+        "ci95_high": 0.058851613595374205,
+        "ci95_low": 0.0207306780711258,
+        "mean_difference": 0.039791145833250004,
+        "n": 10
+      },
+      "deaths_shock": {
+        "ci95_high": -2.786731545102455,
+        "ci95_low": -5.6382684548975455,
+        "mean_difference": -4.2125,
+        "n": 10
+      },
+      "deaths_starvation": {
+        "ci95_high": -0.03591338004989225,
+        "ci95_low": -0.8140866199501078,
+        "mean_difference": -0.425,
+        "n": 10
+      },
+      "mean_energy_kJ": {
+        "ci95_high": 14.27483093226849,
+        "ci95_low": -2.8977760351343456,
+        "mean_difference": 5.688527448567072,
+        "n": 10
+      },
+      "survival_rate": {
+        "ci95_high": 0.15232788050126972,
+        "ci95_low": 0.07954711949873028,
+        "mean_difference": 0.1159375,
+        "n": 10
+      },
+      "survivor_mean_health": {
+        "ci95_high": 0.08047088722974172,
+        "ci95_low": 0.006569270103983289,
+        "mean_difference": 0.0435200786668625,
+        "n": 10
+      },
+      "total_damage_taken": {
+        "ci95_high": -14.485738398306246,
+        "ci95_low": -18.875671169805003,
+        "mean_difference": -16.680704784055624,
+        "n": 10
+      }
+    },
+    "tuned_overconfident_minus_reactive": {
+      "alive_fraction": {
+        "ci95_high": 0.06568962686913209,
+        "ci95_low": 0.01889995646409291,
+        "mean_difference": 0.0422947916666125,
+        "n": 10
+      },
+      "deaths_shock": {
+        "ci95_high": -2.6153637183460265,
+        "ci95_low": -5.984636281653973,
+        "mean_difference": -4.3,
+        "n": 10
+      },
+      "deaths_starvation": {
+        "ci95_high": -0.04249054617529746,
+        "ci95_low": -0.7825094538247025,
+        "mean_difference": -0.4125,
+        "n": 10
+      },
+      "mean_energy_kJ": {
+        "ci95_high": 16.053001181579774,
+        "ci95_low": -1.7321550506664032,
+        "mean_difference": 7.160423065456685,
+        "n": 10
+      },
+      "survival_rate": {
+        "ci95_high": 0.16133986580086174,
+        "ci95_low": 0.07428513419913825,
+        "mean_difference": 0.1178125,
+        "n": 10
+      },
+      "survivor_mean_health": {
+        "ci95_high": 0.09290001837527465,
+        "ci95_low": 0.014753152666375363,
+        "mean_difference": 0.053826585520825004,
+        "n": 10
+      },
+      "total_damage_taken": {
+        "ci95_high": -15.132823346518995,
+        "ci95_low": -19.96816562808178,
+        "mean_difference": -17.550494487300387,
+        "n": 10
+      }
+    }
+  },
+  "slices": {
+    "calm/high": {
+      "calibrated_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 117.37083938781959,
+          "ci95_low": 76.7993385374582,
+          "mean_difference": 97.08508896263889,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0005617521270259961,
+          "ci95_low": -0.0027240329220260006,
+          "mean_difference": -0.0010811403975000023,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 1.4824621850591833,
+          "ci95_low": 0.6807350597640165,
+          "mean_difference": 1.0815986224115999,
+          "n": 10
+        }
+      },
+      "fixed_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -54.57605846454319,
+          "ci95_low": -94.3633151638212,
+          "mean_difference": -74.4696868141822,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0009016263353663771,
+          "ci95_low": -0.00020873830256638957,
+          "mean_difference": 0.0003464440163999938,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -0.08247995586198859,
+          "ci95_low": -0.6533180997218109,
+          "mean_difference": -0.36789902779189976,
+          "n": 10
+        }
+      },
+      "overconfident_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 198.62170817232015,
+          "ci95_low": 179.79958248652025,
+          "mean_difference": 189.2106453294202,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0009074131885599475,
+          "ci95_low": -0.004382715277759964,
+          "mean_difference": -0.0017376510446000081,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 4.615714231173161,
+          "ci95_low": 1.6164000294948382,
+          "mean_difference": 3.1160571303339997,
+          "n": 10
+        }
+      },
+      "reactive_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 71.59404754959684,
+          "ci95_low": 69.63675674731556,
+          "mean_difference": 70.6154021484562,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.00037338962744595805,
+          "ci95_low": -0.001842782389645975,
+          "mean_difference": -0.0007346963811000085,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 1.0293492499402863,
+          "ci95_low": 0.39804993929911375,
+          "mean_difference": 0.7136995946197,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -47.99999999999837,
+          "ci95_low": -48.00000000000063,
+          "mean_difference": -47.9999999999995,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        }
+      },
+      "tuned_overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -47.99999999999837,
+          "ci95_low": -48.00000000000063,
+          "mean_difference": -47.9999999999995,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        }
+      }
+    },
+    "calm/low": {
+      "calibrated_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 75.48482169635642,
+          "ci95_low": 53.92737207192058,
+          "mean_difference": 64.7060968841385,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.002089989496620647,
+          "ci95_low": -0.005448994510820659,
+          "mean_difference": -0.001679502507100006,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 3.101234251680502,
+          "ci95_low": 1.2245846106334988,
+          "mean_difference": 2.1629094311570003,
+          "n": 10
+        }
+      },
+      "fixed_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -31.120748655921812,
+          "ci95_low": -53.0606408154418,
+          "mean_difference": -42.09069473568181,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.004066758502119745,
+          "ci95_low": -0.002177146250119751,
+          "mean_difference": 0.0009448061259999974,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -0.658506895985043,
+          "ci95_low": -2.239912777089557,
+          "mean_difference": -1.4492098365373,
+          "n": 10
+        }
+      },
+      "overconfident_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 77.61065891204258,
+          "ci95_low": 49.776754540526426,
+          "mean_difference": 63.6937067262845,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.002091325007892259,
+          "ci95_low": -0.005448169209092274,
+          "mean_difference": -0.0016784221006000077,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 4.863260643312474,
+          "ci95_low": 1.3202314080857271,
+          "mean_difference": 3.0917460256991003,
+          "n": 10
+        }
+      },
+      "reactive_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 71.59404754959684,
+          "ci95_low": 69.63675674731556,
+          "mean_difference": 70.6154021484562,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.00037338962744595805,
+          "ci95_low": -0.001842782389645975,
+          "mean_difference": -0.0007346963811000085,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 1.0293492499402863,
+          "ci95_low": 0.39804993929911375,
+          "mean_difference": 0.7136995946197,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -47.99999999999837,
+          "ci95_low": -48.00000000000063,
+          "mean_difference": -47.9999999999995,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        }
+      },
+      "tuned_overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -47.99999999999837,
+          "ci95_low": -48.00000000000063,
+          "mean_difference": -47.9999999999995,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        }
+      }
+    },
+    "extreme/high": {
+      "calibrated_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.18407719709083303,
+          "ci95_low": 0.06194780290916696,
+          "mean_difference": 0.1230125,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 17.38394356960639,
+          "ci95_low": 0.8160564303936084,
+          "mean_difference": 9.1,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": -9.235315769389834,
+          "ci95_low": -25.564684230610162,
+          "mean_difference": -17.4,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 16.3134115584857,
+          "ci95_low": 1.8759070450446993,
+          "mean_difference": 9.0946593017652,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.3513269584757385,
+          "ci95_low": 0.06367304152426145,
+          "mean_difference": 0.2075,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.1987329887567461,
+          "ci95_low": 0.011983387292853906,
+          "mean_difference": 0.1053581880248,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 8.99082205770529,
+          "ci95_low": 1.4859600273691096,
+          "mean_difference": 5.2383910425372004,
+          "n": 10
+        }
+      },
+      "fixed_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0008788511516662212,
+          "ci95_low": -0.07796218448486618,
+          "mean_difference": -0.03854166666659998,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": -4.422343978110074,
+          "ci95_low": -21.577656021889926,
+          "mean_difference": -13,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 22.936118349426632,
+          "ci95_low": 8.063881650573368,
+          "mean_difference": 15.5,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 1.6924865160627764,
+          "ci95_low": -5.439543377357577,
+          "mean_difference": -1.8735284306474,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.023578467514034536,
+          "ci95_low": -0.14857846751403453,
+          "mean_difference": -0.06249999999999999,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.041741358882653234,
+          "ci95_low": -0.09650337358485322,
+          "mean_difference": -0.0273810073511,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -8.127982394892413,
+          "ci95_low": -20.657520116871787,
+          "mean_difference": -14.3927512558821,
+          "n": 10
+        }
+      },
+      "overconfident_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.36349646649987577,
+          "ci95_low": 0.1726118668333242,
+          "mean_difference": 0.2680541666666,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 32.4812448155881,
+          "ci95_low": 14.318755184411902,
+          "mean_difference": 23.4,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": -33.3981228857833,
+          "ci95_low": -39.20187711421669,
+          "mean_difference": -36.3,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 13.792486889494224,
+          "ci95_low": 3.2464321092397723,
+          "mean_difference": 8.519459499366999,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.5195750792217286,
+          "ci95_low": 0.12542492077827133,
+          "mean_difference": 0.3225,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.19807920553257816,
+          "ci95_low": -0.09029942856877818,
+          "mean_difference": 0.053889888481899996,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 22.991030540385474,
+          "ci95_low": 14.446809599348526,
+          "mean_difference": 18.718920069867,
+          "n": 10
+        }
+      },
+      "reactive_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.10776964811688179,
+          "ci95_low": 0.04015535188351822,
+          "mean_difference": 0.07396250000020001,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.5415580974552388,
+          "ci95_low": -8.741558097455238,
+          "mean_difference": -4.1,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.2589151333333335,
+          "ci95_low": -3.0589151333333335,
+          "mean_difference": -1.4,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 23.624827040778914,
+          "ci95_low": -6.673071942841116,
+          "mean_difference": 8.4758775489689,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.2384029375757527,
+          "ci95_low": 0.03659706242424733,
+          "mean_difference": 0.1375,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.24935315137348696,
+          "ci95_low": 0.07343587300531307,
+          "mean_difference": 0.1613945121894,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 12.162013964844467,
+          "ci95_low": 5.136787335843332,
+          "mean_difference": 8.6494006503439,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.017946046768159734,
+          "ci95_low": -0.0702710467681597,
+          "mean_difference": -0.026162499999999988,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 4.602725773798658,
+          "ci95_low": -1.802725773798659,
+          "mean_difference": 1.4,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.10018173239173334,
+          "ci95_low": -0.9001817323917334,
+          "mean_difference": -0.4,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 5.404783300680091,
+          "ci95_low": -3.1660085195636896,
+          "mean_difference": 1.1193873905582004,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.060560853274702064,
+          "ci95_low": -0.11056085327470208,
+          "mean_difference": -0.025000000000000012,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.04522005492023866,
+          "ci95_low": -0.029832293052638664,
+          "mean_difference": 0.007693880933799998,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 11.445750158451439,
+          "ci95_low": 5.216025682441561,
+          "mean_difference": 8.3308879204465,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.03973679499890374,
+          "ci95_low": -0.018720128332503715,
+          "mean_difference": 0.010508333333200014,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 4.7217997936374605,
+          "ci95_low": -4.32179979363746,
+          "mean_difference": 0.2,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.3430561379628321,
+          "ci95_low": -1.343056137962832,
+          "mean_difference": -0.5,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 13.002875035204516,
+          "ci95_low": -15.512368390906717,
+          "mean_difference": -1.2547466778510998,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.11179732302479249,
+          "ci95_low": -0.0967973230247925,
+          "mean_difference": 0.007499999999999994,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": -0.010529789878167245,
+          "ci95_low": -0.15630487315323277,
+          "mean_difference": -0.08341733151570001,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -12.569272655291847,
+          "ci95_low": -23.038249072085755,
+          "mean_difference": -17.8037608636888,
+          "n": 10
+        }
+      },
+      "tuned_overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.09941475809263542,
+          "ci95_low": -0.026073091426235408,
+          "mean_difference": 0.0366708333332,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 5.007092062667746,
+          "ci95_low": -7.407092062667746,
+          "mean_difference": -1.2,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.8204381744007103,
+          "ci95_low": -1.0204381744007103,
+          "mean_difference": -0.1,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 15.118385773903666,
+          "ci95_low": -19.866653910722263,
+          "mean_difference": -2.3741340684092993,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.19090708514859436,
+          "ci95_low": -0.12590708514859436,
+          "mean_difference": 0.03250000000000001,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0069654730036465,
+          "ci95_low": -0.1891878979026465,
+          "mean_difference": -0.0911112124495,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -21.961595881718175,
+          "ci95_low": -30.307701686552427,
+          "mean_difference": -26.1346487841353,
+          "n": 10
+        }
+      }
+    },
+    "extreme/low": {
+      "calibrated_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.46511170421298265,
+          "ci95_low": 0.12689662911981733,
+          "mean_difference": 0.2960041666664,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 9.729291801968332,
+          "ci95_low": 0.47070819803166764,
+          "mean_difference": 5.1,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": -20.492711852815685,
+          "ci95_low": -41.30728814718431,
+          "mean_difference": -30.9,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 51.117163646854415,
+          "ci95_low": 30.117846407280787,
+          "mean_difference": 40.6175050270676,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.8841665718560763,
+          "ci95_low": 0.4058334281439237,
+          "mean_difference": 0.645,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.1527693913585529,
+          "ci95_low": -0.24957675951295294,
+          "mean_difference": -0.04840368407720001,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 18.72676003305253,
+          "ci95_low": 3.0091484799422714,
+          "mean_difference": 10.8679542564974,
+          "n": 10
+        }
+      },
+      "fixed_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.08514692160797782,
+          "ci95_low": -0.1617885882741778,
+          "mean_difference": -0.0383208333331,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": -20.191822678604026,
+          "ci95_low": -39.408177321395975,
+          "mean_difference": -29.8,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 39.26897360824857,
+          "ci95_low": 18.531026391751425,
+          "mean_difference": 28.9,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 25.926367855638382,
+          "ci95_low": -6.199837383361183,
+          "mean_difference": 9.8632652361386,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.2190333654999161,
+          "ci95_low": -0.1740333654999161,
+          "mean_difference": 0.022500000000000003,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.6876810977318258,
+          "ci95_low": 0.17786485612217418,
+          "mean_difference": 0.432772976927,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -28.232222202595267,
+          "ci95_low": -38.53215464349154,
+          "mean_difference": -33.3821884230434,
+          "n": 10
+        }
+      },
+      "overconfident_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.44699720899515716,
+          "ci95_low": 0.12181945767104282,
+          "mean_difference": 0.2844083333331,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 9.942743413974593,
+          "ci95_low": 0.457256586025407,
+          "mean_difference": 5.2,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": -20.148588843116315,
+          "ci95_low": -40.851411156883685,
+          "mean_difference": -30.5,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 49.87900609290232,
+          "ci95_low": 25.67445177757947,
+          "mean_difference": 37.7767289352409,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.8649221832179019,
+          "ci95_low": 0.400077816782098,
+          "mean_difference": 0.6325,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.12605552439150197,
+          "ci95_low": -0.275472582919702,
+          "mean_difference": -0.0747085292641,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 19.299050249075133,
+          "ci95_low": 4.5946339090602715,
+          "mean_difference": 11.946842079067702,
+          "n": 10
+        }
+      },
+      "reactive_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.10776964811688179,
+          "ci95_low": 0.04015535188351822,
+          "mean_difference": 0.07396250000020001,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.5415580974552388,
+          "ci95_low": -8.741558097455238,
+          "mean_difference": -4.1,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.2589151333333335,
+          "ci95_low": -3.0589151333333335,
+          "mean_difference": -1.4,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 23.624827040778914,
+          "ci95_low": -6.673071942841116,
+          "mean_difference": 8.4758775489689,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.2384029375757527,
+          "ci95_low": 0.03659706242424733,
+          "mean_difference": 0.1375,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.24935315137348696,
+          "ci95_low": 0.07343587300531307,
+          "mean_difference": 0.1613945121894,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 12.162013964844467,
+          "ci95_low": 5.136787335843332,
+          "mean_difference": 8.6494006503439,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 8.94027875841438e-05,
+          "ci95_low": -0.00023106945438414376,
+          "mean_difference": -7.083333339999998e-05,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 0.08386931597784926,
+          "ci95_low": -0.27743879208004846,
+          "mean_difference": -0.09678473805109959,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0002967970276870752,
+          "ci95_low": -0.002793376000687094,
+          "mean_difference": -0.0012482894865000094,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -0.015836578940510805,
+          "ci95_low": -0.10336941361349139,
+          "mean_difference": -0.059602996277001094,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.3030022780979509,
+          "ci95_low": 0.06443938856824913,
+          "mean_difference": 0.1837208333331,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": -11.941850403342885,
+          "ci95_low": -29.25814959665712,
+          "mean_difference": -20.6,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.1689855123873676,
+          "ci95_low": -1.3689855123873675,
+          "mean_difference": -0.6,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 52.33784026463916,
+          "ci95_low": 31.67194516383544,
+          "mean_difference": 42.0048927142373,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.7547657864686567,
+          "ci95_low": 0.3052342135313434,
+          "mean_difference": 0.53,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.29649198784815134,
+          "ci95_low": 0.14945757347264865,
+          "mean_difference": 0.2229747806604,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -24.025095099136927,
+          "ci95_low": -38.30217453464287,
+          "mean_difference": -31.1636348168899,
+          "n": 10
+        }
+      },
+      "tuned_overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.3030556135062348,
+          "ci95_low": 0.06452771982676522,
+          "mean_difference": 0.1837916666665,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": -11.941850403342885,
+          "ci95_low": -29.25814959665712,
+          "mean_difference": -20.6,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.1689855123873676,
+          "ci95_low": -1.3689855123873675,
+          "mean_difference": -0.6,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 52.318567739577404,
+          "ci95_low": 31.884787164999395,
+          "mean_difference": 42.1016774522884,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.7547657864686567,
+          "ci95_low": 0.3052342135313434,
+          "mean_difference": 0.53,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.2973217604326743,
+          "ci95_low": 0.1511243798611257,
+          "mean_difference": 0.2242230701469,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -23.959701077003427,
+          "ci95_low": -38.248362564222376,
+          "mean_difference": -31.1040318206129,
+          "n": 10
+        }
+      }
+    },
+    "lethal/high": {
+      "calibrated_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.16224979785769597,
+          "ci95_low": -0.005374797857895991,
+          "mean_difference": 0.07843749999989999,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 1.0139130743242046,
+          "ci95_low": -8.213913074324205,
+          "mean_difference": -3.6,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.19520371012913085,
+          "ci95_low": -9.395203710129131,
+          "mean_difference": -4.6,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 7.237172502892861,
+          "ci95_low": -75.87857945255666,
+          "mean_difference": -34.3207034748319,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.35693733513873754,
+          "ci95_low": 0.05306266486126249,
+          "mean_difference": 0.20500000000000002,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.06769832986463359,
+          "ci95_low": -0.15702681422823359,
+          "mean_difference": -0.0446642421818,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -11.923179644857473,
+          "ci95_low": -21.628753995435734,
+          "mean_difference": -16.775966820146603,
+          "n": 10
+        }
+      },
+      "fixed_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.04236887891380224,
+          "ci95_low": -0.007993878913602263,
+          "mean_difference": 0.017187500000099987,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": -1.1129867375154916,
+          "ci95_low": -7.287013262484509,
+          "mean_difference": -4.2,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 6.536818947998297,
+          "ci95_low": -0.5368189479982965,
+          "mean_difference": 3,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -10.723983751849804,
+          "ci95_low": -43.99750894873439,
+          "mean_difference": -27.360746350292096,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.12342340201241644,
+          "ci95_low": -0.06342340201241642,
+          "mean_difference": 0.030000000000000006,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.05580370264428008,
+          "ci95_low": -0.03615883468888003,
+          "mean_difference": 0.009822433977700024,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -2.8816340814551578,
+          "ci95_low": -7.179267023391837,
+          "mean_difference": -5.030450552423497,
+          "n": 10
+        }
+      },
+      "overconfident_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.15122475167793248,
+          "ci95_low": -0.001108085010732493,
+          "mean_difference": 0.07505833333359999,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 5.992397560611993,
+          "ci95_low": -0.7923975606119922,
+          "mean_difference": 2.6,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": -1.5969815879535645,
+          "ci95_low": -19.003018412046437,
+          "mean_difference": -10.3,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 6.067944314102718,
+          "ci95_low": -30.05465916310812,
+          "mean_difference": -11.993357424502701,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.3502326267128871,
+          "ci95_low": 0.03476737328711288,
+          "mean_difference": 0.19249999999999998,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": -0.031591546464568326,
+          "ci95_low": -0.18806102482563167,
+          "mean_difference": -0.1098262856451,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 0.06256898030424862,
+          "ci95_low": -2.3139936648754476,
+          "mean_difference": -1.1257123422855995,
+          "n": 10
+        }
+      },
+      "reactive_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.10903767698394673,
+          "ci95_low": 0.001528989682853199,
+          "mean_difference": 0.055283333333399964,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 2.160692933453321,
+          "ci95_low": -10.76069293345332,
+          "mean_difference": -4.3,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 1.0906751397611734,
+          "ci95_low": -2.0906751397611734,
+          "mean_difference": -0.5,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -16.767370910999063,
+          "ci95_low": -113.19464056477875,
+          "mean_difference": -64.9810057378889,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.26351777251585334,
+          "ci95_low": -0.023517772515853352,
+          "mean_difference": 0.12,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.11121401998799912,
+          "ci95_low": -0.03642385525479911,
+          "mean_difference": 0.0373950823666,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -3.977683795347671,
+          "ci95_low": -9.227579697353326,
+          "mean_difference": -6.602631746350498,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.02051846526898226,
+          "ci95_low": -0.004701798602582253,
+          "mean_difference": 0.007908333333200002,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 1.6408763488014206,
+          "ci95_low": -2.0408763488014205,
+          "mean_difference": -0.2,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 6.326889517833444,
+          "ci95_low": -18.903314188862243,
+          "mean_difference": -6.288212335514399,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.05102190872003551,
+          "ci95_low": -0.041021908720035485,
+          "mean_difference": 0.00500000000000001,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": -0.013833703666989175,
+          "ci95_low": -0.14934257330441086,
+          "mean_difference": -0.08158813848570001,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 1.2790505781629284,
+          "ci95_low": -2.807231805785731,
+          "mean_difference": -0.7640906138114012,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.07613491264952266,
+          "ci95_low": 0.004548420683677383,
+          "mean_difference": 0.040341666666600016,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": -1.1575779646778979,
+          "ci95_low": -5.842422035322102,
+          "mean_difference": -3.5,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": -0.11973196666666686,
+          "ci95_low": -2.080268033333333,
+          "mean_difference": -1.1,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 17.158188513579944,
+          "ci95_low": -10.559076688050146,
+          "mean_difference": 3.2995559127648995,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.18462235061373192,
+          "ci95_low": 0.04537764938626812,
+          "mean_difference": 0.11500000000000002,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.02721341258680507,
+          "ci95_low": -0.17168719372820504,
+          "mean_difference": -0.07223689057069999,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -8.273155647749817,
+          "ci95_low": -22.134415604689384,
+          "mean_difference": -15.2037856262196,
+          "n": 10
+        }
+      },
+      "tuned_overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.06428951345677933,
+          "ci95_low": 0.0005771532100207061,
+          "mean_difference": 0.03243333333340002,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": -0.09993835457626599,
+          "ci95_low": -6.500061645423734,
+          "mean_difference": -3.3,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": -0.11973196666666686,
+          "ci95_low": -2.080268033333333,
+          "mean_difference": -1.1,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 18.152128352334863,
+          "ci95_low": 1.0234081442237315,
+          "mean_difference": 9.587768248279298,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.20619710154611526,
+          "ci95_low": 0.013802898453884757,
+          "mean_difference": 0.11,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.09730970877861587,
+          "ci95_low": -0.07860721294861582,
+          "mean_difference": 0.009351247915000027,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -8.106691427612313,
+          "ci95_low": -20.772698597204084,
+          "mean_difference": -14.4396950124082,
+          "n": 10
+        }
+      }
+    },
+    "lethal/low": {
+      "calibrated_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.040429012814940136,
+          "ci95_low": -0.004170679481540172,
+          "mean_difference": 0.018129166666699982,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.5285621932123171,
+          "ci95_low": -1.728562193212317,
+          "mean_difference": -0.6,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.18932668332325275,
+          "ci95_low": -3.789326683323253,
+          "mean_difference": -1.8,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 27.978072425994128,
+          "ci95_low": 3.2377236429632745,
+          "mean_difference": 15.607898034478701,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.1100181732391733,
+          "ci95_low": 0.009981826760826665,
+          "mean_difference": 0.059999999999999984,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.09965165345405606,
+          "ci95_low": -0.026288931287856074,
+          "mean_difference": 0.036681361083099995,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -0.25049366758673397,
+          "ci95_low": -9.700485308273066,
+          "mean_difference": -4.9754894879299,
+          "n": 10
+        }
+      },
+      "fixed_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.1808087924739366,
+          "ci95_low": 0.025341207526063378,
+          "mean_difference": 0.103075,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": -5.31493520389387,
+          "ci95_low": -19.28506479610613,
+          "mean_difference": -12.3,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 2.3802416249006706,
+          "ci95_low": -1.9802416249006705,
+          "mean_difference": 0.2,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 96.93574557440621,
+          "ci95_low": 31.997286173099383,
+          "mean_difference": 64.4665158737528,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.48996391615752416,
+          "ci95_low": 0.11503608384247582,
+          "mean_difference": 0.3025,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.3555855995292058,
+          "ci95_low": 0.13069010412079424,
+          "mean_difference": 0.24313785182500003,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -15.257591627517286,
+          "ci95_low": -31.85159496791271,
+          "mean_difference": -23.554593297714998,
+          "n": 10
+        }
+      },
+      "overconfident_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.03896756468245043,
+          "ci95_low": -0.0064092313490504635,
+          "mean_difference": 0.016279166666699985,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.12621570000000001,
+          "ci95_low": -0.3262157,
+          "mean_difference": -0.1,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.2677732122302807,
+          "ci95_low": -3.667773212230281,
+          "mean_difference": -1.7,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 15.51544368106278,
+          "ci95_low": -4.629375909538393,
+          "mean_difference": 5.443033885762194,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0932829077185946,
+          "ci95_low": -0.003282907718594595,
+          "mean_difference": 0.045,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0241823551561563,
+          "ci95_low": -0.0019342626145562956,
+          "mean_difference": 0.011124046270800002,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -1.1288403086055296,
+          "ci95_low": -3.5270622513914702,
+          "mean_difference": -2.3279512799985,
+          "n": 10
+        }
+      },
+      "reactive_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.10903767698394673,
+          "ci95_low": 0.001528989682853199,
+          "mean_difference": 0.055283333333399964,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 2.160692933453321,
+          "ci95_low": -10.76069293345332,
+          "mean_difference": -4.3,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 1.0906751397611734,
+          "ci95_low": -2.0906751397611734,
+          "mean_difference": -0.5,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -16.767370910999063,
+          "ci95_low": -113.19464056477875,
+          "mean_difference": -64.9810057378889,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.26351777251585334,
+          "ci95_low": -0.023517772515853352,
+          "mean_difference": 0.12,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.11121401998799912,
+          "ci95_low": -0.03642385525479911,
+          "mean_difference": 0.0373950823666,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -3.977683795347671,
+          "ci95_low": -9.227579697353326,
+          "mean_difference": -6.602631746350498,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 1.2470942900581217,
+          "ci95_low": -8.497442601693518,
+          "mean_difference": -3.625174155817698,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.0016995409584278326,
+          "ci95_low": -0.0009505863220278426,
+          "mean_difference": 0.00037447731819999496,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 0.05753440089443314,
+          "ci95_low": -0.06318863286643298,
+          "mean_difference": -0.0028271159859999174,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.12192511040976124,
+          "ci95_low": 0.009916556256838807,
+          "mean_difference": 0.06592083333330002,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": -0.9754905230242743,
+          "ci95_low": -16.224509476975726,
+          "mean_difference": -8.6,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": -0.11973196666666686,
+          "ci95_low": -2.080268033333333,
+          "mean_difference": -1.1,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 172.19065986929198,
+          "ci95_low": 117.92017942294879,
+          "mean_difference": 145.05541964612038,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.4536094045356826,
+          "ci95_low": 0.03139059546431738,
+          "mean_difference": 0.2425,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.37615311400385,
+          "ci95_low": 0.10869514707915001,
+          "mean_difference": 0.2424241305415,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -13.022258412207563,
+          "ci95_low": -30.832643666381237,
+          "mean_difference": -21.9274510392944,
+          "n": 10
+        }
+      },
+      "tuned_overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.12192511040976124,
+          "ci95_low": 0.009916556256838807,
+          "mean_difference": 0.06592083333330002,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": -0.9754905230242743,
+          "ci95_low": -16.224509476975726,
+          "mean_difference": -8.6,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": -0.11973196666666686,
+          "ci95_low": -2.080268033333333,
+          "mean_difference": -1.1,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 176.77164081769803,
+          "ci95_low": 120.58954678617819,
+          "mean_difference": 148.6805938019381,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.4536094045356826,
+          "ci95_low": 0.03139059546431738,
+          "mean_difference": 0.2425,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.37669810899731626,
+          "ci95_low": 0.10740119744928378,
+          "mean_difference": 0.24204965322330002,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -12.98230053959503,
+          "ci95_low": -30.866947307021768,
+          "mean_difference": -21.9246239233084,
+          "n": 10
+        }
+      }
+    },
+    "repeated/high": {
+      "calibrated_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.032516995252728005,
+          "ci95_low": -0.005825328586128014,
+          "mean_difference": 0.013345833333299995,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 1.2871539687852431,
+          "ci95_low": -3.287153968785243,
+          "mean_difference": -1,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.051244114775296,
+          "ci95_low": -4.051244114775296,
+          "mean_difference": -2,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 16.67704961956654,
+          "ci95_low": -3.855879930929137,
+          "mean_difference": 6.410584844318701,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.15586310404728856,
+          "ci95_low": -0.005863104047288542,
+          "mean_difference": 0.07500000000000001,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.04347053692471051,
+          "ci95_low": -0.022150481174110535,
+          "mean_difference": 0.010660027875299984,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -7.127124398751489,
+          "ci95_low": -11.351885918653908,
+          "mean_difference": -9.239505158702698,
+          "n": 10
+        }
+      },
+      "fixed_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.0008264299789560586,
+          "ci95_low": -0.025276429978956075,
+          "mean_difference": -0.012225000000000008,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 2.677280322746338,
+          "ci95_low": -3.0772803227463386,
+          "mean_difference": -0.2,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 4.829470335312838,
+          "ci95_low": -0.4294703353128373,
+          "mean_difference": 2.2,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -3.678945582712732,
+          "ci95_low": -37.96124334896507,
+          "mean_difference": -20.8200944658389,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.003319551826953898,
+          "ci95_low": -0.10331955182695392,
+          "mean_difference": -0.05000000000000001,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": -0.0063260158882771506,
+          "ci95_low": -0.11286399847452283,
+          "mean_difference": -0.05959500718139999,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -4.398998888557305,
+          "ci95_low": -10.3491007847563,
+          "mean_difference": -7.374049836656803,
+          "n": 10
+        }
+      },
+      "overconfident_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.23872223102038903,
+          "ci95_low": 0.044811102313010956,
+          "mean_difference": 0.1417666666667,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 17.526278387959444,
+          "ci95_low": -0.12627838795944335,
+          "mean_difference": 8.7,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": -7.375491712264537,
+          "ci95_low": -29.624508287735463,
+          "mean_difference": -18.5,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 20.021930242821796,
+          "ci95_low": 9.836628451160406,
+          "mean_difference": 14.9292793469911,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.39121617230951133,
+          "ci95_low": 0.09878382769048868,
+          "mean_difference": 0.245,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.06885369505251333,
+          "ci95_low": -0.23051958085391333,
+          "mean_difference": -0.08083294290069999,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 16.61941943046993,
+          "ci95_low": 2.2089269240996714,
+          "mean_difference": 9.4141731772848,
+          "n": 10
+        }
+      },
+      "reactive_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.026736702507375733,
+          "ci95_low": -0.0021117025071757077,
+          "mean_difference": 0.012312500000100013,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.9714278403353411,
+          "ci95_low": -9.971427840335341,
+          "mean_difference": -4.5,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.3262157,
+          "ci95_low": -0.12621570000000001,
+          "mean_difference": 0.1,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 77.5271924117202,
+          "ci95_low": 19.28540861433901,
+          "mean_difference": 48.4063005130296,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.2417435386495337,
+          "ci95_low": -0.02174353864953374,
+          "mean_difference": 0.10999999999999999,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.09746731466129704,
+          "ci95_low": 0.007249206334902933,
+          "mean_difference": 0.05235826049809999,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 7.197418472778027,
+          "ci95_low": 3.270724526008168,
+          "mean_difference": 5.234071499393098,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.0014167688187212376,
+          "ci95_low": -0.004825102152121265,
+          "mean_difference": -0.0017041666667000134,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.3430561379628321,
+          "ci95_low": -1.343056137962832,
+          "mean_difference": -0.5,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.9786470999999999,
+          "ci95_low": -0.37864709999999996,
+          "mean_difference": 0.3,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 1.0480866598641811,
+          "ci95_low": -6.830040102288381,
+          "mean_difference": -2.8909767212120996,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.019107027415153983,
+          "ci95_low": -0.00910702741515395,
+          "mean_difference": 0.005000000000000016,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.007909541398976191,
+          "ci95_low": -0.023172804007976198,
+          "mean_difference": -0.007631631304500003,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 0.6165199442991177,
+          "ci95_low": -1.776080816653118,
+          "mean_difference": -0.5797804361770001,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": -0.00012006255193686317,
+          "ci95_low": -0.022263270781663187,
+          "mean_difference": -0.011191666666800026,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 7.175124755968223,
+          "ci95_low": -0.5751247559682242,
+          "mean_difference": 3.3,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.8872537483759189,
+          "ci95_low": -0.6872537483759189,
+          "mean_difference": 0.1,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -13.138815556792693,
+          "ci95_low": -112.4928047123069,
+          "mean_difference": -62.8158101345498,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0062683712936182495,
+          "ci95_low": -0.17626837129361828,
+          "mean_difference": -0.085,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": -0.037011797043015035,
+          "ci95_low": -0.16557468256538493,
+          "mean_difference": -0.10129323980419999,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -15.762163484035655,
+          "ci95_low": -27.933089505469546,
+          "mean_difference": -21.8476264947526,
+          "n": 10
+        }
+      },
+      "tuned_overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.00030930818449120476,
+          "ci95_low": -0.01928430818469123,
+          "mean_difference": -0.009487500000100013,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 7.927360396828355,
+          "ci95_low": -0.3273603968283556,
+          "mean_difference": 3.8,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.10162093333333333,
+          "ci95_low": -0.5016209333333334,
+          "mean_difference": -0.2,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": -13.635272225230047,
+          "ci95_low": -106.21439460144535,
+          "mean_difference": -59.9248334133377,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.006933126825791447,
+          "ci95_low": -0.18693312682579147,
+          "mean_difference": -0.09000000000000001,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": -0.02739484764461156,
+          "ci95_low": -0.1599283693547884,
+          "mean_difference": -0.09366160849969998,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -15.550225224467955,
+          "ci95_low": -26.985466892683245,
+          "mean_difference": -21.2678460585756,
+          "n": 10
+        }
+      }
+    },
+    "repeated/low": {
+      "calibrated_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.2405658244282849,
+          "ci95_low": -0.027224157761484888,
+          "mean_difference": 0.10667083333340001,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 4.425295466641266,
+          "ci95_low": -1.4252954666412658,
+          "mean_difference": 1.5,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": -1.015654670293939,
+          "ci95_low": -22.98434532970606,
+          "mean_difference": -12,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 24.29169207754118,
+          "ci95_low": 13.423228550806616,
+          "mean_difference": 18.8574603141739,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.49464680138752676,
+          "ci95_low": 0.030353198612473264,
+          "mean_difference": 0.2625,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.12098564633858339,
+          "ci95_low": -0.09616580842878344,
+          "mean_difference": 0.012409918954899974,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 13.798478247215568,
+          "ci95_low": -3.96650883424857,
+          "mean_difference": 4.915984706483499,
+          "n": 10
+        }
+      },
+      "fixed_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.010010793841221804,
+          "ci95_low": -0.14066912717462182,
+          "mean_difference": -0.06532916666670001,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0795987768280586,
+          "ci95_low": -21.079598776828057,
+          "mean_difference": -10.5,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 22.85038734361457,
+          "ci95_low": 0.9496126563854279,
+          "mean_difference": 11.9,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 74.32800772080145,
+          "ci95_low": 15.20748893253774,
+          "mean_difference": 44.7677483266696,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.05105782271999399,
+          "ci95_low": -0.12105782271999402,
+          "mean_difference": -0.03500000000000001,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.3960032209208229,
+          "ci95_low": -0.036688177787222886,
+          "mean_difference": 0.1796575215668,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -14.818345978627194,
+          "ci95_low": -35.54423929875301,
+          "mean_difference": -25.181292638690103,
+          "n": 10
+        }
+      },
+      "overconfident_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.23975880767017305,
+          "ci95_low": -0.028808807669973027,
+          "mean_difference": 0.1054750000001,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 4.425295466641266,
+          "ci95_low": -1.4252954666412658,
+          "mean_difference": 1.5,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": -0.6551233847878173,
+          "ci95_low": -21.74487661521218,
+          "mean_difference": -11.2,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 21.178319624795716,
+          "ci95_low": 10.38634554682929,
+          "mean_difference": 15.782332585812503,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.45958490926302314,
+          "ci95_low": 0.025415090736976842,
+          "mean_difference": 0.2425,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.11573109458567515,
+          "ci95_low": -0.1061868529522752,
+          "mean_difference": 0.004772120816699971,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 13.936353713380642,
+          "ci95_low": -3.6725002532448396,
+          "mean_difference": 5.131926730067901,
+          "n": 10
+        }
+      },
+      "reactive_tuned_minus_fixed": {
+        "alive_fraction": {
+          "ci95_high": 0.026736702507375733,
+          "ci95_low": -0.0021117025071757077,
+          "mean_difference": 0.012312500000100013,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.9714278403353411,
+          "ci95_low": -9.971427840335341,
+          "mean_difference": -4.5,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.3262157,
+          "ci95_low": -0.12621570000000001,
+          "mean_difference": 0.1,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 77.5271924117202,
+          "ci95_low": 19.28540861433901,
+          "mean_difference": 48.4063005130296,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.2417435386495337,
+          "ci95_low": -0.02174353864953374,
+          "mean_difference": 0.10999999999999999,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.09746731466129704,
+          "ci95_low": 0.007249206334902933,
+          "mean_difference": 0.05235826049809999,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 7.197418472778027,
+          "ci95_low": 3.270724526008168,
+          "mean_difference": 5.234071499393098,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_overconfident": {
+        "alive_fraction": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 0.0819112156908071,
+          "ci95_low": -0.0687199658504065,
+          "mean_difference": 0.006595624920200294,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.0,
+          "ci95_low": 0.0,
+          "mean_difference": 0.0,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 3.16776338029871e-05,
+          "ci95_low": -0.00013638524780299738,
+          "mean_difference": -5.2353807000005136e-05,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": 0.07714078730726698,
+          "ci95_low": -0.00967905178126869,
+          "mean_difference": 0.03373086776299914,
+          "n": 10
+        }
+      },
+      "tuned_calibrated_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.07613615386076285,
+          "ci95_low": -0.018077820527562887,
+          "mean_difference": 0.029029166666599982,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": -0.13886481280250607,
+          "ci95_low": -8.861135187197494,
+          "mean_difference": -4.5,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.10162093333333333,
+          "ci95_low": -0.5016209333333334,
+          "mean_difference": -0.2,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 36.78151324533685,
+          "ci95_low": -6.343696989709057,
+          "mean_difference": 15.218908127813899,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.22999351412205915,
+          "ci95_low": 0.005006485877940836,
+          "mean_difference": 0.1175,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.25194768505931503,
+          "ci95_low": 0.027470674987884927,
+          "mean_difference": 0.13970918002359997,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -19.259952332648936,
+          "ci95_low": -31.738806530550463,
+          "mean_difference": -25.4993794315997,
+          "n": 10
+        }
+      },
+      "tuned_overconfident_minus_reactive": {
+        "alive_fraction": {
+          "ci95_high": 0.07613615386076285,
+          "ci95_low": -0.018077820527562887,
+          "mean_difference": 0.029029166666599982,
+          "n": 10
+        },
+        "deaths_shock": {
+          "ci95_high": -0.13886481280250607,
+          "ci95_low": -8.861135187197494,
+          "mean_difference": -4.5,
+          "n": 10
+        },
+        "deaths_starvation": {
+          "ci95_high": 0.10162093333333333,
+          "ci95_low": -0.5016209333333334,
+          "mean_difference": -0.2,
+          "n": 10
+        },
+        "mean_energy_kJ": {
+          "ci95_high": 36.79759159526829,
+          "ci95_low": -6.372966589480885,
+          "mean_difference": 15.212312502893699,
+          "n": 10
+        },
+        "survival_rate": {
+          "ci95_high": 0.22999351412205915,
+          "ci95_low": 0.005006485877940836,
+          "mean_difference": 0.1175,
+          "n": 10
+        },
+        "survivor_mean_health": {
+          "ci95_high": 0.252021972615162,
+          "ci95_low": 0.027501095046037954,
+          "mean_difference": 0.1397615338306,
+          "n": 10
+        },
+        "total_damage_taken": {
+          "ci95_high": -19.292003720887923,
+          "ci95_low": -31.77421687783747,
+          "mean_difference": -25.533110299362697,
+          "n": 10
+        }
+      }
+    }
+  }
+}

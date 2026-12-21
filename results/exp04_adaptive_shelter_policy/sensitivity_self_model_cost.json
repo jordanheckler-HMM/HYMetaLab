@@ -1,0 +1,88 @@
+{
+  "by_cost": {
+    "0": {
+      "calibrated_tuned_minus_fixed": {
+        "ci95_high": 0.19514631267689486,
+        "ci95_low": 0.08110368732310513,
+        "mean_difference": 0.138125,
+        "n": 10
+      },
+      "fixed_calibrated_minus_reactive": {
+        "ci95_high": 0.14716397065893555,
+        "ci95_low": 0.06721102934106443,
+        "mean_difference": 0.10718749999999999,
+        "n": 10
+      },
+      "tuned_calibrated_minus_reactive": {
+        "ci95_high": 0.19519923801874217,
+        "ci95_low": 0.11167576198125784,
+        "mean_difference": 0.1534375,
+        "n": 10
+      },
+      "tuned_overconfident_minus_reactive": {
+        "ci95_high": 0.21063827936024546,
+        "ci95_low": 0.12873672063975453,
+        "mean_difference": 0.1696875,
+        "n": 10
+      }
+    },
+    "0.04": {
+      "calibrated_tuned_minus_fixed": {
+        "ci95_high": 0.20786933078321138,
+        "ci95_low": 0.1083806692167886,
+        "mean_difference": 0.158125,
+        "n": 10
+      },
+      "fixed_calibrated_minus_reactive": {
+        "ci95_high": 0.09765689211241804,
+        "ci95_low": 0.030468107887581947,
+        "mean_difference": 0.0640625,
+        "n": 10
+      },
+      "tuned_calibrated_minus_reactive": {
+        "ci95_high": 0.16408492929559987,
+        "ci95_low": 0.09654007070440013,
+        "mean_difference": 0.1303125,
+        "n": 10
+      },
+      "tuned_overconfident_minus_reactive": {
+        "ci95_high": 0.1840887144931431,
+        "ci95_low": 0.10716128550685691,
+        "mean_difference": 0.145625,
+        "n": 10
+      }
+    },
+    "0.08": {
+      "calibrated_tuned_minus_fixed": {
+        "ci95_high": 0.22828857115108298,
+        "ci95_low": 0.13546142884891704,
+        "mean_difference": 0.181875,
+        "n": 10
+      },
+      "fixed_calibrated_minus_reactive": {
+        "ci95_high": 0.06585837246693459,
+        "ci95_low": -0.013983372466934582,
+        "mean_difference": 0.025937500000000002,
+        "n": 10
+      },
+      "tuned_calibrated_minus_reactive": {
+        "ci95_high": 0.15232788050126972,
+        "ci95_low": 0.07954711949873028,
+        "mean_difference": 0.1159375,
+        "n": 10
+      },
+      "tuned_overconfident_minus_reactive": {
+        "ci95_high": 0.16133986580086174,
+        "ci95_low": 0.07428513419913825,
+        "mean_difference": 0.1178125,
+        "n": 10
+      }
+    }
+  },
+  "costs_kJ_per_step": [
+    0.0,
+    0.04,
+    0.08
+  ],
+  "note": "robustness check: calibrated and overconfident policies are re-tuned on the training seeds at each self-model cost and evaluated on the test seeds; the reactive arm does not pay this cost, so its primary rows are reused. Primary cost is 0.08 kJ/step."
+}
